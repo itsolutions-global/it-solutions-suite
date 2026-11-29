@@ -21,8 +21,12 @@
     .feat-list li { margin-bottom: 8px; }
     .suite-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 48px; }
     .suite-item { background: #070b14; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px; text-align: left; }
-    .form-input { width: 100%; padding: 10px 12px; border-radius: 8px; background: #0d1322; color: #fff; border: 1px solid rgba(255,255,255,0.2); font-size: max(1rem, 0.9rem); box-sizing: border-box; }
-    .form-input:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; border-color: #00f0ff; }
+    .form-input { width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 8px; background: #0d1322; color: #fff; border: 1px solid rgba(255,255,255,0.2); font: inherit; font-size: max(1rem, 1em); box-sizing: border-box; }
+    .form-input:focus-visible, button:focus-visible, input[type="radio"]:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+    fieldset.tier-set { border: 1px solid rgba(0,240,255,0.3); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+    fieldset.tier-set legend { font-size: 0.8rem; font-weight: 700; color: #00f0ff; padding: 0 6px; }
+    .tier-radio-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.84rem; color: #e2e8f0; }
+    .tier-radio-row input { accent-color: #00f0ff; width: 18px; height: 18px; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -55,10 +59,10 @@
         🔑 100% Automated Digital Software Keys • Perpetual One-Time Licensing
       </div>
       <h1 style="font-size:2.4rem;margin:0 0 12px;">
-        Rebrand All 6 Privacy Engines Under <span class="gradient-text">Your Firm's Name</span>
+        Rebrand All 14 Privacy Engines &amp; Calculators Under <span class="gradient-text">Your Firm's Name</span>
       </h1>
       <p style="color:#94a3b8;max-width:780px;margin:0 auto;font-size:1rem;line-height:1.6;">
-        Standard use across every tool is completely open and unobstructed. For <strong>Freelancers, Chartered Accountants, Law Practices, and Agencies</strong> delivering reports to external clients, unlock a perpetual cryptographic White-Label Key.
+        Standard use across every tool is completely open and unobstructed. For <strong>Freelancers, Chartered Accountants, Law Practices, DPOs, and Agencies</strong> delivering reports to external clients, unlock one perpetual cryptographic White-Label Key covering all 6 Flagship Studios + 8 Statutory/Security Calculators.
       </p>
     </section>
 
@@ -149,19 +153,26 @@
           </div>
         </div>
 
-        <form id="deskOrderForm" onsubmit="event.preventDefault(); submitDeskOrder();" style="background:#050811;border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:20px;">
-          <div style="margin-bottom:12px;">
-            <label for="deskPkgSelect" style="display:block;font-size:0.8rem;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Selected Digital License Tier</label>
-            <select id="deskPkgSelect" name="package" class="form-input" style="border-color:rgba(0,240,255,0.35);">
-              <option value="WL_PRO_29|Solo Practitioner White-Label Key (1 Seat)|29">$29 — Solo Practitioner White-Label Key (1 Seat)</option>
-              <option value="WL_FIRM_49|Agency & Firm White-Label Key (Up to 10 Seats)|49" selected>$49 — Agency &amp; Firm White-Label Key (Up to 10 Seats)</option>
-              <option value="WL_ENT_99|Enterprise Key + Offline Air-Gapped HTML Bundle|99">$99 — Enterprise Key + Offline Air-Gapped Bundle</option>
-            </select>
-          </div>
+        <form id="deskOrderForm" aria-label="Digital White-Label Key Checkout" style="background:#050811;border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:20px;">
+          <fieldset class="tier-set">
+            <legend>Selected Digital License Tier (One-Time Perpetual)</legend>
+            <div class="tier-radio-row">
+              <input type="radio" id="pkgPro29" name="deskPkgRadio" value="WL_PRO_29|Solo Practitioner White-Label Key (1 Seat)|29">
+              <label for="pkgPro29"><strong>$29</strong> — Solo Practitioner Key (1 Seat)</label>
+            </div>
+            <div class="tier-radio-row">
+              <input type="radio" id="pkgFirm49" name="deskPkgRadio" value="WL_FIRM_49|Agency & Firm White-Label Key (Up to 10 Seats)|49" checked>
+              <label for="pkgFirm49"><strong>$49</strong> — Agency &amp; Firm Key (Up to 10 Seats)</label>
+            </div>
+            <div class="tier-radio-row">
+              <input type="radio" id="pkgEnt99" name="deskPkgRadio" value="WL_ENT_99|Enterprise Key + Offline Air-Gapped HTML Bundle|99">
+              <label for="pkgEnt99"><strong>$99</strong> — Enterprise Key + Air-Gapped Bundle</label>
+            </div>
+          </fieldset>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
             <div>
               <label for="deskFirmName" style="display:block;font-size:0.8rem;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Organization / Firm Name *</label>
-              <input id="deskFirmName" name="firmName" type="text" required autocomplete="organization" placeholder="Apex Advisory LLP" oninput="updateDeskPreview()" class="form-input">
+              <input id="deskFirmName" name="firmName" type="text" required autocomplete="organization" placeholder="Apex Advisory LLP" class="form-input">
             </div>
             <div>
               <label for="deskBuyerEmail" style="display:block;font-size:0.8rem;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Work Email for Key Delivery *</label>
@@ -170,11 +181,11 @@
           </div>
           <div style="margin-bottom:14px;">
             <label for="deskNotes" style="display:block;font-size:0.8rem;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Practice Registration / Bar / CPA ID (Optional Preview)</label>
-            <input id="deskNotes" name="notes" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g., ICAI Reg #094812 or SRA #88412" oninput="updateDeskPreview()" class="form-input">
+            <input id="deskNotes" name="notes" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g., ICAI Reg #094812 or SRA #88412" class="form-input">
           </div>
           <div id="deskOrderMsg" role="status" aria-live="polite" style="font-size:0.82rem;margin-bottom:10px;display:none;"></div>
-          <button type="submit" id="deskSubmitBtn" style="width:100%;background:linear-gradient(135deg,#10b981,#059669);color:#04130e;font-weight:800;border:none;border-radius:8px;padding:13px;font-size:0.95rem;cursor:pointer;">
-            🧾 Generate Pro-Forma Invoice &amp; Request License Key
+          <button type="submit" id="deskSubmitBtn" style="width:100%;min-height:48px;background:linear-gradient(135deg,#10b981,#059669);color:#04130e;font-weight:800;border:none;border-radius:8px;padding:13px;font-size:0.95rem;cursor:pointer;">
+            🧾 Generate $49 Pro-Forma Invoice &amp; Request License Key
           </button>
         </form>
       </div>
@@ -215,12 +226,37 @@
           <a href="meeting-followup.html" style="color:#00f0ff;font-size:0.84rem;font-weight:700;">Launch EchoStream &rarr;</a>
         </div>
       </div>
+
+      <h3 style="text-align:center;font-size:1.2rem;margin:8px 0 16px;color:#e2e8f0;">+ All 8 Specialized Statutory, Security &amp; Compliance Calculators Included</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:44px;">
+        <a href="msme-43bh-calculator.html" class="suite-item" style="text-decoration:none;"><strong style="color:#fbbf24;">7. MSME Sec 16 &amp; 43B(h) Calculator</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">3x RBI monthly compound + buyer tax impact</div></a>
+        <a href="uk-late-payment-calculator.html" class="suite-item" style="text-decoration:none;"><strong style="color:#fbbf24;">8. UK Late Payment 1998 Calculator</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">8% + BoE Base + £40/£70/£100 statutory fee</div></a>
+        <a href="sbom-generator.html" class="suite-item" style="text-decoration:none;"><strong style="color:#38bdf8;">9. CycloneDX v1.5 SBOM Studio</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">npm, PyPI, Go &amp; Rust manifest converter</div></a>
+        <a href="secret-scanner.html" class="suite-item" style="text-decoration:none;"><strong style="color:#fb7185;">10. NexusShield Secret Sanitizer</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Shannon entropy + 12 credential redactors</div></a>
+        <a href="gdpr-dpa-generator.html" class="suite-item" style="text-decoration:none;"><strong style="color:#38bdf8;">11. GDPR Art. 28 DPA Generator</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Annex I–III + EU SCCs &amp; UK IDTA</div></a>
+        <a href="eu-ai-act-checker.html" class="suite-item" style="text-decoration:none;"><strong style="color:#38bdf8;">12. EU AI Act Risk &amp; Art. 50</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Reg 2024/1689 tier &amp; disclosure memo</div></a>
+        <a href="nda-checker.html" class="suite-item" style="text-decoration:none;"><strong style="color:#00f0ff;">13. NDA Residuals &amp; Risk Checker</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Unaided-memory &amp; non-compete detector</div></a>
+        <a href="scope-creep-calculator.html" class="suite-item" style="text-decoration:none;"><strong style="color:#c084fc;">14. Scope Creep &amp; Rush Calculator</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Change-order math + polite client email</div></a>
+      </div>
     </section>
   </main>
 
   <script src="whitelabel.js"></script>
   <script src="feedback.js"></script>
   <script>
+    function getSelectedPkgParts() {
+      const checked = document.querySelector('input[name="deskPkgRadio"]:checked');
+      return (checked ? checked.value : 'WL_FIRM_49|Agency & Firm White-Label Key (Up to 10 Seats)|49').split('|');
+    }
+
+    function updateSubmitBtnLabel() {
+      const [, , amt] = getSelectedPkgParts();
+      const btn = document.getElementById('deskSubmitBtn');
+      if (btn) {
+        btn.textContent = `🧾 Generate $${amt} Pro-Forma Invoice & Request License Key`;
+      }
+    }
+
     function updateDeskPreview() {
       const firm = document.getElementById('deskFirmName').value.trim() || 'Apex Advisory LLP';
       const cred = document.getElementById('deskNotes').value.trim() || 'Reg #90214';
@@ -229,8 +265,11 @@
     }
 
     function selectPackage(code, title, price) {
-      const sel = document.getElementById('deskPkgSelect');
-      sel.value = `${code}|${title}|${price}`;
+      const radios = document.querySelectorAll('input[name="deskPkgRadio"]');
+      radios.forEach(r => {
+        if (r.value.startsWith(code + '|')) r.checked = true;
+      });
+      updateSubmitBtnLabel();
       document.getElementById('orderDeskSection').scrollIntoView({ behavior: 'smooth' });
       document.getElementById('deskFirmName').focus();
     }
@@ -241,7 +280,7 @@
       const notes = document.getElementById('deskNotes').value.trim();
       const msgEl = document.getElementById('deskOrderMsg');
       const btn = document.getElementById('deskSubmitBtn');
-      const [packageCode, packageTitle, amountStr] = document.getElementById('deskPkgSelect').value.split('|');
+      const [packageCode, packageTitle, amountStr] = getSelectedPkgParts();
 
       if (!firmName) {
         document.getElementById('deskFirmName').focus();
@@ -266,13 +305,21 @@
       const orderId = await window.ITSGWhiteLabel.submitCommercialOrder(orderData);
       msgEl.style.display = 'block';
       msgEl.style.color = '#34d399';
-      msgEl.textContent = `✔ Order Reference ${orderId} generated! Opening your printable Pro-Forma Invoice...`;
+      msgEl.textContent = `✔ Order Reference ${orderId} ($${amountStr} USD) generated! Opening your printable Pro-Forma Invoice...`;
 
       const html = window.ITSGWhiteLabel.generateProFormaInvoiceHTML(orderId, orderData);
       const blob = new Blob([html], { type: 'text/html' });
       window.open(URL.createObjectURL(blob), '_blank');
       setTimeout(() => { btn.disabled = false; }, 1500);
     }
+
+    document.getElementById('deskOrderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitDeskOrder();
+    });
+    document.getElementById('deskOrderForm').addEventListener('change', updateSubmitBtnLabel);
+    document.getElementById('deskFirmName').addEventListener('input', updateDeskPreview);
+    document.getElementById('deskNotes').addEventListener('input', updateDeskPreview);
 
     function downloadBrandedConfigBundle() {
       const cfg = window.ITSGWhiteLabel && window.ITSGWhiteLabel.getConfig();
