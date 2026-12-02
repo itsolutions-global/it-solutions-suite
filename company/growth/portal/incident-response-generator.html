@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free SOC 2 &amp; NIST SP 800-61 Incident Response Plan (IRP) Generator (+ GDPR 72h &amp; CERT-In 6h SLAs) | 100% Client-Side</title>
+  <meta name="description" content="Generate a customized NIST SP 800-61 &amp; SOC 2 (CC7.3/CC7.4) Incident Response Plan with SEV-1 to SEV-4 triage SLAs, cloud containment playbooks, GDPR Art. 33 (72-hour), and India CERT-In (6-hour) breach reporting workflows 100% locally.">
+  <meta name="keywords" content="free SOC 2 incident response plan generator, NIST SP 800-61 template generator, CERT-In 6 hour incident response policy, GDPR 72 hour breach playbook, vCISO incident response template">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/incident-response-generator">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ComplianceForge NIST SP 800-61 & SOC 2 Incident Response Plan Generator",
+        "url": "https://itsolutions-global.vercel.app/incident-response-generator",
+        "applicationCategory": "SecurityApplication, BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the four phases of a NIST SP 800-61 Incident Response Plan for SOC 2?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NIST SP 800-61 structures incident handling into (1) Preparation, (2) Detection & Analysis (including SEV-1 to SEV-4 classification under SOC 2 CC7.3), (3) Containment, Eradication & Recovery (CC7.4), and (4) Post-Incident Activity / Blameless Root-Cause Analysis."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the statutory breach notification windows under GDPR and India CERT-In?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under EU/UK GDPR Article 33, controllers must notify the supervisory authority within 72 hours of becoming aware of a reportable personal data breach. Under India's CERT-In Directions of April 28, 2022, specified cyber security incidents must be reported to CERT-In within 6 hours of noticing or being brought to notice."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .irp-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 16px 60px; }
+    .irp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 22px; margin-top: 24px; align-items: start; }
+    .irp-card { background: rgba(13,19,34,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; text-align: left; }
+    .f-group { display: flex; flex-direction: column; gap: 0.3rem; margin-block-end: 1rem; }
+    .f-group label { font-weight: 700; font-size: 0.86rem; color: #e2e8f0; }
+    .f-inp { width: 100%; padding: 0.7rem 0.8rem; min-height: 48px; border-radius: 9px; background: #050811; color: #f8fafc; border: 1px solid rgba(255,255,255,0.24); font: inherit; font-size: max(1rem, 1em); box-sizing: border-box; }
+    .f-inp:focus-visible, button:focus-visible, input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+    fieldset.irp-set { border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px 14px; margin: 0 0 1rem; }
+    fieldset.irp-set legend { font-weight: 700; font-size: 0.85rem; color: #34d399; padding: 0 6px; }
+    .choice-row { display: flex; align-items: flex-start; gap: 8px; margin: 7px 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.4; }
+    .choice-row input { accent-color: #34d399; width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .irp-out { background: #050811; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 16px; min-height: 430px; max-height: 610px; overflow-y: auto; font-family: monospace; font-size: 0.81rem; line-height: 1.56; color: #e2e8f0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">ComplianceForge NIST &amp; SOC 2 IRP Studio</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="compliance-dossier.html" class="btn-nav">5-Part Dossier</a>
+        <a href="secret-scanner.html" class="btn-nav">Secret Sanitizer</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 vCISO / MSP White-Label</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="irp-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(16,185,129,0.14);color:#34d399;border:1px solid rgba(16,185,129,0.35);">
+        🛡️ NIST SP 800-61 + SOC 2 CC7.3/CC7.4 + GDPR 72h &amp; CERT-In 6h SLAs • 100% Client-Side
+      </span>
+      <h1 id="irpHeading" style="font-size:2.05rem;margin:14px 0 10px;">Free <span class="gradient-text">SOC 2 &amp; NIST Incident Response Plan</span> Generator</h1>
+      <p style="color:#94a3b8;max-width:780px;margin:0 auto;line-height:1.6;">
+        Pass enterprise security reviews and SOC 2 readiness checks without paying $2,500 for boilerplate templates. Generate a tailored 4-phase Incident Response Plan &amp; Breach Notification Playbook locally in your browser.
+      </p>
+    </div>
+
+    <div class="irp-grid">
+      <form id="irpForm" class="irp-card" aria-labelledby="irpHeading">
+        <div class="f-group">
+          <label for="irpOrg">Organization Legal Name</label>
+          <input type="text" id="irpOrg" name="irpOrg" autocomplete="organization" class="f-inp" value="NovaScale Cloud Technologies Inc." required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="f-group">
+            <label for="irpLead">Incident Commander / Security Lead</label>
+            <input type="text" id="irpLead" name="irpLead" class="f-inp" value="VP of Engineering &amp; Security" required>
+          </div>
+          <div class="f-group">
+            <label for="irpEmail">24/7 Security Escalation Email</label>
+            <input type="email" id="irpEmail" name="irpEmail" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" class="f-inp" value="security@novascale.example" required>
+          </div>
+        </div>
+
+        <fieldset class="irp-set">
+          <legend>Primary Cloud &amp; Identity Infrastructure</legend>
+          <div class="choice-row">
+            <input type="radio" id="infraAws" name="irpInfra" value="AWS (IAM, CloudTrail, GuardDuty, RDS) + GitHub Actions" checked>
+            <label for="infraAws">AWS + GitHub Actions</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="infraGcp" name="irpInfra" value="Google Cloud (Cloud IAM, Audit Logs, GKE) + GitHub/GitLab">
+            <label for="infraGcp">Google Cloud (GCP) + GitHub / GitLab</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="infraAzure" name="irpInfra" value="Microsoft Azure (Entra ID, Defender, AKS) + Azure DevOps">
+            <label for="infraAzure">Microsoft Azure &amp; Entra ID</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="infraVercel" name="irpInfra" value="Vercel / Cloudflare Edge + Managed Postgres (Supabase/Neon)">
+            <label for="infraVercel">Vercel / Cloudflare + Managed Postgres</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="irp-set">
+          <legend>Applicable Statutory Breach Notification Regimes</legend>
+          <div class="choice-row">
+            <input type="checkbox" id="regGdpr" name="regGdpr" checked>
+            <label for="regGdpr">EU / UK GDPR Art. 33 &amp; 34 (72-Hour Supervisory Authority + Controller SLA)</label>
+          </div>
+          <div class="choice-row">
+            <input type="checkbox" id="regCertIn" name="regCertIn">
+            <label for="regCertIn">India CERT-In Directions 2022 (6-Hour Mandatory Cyber Incident Reporting + 180-Day Logs)</label>
+          </div>
+          <div class="choice-row">
+            <input type="checkbox" id="regUsState" name="regUsState" checked>
+            <label for="regUsState">US State Breach Laws (CCPA/CPRA, NY SHIELD) &amp; B2B Customer Contract SLAs</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" style="width:100%;min-height:48px;background:linear-gradient(135deg,#10b981,#0ea5e9);color:#04130e;font-weight:800;border:none;border-radius:10px;padding:12px 18px;font-size:0.95rem;cursor:pointer;">
+          ⚡ Synthesize NIST SP 800-61 &amp; SOC 2 IRP (.md)
+        </button>
+
+        <p style="font-size:0.75rem;color:#fde68a;margin:10px 0 0;line-height:1.45;">
+          ⚠ Operational security policy template; does not constitute formal legal advice. Customize contact trees and test via tabletop exercise.
+        </p>
+      </form>
+
+      <div class="irp-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:0.78rem;font-weight:800;padding:4px 12px;border-radius:99px;background:rgba(16,185,129,0.16);color:#34d399;">SOC 2 CC7.3 / NIST READY</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="irpCopyBtn" style="background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.45);border-radius:6px;padding:6px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">📋 Copy Policy</button>
+            <button type="button" id="irpDownloadBtn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.45);border-radius:6px;padding:6px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">📥 Download .md</button>
+          </div>
+        </div>
+        <div id="irpStatus" role="status" aria-live="polite" style="font-size:0.78rem;color:#34d399;margin-bottom:8px;"></div>
+        <div id="irpOut" class="irp-out"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const NIST_IRP_SEVERITY_MATRIX = [
+      'SEV-1 (Critical — 15m Ack): Confirmed production data exfiltration, active ransomware, leaked root/IAM keys, or complete multi-tenant outage.',
+      'SEV-2 (High — 1h Ack): Isolated credential exposure, unpatched critical CVE in production dependency, or single-tenant unauthorized access.',
+      'SEV-3 (Medium — 4h Ack): Suspicious authentication anomalies blocked by MFA/WAF or non-production secret leak.',
+      'SEV-4 (Low — 24h Ack): Policy violation, phishing attempt caught prior to execution, or informational audit finding.'
+    ];
+
+    function buildIrp(announce) {
+      const org = (document.getElementById('irpOrg').value || 'Organization').trim();
+      const lead = (document.getElementById('irpLead').value || 'Security Lead').trim();
+      const email = (document.getElementById('irpEmail').value || 'security@example.com').trim();
+      const infraEl = document.querySelector('input[name="irpInfra"]:checked');
+      const infra = infraEl ? infraEl.value : 'Cloud Infrastructure';
+      const gdpr = document.getElementById('regGdpr').checked;
+      const certIn = document.getElementById('regCertIn').checked;
+      const usState = document.getElementById('regUsState').checked;
+      const today = new Date().toISOString().slice(0, 10);
+
+      const slaBullets = [];
+      if (certIn) {
+        slaBullets.push('- **India CERT-In (6-Hour Window):** Report covered cyber security incidents to `incident@cert-in.org.in` within **6 hours** of detection per CERT-In Directions dated April 28, 2022, and preserve NTP-synchronized system logs for 180 rolling days.');
+      }
+      if (gdpr) {
+        slaBullets.push('- **EU / UK GDPR Articles 33 & 34 (72-Hour Window):** Notify affected Data Controllers without undue delay (per DPA SLA, typically <= 48 hours) and, where acting as Controller, notify the competent Supervisory Authority within **72 hours** of awareness.');
+      }
+      if (usState) {
+        slaBullets.push('- **US State & Enterprise Contractual SLAs:** Notify impacted enterprise customers and state Attorneys General in accordance with CCPA/CPRA, NY SHIELD Act, and executed MSA/DPA timelines.');
+      }
+      if (slaBullets.length === 0) {
+        slaBullets.push('- **Customer Contractual Notice:** Notify affected customers without undue delay per Master Services Agreement obligations.');
+      }
+
+      const brand = window.ITSGWhiteLabel
+        ? window.ITSGWhiteLabel.getAttribution('ComplianceForge IRP Studio', 'Incident Response Plan (NIST SP 800-61)')
+        : '*Generated locally via ComplianceForge — IT Solutions Global (100% Client-Side • Zero Cloud Uploads)*';
+
+      const doc = `# INFORMATION SECURITY INCIDENT RESPONSE PLAN (IRP)
+**Organization:** ${org}
+**Aligned Standards:** NIST SP 800-61 Rev. 2/3 • AICPA SOC 2 (CC7.3, CC7.4, CC7.5) • ISO/IEC 27001 A.5.24
+**Effective / Last Reviewed:** ${today}
+**Incident Commander:** ${lead} (${email})
+**Covered Environment:** ${infra}
+
+> **Operational Governance Notice:** This document serves as an operational Incident Response Policy template and must be validated through annual tabletop exercises and reviewed by legal counsel for jurisdiction-specific obligations.
+
+---
+
+## 1. Purpose & Scope
+This Incident Response Plan establishes deterministic procedures for ${org} personnel to detect, triage, contain, eradicate, and recover from security events impacting production infrastructure, source code repositories, customer data, or corporate endpoints.
+
+## 2. Severity Classification & Triage SLAs (SOC 2 CC7.3)
+${NIST_IRP_SEVERITY_MATRIX.map(s => `- **${s}**`).join('\n')}
+
+## 3. Four-Phase NIST SP 800-61 Execution Runbook
+
+### Phase I — Preparation
+1. Enforce hardware/TOTP MFA, least-privilege IAM roles, immutable audit logging across ${infra}, and automated pre-commit secret scanning + CycloneDX v1.5 SBOM tracking.
+2. Maintain an out-of-band emergency war-room channel independent of primary production infrastructure.
+
+### Phase II — Detection & Analysis
+1. All suspected anomalies, leaked tokens, or customer abuse reports are escalated immediately to **${email}** and assigned an Incident Ticket ID and Severity (`SEV-1` to `SEV-4`).
+2. Preserve volatile forensic evidence (cloud audit logs, container snapshots, access timestamps) **before** terminating or overwriting compromised instances.
+
+### Phase III — Containment, Eradication & Recovery (SOC 2 CC7.4)
+1. **Short-Term Containment (0–30 mins):** Isolate affected network segments/pods, revoke compromised IAM/OAuth/API tokens, invalidate active session JWTs, and block malicious IPs at the edge WAF.
+2. **Eradication:** Rotate all potentially exposed secrets, patch vulnerable dependencies verified against SBOM manifests, and redeploy clean immutable builds from verified Git commits.
+3. **Recovery:** Restore services incrementally with heightened log monitoring and verify data integrity checksums prior to closing containment.
+
+### Phase IV — Regulatory Notification & Post-Incident RCA (SOC 2 CC7.5)
+${slaBullets.join('\n')}
+- **Blameless Post-Mortem:** Within five (5) business days of resolution, publish an internal Root-Cause Analysis (RCA) documenting timeline, blast radius, detection gap, and preventative engineering controls.
+
+---
+**APPROVED BY:** ___________________________ (${lead}, ${org})
+
+${brand}`;
+
+      document.getElementById('irpOut').textContent = doc;
+      if (announce) {
+        document.getElementById('irpStatus').textContent = `Synthesized NIST SP 800-61 & SOC 2 IRP for ${org}.`;
+      }
+    }
+
+    document.getElementById('irpForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      buildIrp(true);
+    });
+    document.getElementById('irpForm').addEventListener('change', function() {
+      buildIrp(false);
+    });
+    document.getElementById('irpForm').addEventListener('input', function() {
+      buildIrp(false);
+    });
+    document.getElementById('irpCopyBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText(document.getElementById('irpOut').textContent || '');
+      document.getElementById('irpStatus').textContent = 'Copied Incident Response Plan Markdown to clipboard.';
+    });
+    document.getElementById('irpDownloadBtn').addEventListener('click', function() {
+      const blob = new Blob([document.getElementById('irpOut').textContent || ''], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'SOC2_NIST_Incident_Response_Plan.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      document.getElementById('irpStatus').textContent = 'Downloaded SOC2_NIST_Incident_Response_Plan.md.';
+    });
+
+    window.addEventListener('DOMContentLoaded', function() { buildIrp(false); });
+  </script>
+</body>
+</html>
