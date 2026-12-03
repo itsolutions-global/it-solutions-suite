@@ -220,6 +220,25 @@ class NexusShieldScannerTests(unittest.TestCase):
             self.assertIn("findings", data)
             self.assertEqual(data["counts"]["Critical"], 1)
 
+    def test_12_modern_ai_saas_and_jwt_secret_patterns(self):
+        """Validates detection of Anthropic, GitLab PAT, SendGrid, and JWT Bearer credentials."""
+        ant_tok = "sk-" + "ant-api03-abcdefghijklmnopqrstuvwxyz123456"
+        gl_tok = "glpat-" + "1234567890abcdefghijklmnop"
+        sg_tok = "SG." + "abcdefghijklmnop" + "." + "1234567890abcdefghijklmnop"
+        jwt_tok = "eyJ" + "hbGciOiJIUzI1NiJ9" + ".eyJ" + "zdWIiOiIxMjM0NTY3ODkwIn0" + ".Sfl" + "KxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+        sample = (
+            f'ANTHROPIC_API_KEY = "{ant_tok}"\n'
+            f'GITLAB_TOKEN = "{gl_tok}"\n'
+            f'SENDGRID_KEY = "{sg_tok}"\n'
+            f'AUTH_BEARER = "{jwt_tok}"\n'
+        )
+        findings = self.secret_scanner.scan_content(sample, "saas_secrets.py")
+        rule_ids = {f["id"] for f in findings}
+        self.assertIn("SEC-ANTHROPIC-KEY", rule_ids)
+        self.assertIn("SEC-GITLAB-PAT", rule_ids)
+        self.assertIn("SEC-SENDGRID-KEY", rule_ids)
+        self.assertIn("SEC-JWT-BEARER", rule_ids)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -80,6 +80,38 @@ SECRET_PATTERNS: List[Dict[str, Any]] = [
         "category": "Cloud Credentials",
         "pattern": re.compile(r"\b(AIza[0-9A-Za-z-_]{35})\b"),
         "description": "Exposed Google Cloud / Maps / Firebase service API key."
+    },
+    {
+        "id": "SEC-ANTHROPIC-KEY",
+        "name": "Anthropic Claude API Key",
+        "severity": "Critical",
+        "category": "AI / API Credentials",
+        "pattern": re.compile(r"\b(sk-ant-[A-Za-z0-9_\-]{20,})\b"),
+        "description": "Exposed Anthropic Claude production API key."
+    },
+    {
+        "id": "SEC-GITLAB-PAT",
+        "name": "GitLab Personal Access Token",
+        "severity": "High",
+        "category": "Source Control Credentials",
+        "pattern": re.compile(r"\b(glpat-[A-Za-z0-9_\-]{20,})\b"),
+        "description": "Exposed GitLab personal or project access token."
+    },
+    {
+        "id": "SEC-SENDGRID-KEY",
+        "name": "SendGrid API Key",
+        "severity": "High",
+        "category": "Communication Credentials",
+        "pattern": re.compile(r"\b(SG\.[A-Za-z0-9_\-]{16,}\.[A-Za-z0-9_\-]{20,})\b"),
+        "description": "Exposed SendGrid email delivery API key."
+    },
+    {
+        "id": "SEC-JWT-BEARER",
+        "name": "JSON Web Token (JWT)",
+        "severity": "High",
+        "category": "Authentication Credentials",
+        "pattern": re.compile(r"\b(eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,})\b"),
+        "description": "Hardcoded signed JWT authentication or service bearer token."
     }
 ]
 
