@@ -46,6 +46,7 @@ class TestPortalWebTools(unittest.TestCase):
             "scope-creep-calculator.html",
             "eu-ai-act-checker.html",
             "incident-response-generator.html",
+            "eu-late-payment-calculator.html",
             "solutions.html",
             "whitelabel.js",
             "styles.css",
@@ -131,6 +132,7 @@ class TestPortalWebTools(unittest.TestCase):
             "/scope-creep-calculator",
             "/eu-ai-act-checker",
             "/incident-response-generator",
+            "/eu-late-payment-calculator",
             "/solutions.html",
             "/solutions",
             "/whitelabel.js",
@@ -204,6 +206,7 @@ class TestPortalWebTools(unittest.TestCase):
             ("scope-creep-calculator.html", "SCOPE_MULTIPLIER_LABELS"),
             ("eu-ai-act-checker.html", "EU_AI_ACT_TIERS"),
             ("incident-response-generator.html", "NIST_IRP_SEVERITY_MATRIX"),
+            ("eu-late-payment-calculator.html", "EU_DIRECTIVE_MARGIN_PCT"),
         ]:
             content = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn(token, content)

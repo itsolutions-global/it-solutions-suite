@@ -38,6 +38,8 @@
     { "source": "/eu-ai-act-checker", "destination": "/company/growth/portal/eu-ai-act-checker.html" },
     { "source": "/incident-response-generator.html", "destination": "/company/growth/portal/incident-response-generator.html" },
     { "source": "/incident-response-generator", "destination": "/company/growth/portal/incident-response-generator.html" },
+    { "source": "/eu-late-payment-calculator.html", "destination": "/company/growth/portal/eu-late-payment-calculator.html" },
+    { "source": "/eu-late-payment-calculator", "destination": "/company/growth/portal/eu-late-payment-calculator.html" },
     { "source": "/whitelabel.js", "destination": "/company/growth/portal/whitelabel.js" },
     { "source": "/styles.css", "destination": "/company/growth/portal/styles.css" },
     { "source": "/app.js", "destination": "/company/growth/portal/app.js" },

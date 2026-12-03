@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free EU Late Payment Directive 2011/7/EU Calculator (ECB Rate + 8% + €40 Recovery Fee) | 100% Client-Side</title>
+  <meta name="description" content="Calculate statutory B2B late-payment interest under EU Directive 2011/7/EU (ECB reference rate + at least 8 percentage points) plus the mandatory EUR 40 fixed recovery compensation and draft a polite notice 100% locally.">
+  <meta name="keywords" content="EU late payment directive 2011/7/EU calculator, ECB rate plus 8 percent late payment calculator, EUR 40 recovery fee B2B invoice, EU commercial debt interest calculator, ClaimForge EU">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/eu-late-payment-calculator">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ClaimForge EU Directive 2011/7/EU Late Payment Calculator",
+        "url": "https://itsolutions-global.vercel.app/eu-late-payment-calculator",
+        "applicationCategory": "FinanceApplication, BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the statutory interest rate under EU Late Payment Directive 2011/7/EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Directive 2011/7/EU (Article 2(6)), the statutory interest rate for late payment in commercial transactions is the European Central Bank (ECB) main refinancing reference rate (or national central bank equivalent for non-Eurozone Member States) plus at least 8 percentage points."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When can a B2B supplier claim the EUR 40 fixed recovery fee under Directive 2011/7/EU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Article 6 of Directive 2011/7/EU, whenever statutory interest for late payment becomes payable in a commercial transaction, the creditor is entitled to obtain a minimum fixed sum of EUR 40 as compensation for recovery costs without the necessity of a reminder."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .eu-wrap { max-width: 1080px; margin: 0 auto; padding: 36px 16px 60px; }
+    .eu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; margin-top: 24px; align-items: start; }
+    .eu-card { background: rgba(13,19,34,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; text-align: left; }
+    .f-group { display: flex; flex-direction: column; gap: 0.3rem; margin-block-end: 1rem; }
+    .f-group label { font-weight: 700; font-size: 0.86rem; color: #e2e8f0; }
+    .f-inp { width: 100%; padding: 0.7rem 0.8rem; min-height: 48px; border-radius: 9px; background: #050811; color: #f8fafc; border: 1px solid rgba(255,255,255,0.24); font: inherit; font-size: max(1rem, 1em); box-sizing: border-box; }
+    .f-inp:focus-visible, button:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+    .eu-out { background: #050811; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 16px; min-height: 360px; max-height: 540px; overflow-y: auto; font-family: monospace; font-size: 0.81rem; line-height: 1.56; color: #e2e8f0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">ClaimForge EU Directive 2011/7/EU</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="payment-recovery.html" class="btn-nav" style="color:#fbbf24;">Full Multi-Country Recovery</a>
+        <a href="uk-late-payment-calculator.html" class="btn-nav">UK 1998 Calculator</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 Agency / Legal White-Label</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="eu-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(251,191,36,0.14);color:#fbbf24;border:1px solid rgba(251,191,36,0.35);">
+        🇪🇺 EU Directive 2011/7/EU • ECB Base Rate + 8% + €40 Fixed Fee • 100% Browser Local
+      </span>
+      <h1 id="euCalcHeading" style="font-size:2.05rem;margin:14px 0 10px;">Free <span class="gradient-text">EU Directive 2011/7/EU</span> Late Payment Interest Calculator</h1>
+      <p style="color:#94a3b8;max-width:760px;margin:0 auto;line-height:1.6;">
+        Compute statutory daily &amp; total overdue B2B invoice interest (ECB Reference Rate + 8% statutory margin) plus the Article 6 EUR 40 fixed recovery fee, and generate a formal settlement notice 100% locally.
+      </p>
+    </div>
+
+    <div class="eu-grid">
+      <form id="euCalcForm" class="eu-card" aria-labelledby="euCalcHeading">
+        <div class="f-group">
+          <label for="euPrincipal">Overdue Invoice Principal (EUR)</label>
+          <input type="text" id="euPrincipal" name="euPrincipal" inputmode="decimal" class="f-inp" value="8500" required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="f-group">
+            <label for="euDays">Days Overdue (Past Due Date)</label>
+            <input type="text" id="euDays" name="euDays" inputmode="numeric" class="f-inp" value="45" required>
+          </div>
+          <div class="f-group">
+            <label for="euEcbRate">ECB Reference Rate (% p.a., Editable)</label>
+            <input type="text" id="euEcbRate" name="euEcbRate" inputmode="decimal" class="f-inp" value="3.40" required>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label for="euInvRef">Invoice Reference &amp; Debtor Company</label>
+          <input type="text" id="euInvRef" name="euInvRef" class="f-inp" value="INV-2026-412 — NordTech GmbH">
+        </div>
+
+        <button type="submit" style="width:100%;min-height:48px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#090d16;font-weight:800;border:none;border-radius:10px;padding:12px 18px;font-size:0.95rem;cursor:pointer;">
+          ⚡ Calculate EU 2011/7/EU Interest &amp; Draft Notice
+        </button>
+
+        <p style="font-size:0.75rem;color:#fde68a;margin:10px 0 0;line-height:1.45;">
+          ⚠ Informational calculation estimate; verify the current ECB semi-annual reference rate (updated Jan 1 &amp; Jul 1) and Member State transposition rules. Not formal legal advice.
+        </p>
+      </form>
+
+      <div class="eu-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <span id="euTotalBadge" style="font-size:0.8rem;font-weight:800;padding:4px 12px;border-radius:99px;background:rgba(251,191,36,0.16);color:#fbbf24;">CLAIM READY</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="euCopyBtn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.45);border-radius:6px;padding:6px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">📋 Copy Notice</button>
+            <a href="payment-recovery.html" style="text-decoration:none;background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.35);border-radius:6px;padding:6px 12px;font-size:0.78rem;font-weight:700;">Full ClaimForge &rarr;</a>
+          </div>
+        </div>
+        <div id="euStatus" role="status" aria-live="polite" style="font-size:0.78rem;color:#34d399;margin-bottom:8px;"></div>
+        <div id="euOut" class="eu-out"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const EU_DIRECTIVE_MARGIN_PCT = 8.0;
+    const EU_FIXED_RECOVERY_EUR = 40.0;
+
+    function calcEuLatePayment(announce) {
+      const principal = Math.max(0, parseFloat(document.getElementById('euPrincipal').value) || 0);
+      const days = Math.max(0, parseInt(document.getElementById('euDays').value, 10) || 0);
+      const ecbRate = Math.max(0, parseFloat(document.getElementById('euEcbRate').value) || 0);
+      const ref = (document.getElementById('euInvRef').value || 'Overdue B2B Invoice').trim();
+
+      const statutoryAnnualPct = Math.round((ecbRate + EU_DIRECTIVE_MARGIN_PCT) * 100) / 100;
+      const dailyInterest = (principal * (statutoryAnnualPct / 100)) / 365;
+      const accruedInterest = Math.round(dailyInterest * days * 100) / 100;
+      const fixedFee = (principal > 0 && days > 0) ? EU_FIXED_RECOVERY_EUR : 0;
+      const grandTotal = Math.round((principal + accruedInterest + fixedFee) * 100) / 100;
+
+      document.getElementById('euTotalBadge').textContent = `TOTAL CLAIM: EUR ${grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const brand = window.ITSGWhiteLabel
+        ? window.ITSGWhiteLabel.getAttribution('ClaimForge EU 2011/7/EU Calculator', 'Statutory Late-Payment Notice')
+        : '*Calculated locally via ClaimForge — IT Solutions Global (100% Client-Side • Zero Cloud Uploads)*';
+
+      const text = `EU DIRECTIVE 2011/7/EU STATUTORY LATE-PAYMENT STATEMENT
+====================================================================
+Reference / Debtor : ${ref}
+Overdue Principal  : EUR ${principal.toFixed(2)}
+Days Past Due      : ${days} days
+Applied Rate       : ${statutoryAnnualPct.toFixed(2)}% p.a. (ECB ${ecbRate.toFixed(2)}% + ${EU_DIRECTIVE_MARGIN_PCT.toFixed(2)}% statutory margin)
+Daily Accrual      : EUR ${dailyInterest.toFixed(4)} / day
+Accrued Interest   : EUR ${accruedInterest.toFixed(2)} (Art. 3)
+Fixed Recovery Fee : EUR ${fixedFee.toFixed(2)} (Art. 6 minimum compensation)
+--------------------------------------------------------------------
+ESTIMATED TOTAL DUE: EUR ${grandTotal.toFixed(2)}
+
+--------------------------------------------------------------------
+DRAFT REMINDER NOTICE (DIRECTIVE 2011/7/EU)
+--------------------------------------------------------------------
+Subject: Overdue Commercial Invoice Settlement — ${ref}
+
+Dear Accounts Payable Team,
+
+Our records indicate that ${ref} (principal EUR ${principal.toFixed(2)}) is now ${days} days past its agreed payment due date.
+
+Under EU Late Payment Directive 2011/7/EU (Article 3 & Article 6), commercial invoices past due accrue statutory interest at ${statutoryAnnualPct.toFixed(2)}% per annum (EUR ${accruedInterest.toFixed(2)} accrued to date) plus the mandatory minimum EUR ${fixedFee.toFixed(2)} fixed recovery compensation, bringing the current balance to EUR ${grandTotal.toFixed(2)} (accruing EUR ${dailyInterest.toFixed(2)}/day until settled).
+
+Please remit the overdue balance or confirm your wire transfer date within five (5) business days so we can close this matter amicably.
+
+Best regards,
+
+${brand}`;
+
+      document.getElementById('euOut').textContent = text;
+      if (announce) {
+        document.getElementById('euStatus').textContent = `Calculated EUR ${grandTotal.toFixed(2)} total claim (${statutoryAnnualPct.toFixed(2)}% p.a.).`;
+      }
+    }
+
+    document.getElementById('euCalcForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      calcEuLatePayment(true);
+    });
+    document.getElementById('euCalcForm').addEventListener('input', function() {
+      calcEuLatePayment(false);
+    });
+    document.getElementById('euCopyBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText(document.getElementById('euOut').textContent || '');
+      document.getElementById('euStatus').textContent = 'Copied EU Directive 2011/7/EU statement & notice to clipboard.';
+    });
+
+    window.addEventListener('DOMContentLoaded', function() { calcEuLatePayment(false); });
+  </script>
+</body>
+</html>
