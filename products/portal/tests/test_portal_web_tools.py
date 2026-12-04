@@ -48,6 +48,7 @@ class TestPortalWebTools(unittest.TestCase):
             "incident-response-generator.html",
             "eu-late-payment-calculator.html",
             "freelance-nonpayment-calculator.html",
+            "ci-security-gate-generator.html",
             "solutions.html",
             "whitelabel.js",
             "styles.css",
@@ -137,6 +138,7 @@ class TestPortalWebTools(unittest.TestCase):
             "/incident-response-generator",
             "/eu-late-payment-calculator",
             "/freelance-nonpayment-calculator",
+            "/ci-security-gate-generator",
             "/solutions.html",
             "/solutions",
             "/whitelabel.js",
@@ -212,6 +214,7 @@ class TestPortalWebTools(unittest.TestCase):
             ("incident-response-generator.html", "NIST_IRP_SEVERITY_MATRIX"),
             ("eu-late-payment-calculator.html", "EU_DIRECTIVE_MARGIN_PCT"),
             ("freelance-nonpayment-calculator.html", "US_FREELANCE_STATUTES"),
+            ("ci-security-gate-generator.html", "CI_GATE_TARGETS"),
         ]:
             content = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn(token, content)

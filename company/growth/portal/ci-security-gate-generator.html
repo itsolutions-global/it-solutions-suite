@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free GitHub Actions Secret Scan &amp; CycloneDX SBOM YAML Generator (+ Git Pre-Commit Hook) | NexusShield</title>
+  <meta name="description" content="Generate a ready-to-commit GitHub Actions security workflow (.github/workflows/nexusshield.yml) and local Git pre-commit hook that blocks leaked API keys and generates CycloneDX v1.5 SBOMs in pure Python stdlib.">
+  <meta name="keywords" content="GitHub Actions secret scan yaml generator, CycloneDX SBOM github action, git pre-commit secret scanner hook, zero dependency SAST CI gate, NexusShield">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/ci-security-gate-generator">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "NexusShield CI/CD & Pre-Commit Security Gate Generator",
+        "url": "https://itsolutions-global.vercel.app/ci-security-gate-generator",
+        "applicationCategory": "DeveloperApplication, SecurityApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the NexusShield GitHub Action gate work without external API keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NexusShield (via pip install it-solutions-suite) runs 100% in pure Python 3.8+ standard library with zero third-party runtime dependencies. Your CI runner never sends source code, .env secrets, or dependency manifests to external SaaS endpoints."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it generate a CycloneDX v1.5 SBOM artifact automatically on every release or push?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enabling the CycloneDX SBOM toggle appends an automated `it-solutions shield sbom . --output sbom.cdx.json` step and uploads the SBOM artifact in GitHub Actions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .ci-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 16px 60px; }
+    .ci-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 22px; margin-top: 24px; align-items: start; }
+    .ci-card { background: rgba(13,19,34,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; text-align: left; }
+    .f-group { display: flex; flex-direction: column; gap: 0.3rem; margin-block-end: 1rem; }
+    .f-group label { font-weight: 700; font-size: 0.86rem; color: #e2e8f0; }
+    .f-inp { width: 100%; padding: 0.7rem 0.8rem; min-height: 48px; border-radius: 9px; background: #050811; color: #f8fafc; border: 1px solid rgba(255,255,255,0.24); font: inherit; font-size: max(1rem, 1em); box-sizing: border-box; }
+    .f-inp:focus-visible, button:focus-visible, input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+    fieldset.ci-set { border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px 14px; margin: 0 0 1rem; }
+    fieldset.ci-set legend { font-weight: 700; font-size: 0.85rem; color: #38bdf8; padding: 0 6px; }
+    .choice-row { display: flex; align-items: flex-start; gap: 8px; margin: 7px 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.4; }
+    .choice-row input { accent-color: #00f0ff; width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .ci-out { background: #050811; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 16px; min-height: 410px; max-height: 580px; overflow-y: auto; font-family: monospace; font-size: 0.81rem; line-height: 1.56; color: #e2e8f0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">NexusShield CI/CD &amp; Pre-Commit Studio</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="secret-scanner.html" class="btn-nav">Secret Sanitizer</a>
+        <a href="sbom-generator.html" class="btn-nav">CycloneDX SBOM</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 Security Firm White-Label</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ci-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);">
+        🪝 GitHub Actions YAML + Git Pre-Commit Hook + CycloneDX v1.5 SBOM • Zero External Deps
+      </span>
+      <h1 id="ciHeading" style="font-size:2.05rem;margin:14px 0 10px;">Free <span class="gradient-text">CI/CD Secret Gate &amp; SBOM</span> Workflow Generator</h1>
+      <p style="color:#94a3b8;max-width:770px;margin:0 auto;line-height:1.6;">
+        Block leaked AWS, OpenAI, Anthropic, Stripe, GitHub, and JWT secrets before they reach your main branch—and export CycloneDX v1.5 SBOMs automatically using <code>pip install it-solutions-suite</code>.
+      </p>
+    </div>
+
+    <div class="ci-grid">
+      <form id="ciForm" class="ci-card" aria-labelledby="ciHeading">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="f-group">
+            <label for="ciBranch">Default Protected Branch</label>
+            <input type="text" id="ciBranch" name="ciBranch" autocorrect="off" autocapitalize="none" spellcheck="false" class="f-inp" value="main" required>
+          </div>
+          <div class="f-group">
+            <label for="ciThreshold">Minimum Security Score (0–100)</label>
+            <input type="text" id="ciThreshold" name="ciThreshold" inputmode="numeric" class="f-inp" value="85" required>
+          </div>
+        </div>
+
+        <fieldset class="ci-set">
+          <legend>Output Target Format</legend>
+          <div class="choice-row">
+            <input type="radio" id="fmtGha" name="ciFmt" value="GITHUB_ACTIONS" checked>
+            <label for="fmtGha">GitHub Actions Workflow (<code>.github/workflows/nexusshield.yml</code>)</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="fmtHook" name="ciFmt" value="GIT_HOOK">
+            <label for="fmtHook">Local Git Pre-Commit Hook (<code>.git/hooks/pre-commit</code>)</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="fmtPreCommit" name="ciFmt" value="PRE_COMMIT_YAML">
+            <label for="fmtPreCommit">pre-commit Framework Config (<code>.pre-commit-config.yaml</code>)</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ci-set">
+          <legend>Pipeline Security Gates</legend>
+          <div class="choice-row">
+            <input type="checkbox" id="gateSbom" name="gateSbom" checked>
+            <label for="gateSbom">Generate &amp; archive CycloneDX v1.5 SBOM (<code>sbom.cdx.json</code>)</label>
+          </div>
+          <div class="choice-row">
+            <input type="checkbox" id="gateHist" name="gateHist">
+            <label for="gateHist">Audit recent Git commit history (<code>scan-history -n 25</code>)</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" style="width:100%;min-height:48px;background:linear-gradient(135deg,#00f0ff,#3b82f6);color:#040711;font-weight:800;border:none;border-radius:10px;padding:12px 18px;font-size:0.95rem;cursor:pointer;">
+          ⚡ Generate Security Gate Config
+        </button>
+      </form>
+
+      <div class="ci-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <span id="ciFileBadge" style="font-size:0.78rem;font-weight:800;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.16);color:#38bdf8;">.github/workflows/nexusshield.yml</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="ciCopyBtn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.45);border-radius:6px;padding:6px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">📋 Copy Config</button>
+          </div>
+        </div>
+        <div id="ciStatus" role="status" aria-live="polite" style="font-size:0.78rem;color:#34d399;margin-bottom:8px;"></div>
+        <div id="ciOut" class="ci-out"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const CI_GATE_TARGETS = {
+      GITHUB_ACTIONS: '.github/workflows/nexusshield.yml',
+      GIT_HOOK: '.git/hooks/pre-commit',
+      PRE_COMMIT_YAML: '.pre-commit-config.yaml'
+    };
+
+    function buildCiConfig(announce) {
+      const branch = (document.getElementById('ciBranch').value || 'main').trim();
+      const threshold = Math.min(100, Math.max(0, parseInt(document.getElementById('ciThreshold').value, 10) || 85));
+      const fmtEl = document.querySelector('input[name="ciFmt"]:checked');
+      const fmt = fmtEl ? fmtEl.value : 'GITHUB_ACTIONS';
+      const doSbom = document.getElementById('gateSbom').checked;
+      const doHist = document.getElementById('gateHist').checked;
+
+      document.getElementById('ciFileBadge').textContent = CI_GATE_TARGETS[fmt];
+      let cfg = '';
+
+      if (fmt === 'GIT_HOOK') {
+        cfg = `#!/usr/bin/env sh
+# NexusShield Zero-Dependency Local Pre-Commit Hook
+# Install CLI once: pip install it-solutions-suite
+
+echo "[NexusShield] Scanning staged workspace (fail-under ${threshold})..."
+it-solutions shield scan . --fail-under ${threshold}
+STATUS=$?
+if [ "$STATUS" -ne 0 ]; then
+  echo "[BLOCKED] Secret leak or critical CVE detected. Remediate before committing."
+  exit 1
+fi
+${doSbom ? 'it-solutions shield sbom . --output sbom.cdx.json >/dev/null 2>&1 || true\n' : ''}exit 0`;
+      } else if (fmt === 'PRE_COMMIT_YAML') {
+        cfg = `# Add to .pre-commit-config.yaml
+repos:
+  - repo: local
+    hooks:
+      - id: nexusshield-secret-gate
+        name: NexusShield SAST & Secret Gate
+        entry: it-solutions shield scan . --fail-under ${threshold}
+        language: system
+        pass_filenames: false${doSbom ? `
+      - id: nexusshield-sbom
+        name: Generate CycloneDX v1.5 SBOM
+        entry: it-solutions shield sbom . --output sbom.cdx.json
+        language: system
+        pass_filenames: false` : ''}`;
+      } else {
+        cfg = `name: NexusShield Security & SBOM Gate
+
+on:
+  push:
+    branches: [ "${branch}" ]
+  pull_request:
+    branches: [ "${branch}" ]
+
+jobs:
+  nexusshield-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4${doHist ? '\n        with:\n          fetch-depth: 30' : ''}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install IT Solutions Suite (Zero External Deps)
+        run: pip install it-solutions-suite
+
+      - name: Run NexusShield SAST & Secret Scan
+        run: it-solutions shield scan . --fail-under ${threshold} --output nexusshield-report.json
+${doHist ? `
+      - name: Audit Recent Git Commit History for Historical Secrets
+        run: it-solutions shield scan-history . --commits 25 --output git-history-audit.json
+` : ''}${doSbom ? `
+      - name: Generate CycloneDX v1.5 SBOM
+        if: always()
+        run: it-solutions shield sbom . --output sbom.cdx.json
+
+      - name: Upload CycloneDX SBOM & Audit Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexusshield-security-bundle
+          path: |
+            sbom.cdx.json
+            nexusshield-report.json${doHist ? '\n            git-history-audit.json' : ''}
+` : ''}`;
+      }
+
+      document.getElementById('ciOut').textContent = cfg;
+      if (announce) {
+        document.getElementById('ciStatus').textContent = `Generated ${CI_GATE_TARGETS[fmt]} (fail-under ${threshold}).`;
+      }
+    }
+
+    document.getElementById('ciForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      buildCiConfig(true);
+    });
+    document.getElementById('ciForm').addEventListener('change', function() {
+      buildCiConfig(false);
+    });
+    document.getElementById('ciForm').addEventListener('input', function() {
+      buildCiConfig(false);
+    });
+    document.getElementById('ciCopyBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText(document.getElementById('ciOut').textContent || '');
+      document.getElementById('ciStatus').textContent = 'Copied configuration to clipboard.';
+    });
+
+    window.addEventListener('DOMContentLoaded', function() { buildCiConfig(false); });
+  </script>
+</body>
+</html>
