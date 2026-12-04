@@ -262,6 +262,19 @@ class TestEchoStream(unittest.TestCase):
         self.assertIsNotNone(liam_task)
         self.assertIn("Tomorrow", liam_task["due_date"])
 
+    def test_13_voiceguard_modern_ai_and_jwt_redaction(self):
+        """Verifies VoiceGuard redacts Anthropic, GitLab PAT, SendGrid, and JWT credentials in transcripts."""
+        ant = "sk-" + "ant-api03-abcdefghijklmnopqrstuvwxyz123456"
+        gl = "glpat-" + "1234567890abcdefghijklmnop"
+        sg = "SG." + "abcdefghijklmnop" + "." + "1234567890abcdefghijklmnop"
+        jwt = "eyJ" + "hbGciOiJIUzI1NiJ9" + ".eyJ" + "zdWIiOiIxMjM0NTY3ODkwIn0" + ".Sfl" + "KxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+        transcript = f"Use {ant}, GitLab {gl}, SendGrid {sg}, and bearer {jwt}."
+        res = self.guard.scan_and_redact(transcript)
+        self.assertFalse(res["is_clean"])
+        self.assertGreaterEqual(res["incidents_count"], 4)
+        for secret in (ant, gl, sg, jwt):
+            self.assertNotIn(secret, res["redacted_text"])
+
 
 if __name__ == "__main__":
     unittest.main()

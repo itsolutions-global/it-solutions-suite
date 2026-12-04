@@ -83,6 +83,38 @@ VOICE_SECRET_PATTERNS: List[Dict[str, Any]] = [
         "description": "Spoken Google Cloud / Maps / Firebase service API key."
     },
     {
+        "id": "SEC-ANTHROPIC-KEY",
+        "name": "Anthropic Claude API Key",
+        "severity": "Critical",
+        "category": "AI / API Credentials",
+        "pattern": re.compile(r"\b(sk-ant-[A-Za-z0-9_\-]{20,})\b"),
+        "description": "Spoken or pasted Anthropic Claude production API key."
+    },
+    {
+        "id": "SEC-GITLAB-PAT",
+        "name": "GitLab Personal Access Token",
+        "severity": "High",
+        "category": "Source Control Credentials",
+        "pattern": re.compile(r"\b(glpat-[A-Za-z0-9_\-]{20,})\b"),
+        "description": "Spoken or pasted GitLab personal access token."
+    },
+    {
+        "id": "SEC-SENDGRID-KEY",
+        "name": "SendGrid API Key",
+        "severity": "High",
+        "category": "Communication Credentials",
+        "pattern": re.compile(r"\b(SG\.[A-Za-z0-9_\-]{16,}\.[A-Za-z0-9_\-]{20,})\b"),
+        "description": "Spoken or pasted SendGrid API key."
+    },
+    {
+        "id": "SEC-JWT-BEARER",
+        "name": "JSON Web Token (JWT)",
+        "severity": "High",
+        "category": "Authentication Credentials",
+        "pattern": re.compile(r"\b(eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,})\b"),
+        "description": "Signed JWT authentication token shared in transcript."
+    },
+    {
         "id": "SEC-VERBAL-PASSWORD",
         "name": "Verbal Password Disclosure",
         "severity": "Critical",
