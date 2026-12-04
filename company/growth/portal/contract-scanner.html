@@ -79,6 +79,23 @@
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="feedback.css">
+  <style>
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+    label.file-upload-lbl:has(input:focus-visible) {
+      outline: 2px solid #00f0ff;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
 
@@ -105,9 +122,9 @@
 
       <div class="nav-actions">
         <a href="index.html" class="btn-nav">Home</a>
-        <a href="invoice-extractor.html" class="btn-nav">Invoice Extractor</a>
-        <a href="meeting-followup.html" class="btn-nav">Meeting Co-Pilot</a>
-        <a href="https://github.com/itsolutions-global/it-solutions-suite" class="btn-nav" target="_blank" rel="noopener">GitHub (MIT)</a>
+        <a href="nda-checker.html" class="btn-nav">NDA Checker</a>
+        <a href="scope-shield.html" class="btn-nav" style="color:#c084fc;">ScopeShield</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 Law / Agency White-Label</a>
       </div>
     </div>
   </header>
@@ -168,15 +185,15 @@
           oninput="updateCharCount()"></textarea>
 
         <div class="tool-actions-bar">
-          <button class="btn-run-action" onclick="runContractAudit()">
+          <button type="button" class="btn-run-action" onclick="runContractAudit()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Scan Contract for Risks
           </button>
-          <button class="btn-tool-secondary" onclick="clearContractWorkspace()">Clear</button>
-          <label class="btn-tool-secondary" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+          <button type="button" class="btn-tool-secondary" onclick="clearContractWorkspace()">Clear</button>
+          <label for="contractFileInput" class="btn-tool-secondary file-upload-lbl" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Upload File
-            <input type="file" id="contractFileInput" accept=".txt,.md,.rtf,.doc" style="display: none;" onchange="handleContractFileUpload(event)">
+            <input type="file" id="contractFileInput" accept=".txt,.md,.rtf,.doc" class="visually-hidden" onchange="handleContractFileUpload(event)">
           </label>
         </div>
       </div>
@@ -543,6 +560,30 @@
         regex: /california.*non-compete|governed\s+by\s+california\s+law.*shall\s+not\s+compete|subject\s+to\s+california.*restricting\s+employment/i,
         risk: "Under California Business and Professions Code § 16600 (amended by SB 699 & AB 1076), post-employment non-compete agreements are void ab initio and attempting to enforce them carries civil liability and attorney fees.",
         redline: "PROPOSED REDLINE: 'In compliance with California Business and Professions Code Section 16600, no post-termination covenant not to compete shall apply to individuals resident or providing services in the State of California.'"
+      },
+      {
+        title: "NDA 'Residuals' / Unaided Memory IP Loophole",
+        severity: "CRITICAL",
+        penalty: 26,
+        regex: /unaided\s+memory|retained\s+in\s+the\s+(?:unaided\s+)?memories|residual\s+information|residuals\s+clause/i,
+        risk: "Permits the counterparty's team to freely use your trade secrets or product architecture simply by claiming they remembered them without looking at written notes.",
+        redline: "PROPOSED REDLINE: Delete the Residuals / Unaided Memory clause in its entirety; clarify that 'Nothing in this Agreement grants Receiving Party any right or license to use Disclosing Party's Confidential Information, whether retained in memory or otherwise.'"
+      },
+      {
+        title: "SOW Scope Creep: Unlimited Revisions or Open Warranty",
+        severity: "HIGH",
+        penalty: 18,
+        regex: /unlimited\s+(?:number\s+of\s+)?revisions|revise\s+until\s+(?:client\s+is\s+)?satisfied|perpetual\s+warranty|free\s+bug\s+fixes\s+(?:in\s+perpetuity|forever)/i,
+        risk: "Commits your team to infinite uncompensated revisions or lifetime free maintenance without milestone sign-off or change-order pricing.",
+        redline: "PROPOSED REDLINE: 'Services include up to two (2) rounds of minor revisions per deliverable and a thirty (30) day post-acceptance warranty. Additional changes or out-of-scope requests require a mutually signed Change Order.'"
+      },
+      {
+        title: "Premature IP Transfer Prior to Full Payment",
+        severity: "CRITICAL",
+        penalty: 26,
+        regex: /assigns?\s+all\s+(?:intellectual\s+property|rights|ip)\s+upon\s+creation|ip\s+transfers?\s+immediately\s+upon\s+delivery|work\s+for\s+hire\s+prior\s+to\s+full\s+payment/i,
+        risk: "Transfers ownership of deliverables before you receive final payment, eliminating your strongest legal leverage if a client defaults.",
+        redline: "PROPOSED REDLINE: 'All right, title, and interest in custom Deliverables shall transfer to Client exclusively upon Provider's receipt of full and final payment of all agreed fees.'"
       }
     ];
 
