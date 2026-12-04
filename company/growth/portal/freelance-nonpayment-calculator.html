@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free US Freelance Non-Payment &amp; Double Damages Calculator (NY FIFA, CA SB 988, IL Act) | 100% Client-Side</title>
+  <meta name="description" content="Calculate potential statutory double-damages claims under New York Freelance Isn't Free Act, California SB 988, and Illinois Freelance Worker Protection Act, plus generate a polite formal demand notice 100% locally in your browser.">
+  <meta name="keywords" content="NY Freelance Isn't Free Act calculator, California SB 988 freelance non-payment demand letter, Illinois Freelance Worker Protection Act double damages, unpaid freelance invoice demand generator, ClaimForge US">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/freelance-nonpayment-calculator">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ClaimForge US Freelance Non-Payment & Double Damages Calculator",
+        "url": "https://itsolutions-global.vercel.app/freelance-nonpayment-calculator",
+        "applicationCategory": "FinanceApplication, BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When do freelancers qualify for statutory double damages under NY, CA, or IL freelance protection laws?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "New York's Freelance Isn't Free Act (NY Labor Law § 191-d / NYC Admin. Code § 20-927), California SB 988 (effective Jan 1, 2025), and Illinois' Freelance Worker Protection Act (820 ILCS 193) require hiring parties to pay contracted compensation on or before the due date—or within 30 days of work completion if no date is specified—and provide up to double damages (2x unpaid amount) plus attorney's fees for non-payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool store my client name or unpaid invoice details?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All calculations and demand drafts run 100% inside your browser tab memory with zero server transmission."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .us-wrap { max-width: 1080px; margin: 0 auto; padding: 36px 16px 60px; }
+    .us-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; margin-top: 24px; align-items: start; }
+    .us-card { background: rgba(13,19,34,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; text-align: left; }
+    .f-group { display: flex; flex-direction: column; gap: 0.3rem; margin-block-end: 1rem; }
+    .f-group label { font-weight: 700; font-size: 0.86rem; color: #e2e8f0; }
+    .f-inp { width: 100%; padding: 0.7rem 0.8rem; min-height: 48px; border-radius: 9px; background: #050811; color: #f8fafc; border: 1px solid rgba(255,255,255,0.24); font: inherit; font-size: max(1rem, 1em); box-sizing: border-box; }
+    .f-inp:focus-visible, button:focus-visible, input[type="radio"]:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+    fieldset.us-set { border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px 14px; margin: 0 0 1rem; }
+    fieldset.us-set legend { font-weight: 700; font-size: 0.85rem; color: #fbbf24; padding: 0 6px; }
+    .choice-row { display: flex; align-items: flex-start; gap: 8px; margin: 7px 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.4; }
+    .choice-row input { accent-color: #fbbf24; width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .us-out { background: #050811; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 16px; min-height: 390px; max-height: 560px; overflow-y: auto; font-family: monospace; font-size: 0.81rem; line-height: 1.56; color: #e2e8f0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">ClaimForge US Freelance Protection</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="payment-recovery.html" class="btn-nav" style="color:#fbbf24;">Global ClaimForge</a>
+        <a href="scope-creep-calculator.html" class="btn-nav">Scope Creep Pricer</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 Agency / Legal White-Label</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="us-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(251,191,36,0.14);color:#fbbf24;border:1px solid rgba(251,191,36,0.35);">
+        🇺🇸 NY Freelance Isn't Free • California SB 988 • Illinois FWPA • 100% Client-Side
+      </span>
+      <h1 id="usCalcHeading" style="font-size:2.05rem;margin:14px 0 10px;">US Freelance <span class="gradient-text">Unpaid Invoice &amp; Double Damages</span> Calculator</h1>
+      <p style="color:#94a3b8;max-width:760px;margin:0 auto;line-height:1.6;">
+        Estimate potential statutory double-damages exposure and contractual interest on unpaid US freelance/contractor invoices, and generate a firm, professional settlement notice locally.
+      </p>
+    </div>
+
+    <div class="us-grid">
+      <form id="usCalcForm" class="us-card" aria-labelledby="usCalcHeading">
+        <div class="f-group">
+          <label for="usPrincipal">Unpaid Invoice Principal (USD)</label>
+          <input type="text" id="usPrincipal" name="usPrincipal" inputmode="decimal" class="f-inp" value="4500" required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="f-group">
+            <label for="usDays">Days Past Due</label>
+            <input type="text" id="usDays" name="usDays" inputmode="numeric" class="f-inp" value="35" required>
+          </div>
+          <div class="f-group">
+            <label for="usInterest">Contract Late Fee (% p.a.)</label>
+            <input type="text" id="usInterest" name="usInterest" inputmode="decimal" class="f-inp" value="10.0">
+          </div>
+        </div>
+
+        <fieldset class="us-set">
+          <legend>Applicable Jurisdiction / Freelance Protection Statute</legend>
+          <div class="choice-row">
+            <input type="radio" id="jurNy" name="usJur" value="NY_FIFA" checked>
+            <label for="jurNy">New York State / NYC — Freelance Isn't Free Act (2x statutory damages + fees)</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="jurCa" name="usJur" value="CA_SB988">
+            <label for="jurCa">California — SB 988 Freelance Worker Protection Act (2x unpaid amount + fees)</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="jurIl" name="usJur" value="IL_FWPA">
+            <label for="jurIl">Illinois — Freelance Worker Protection Act, 820 ILCS 193 (2x damages + fees)</label>
+          </div>
+          <div class="choice-row">
+            <input type="radio" id="jurGen" name="usJur" value="US_GENERAL">
+            <label for="jurGen">Other US State — Commercial Breach &amp; Contractual Late-Fee Notice (1x + interest)</label>
+          </div>
+        </fieldset>
+
+        <div class="f-group">
+          <label for="usDebtor">Hiring Party / Client &amp; Invoice Ref</label>
+          <input type="text" id="usDebtor" name="usDebtor" class="f-inp" value="Northstar Digital Media LLC (Invoice #NDM-118)">
+        </div>
+
+        <button type="submit" style="width:100%;min-height:48px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#090d16;font-weight:800;border:none;border-radius:10px;padding:12px 18px;font-size:0.95rem;cursor:pointer;">
+          ⚡ Calculate Exposure &amp; Draft Demand Notice
+        </button>
+
+        <p style="font-size:0.75rem;color:#fde68a;margin:10px 0 0;line-height:1.45;">
+          ⚠ Informational calculation &amp; notice template; statutory eligibility depends on written contract thresholds and state coverage rules. Not formal legal advice.
+        </p>
+      </form>
+
+      <div class="us-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <span id="usTotalBadge" style="font-size:0.8rem;font-weight:800;padding:4px 12px;border-radius:99px;background:rgba(251,191,36,0.16);color:#fbbf24;">EXPOSURE READY</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="usCopyBtn" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.45);border-radius:6px;padding:6px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;">📋 Copy Notice</button>
+            <a href="payment-recovery.html" style="text-decoration:none;background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.35);border-radius:6px;padding:6px 12px;font-size:0.78rem;font-weight:700;">Global ClaimForge &rarr;</a>
+          </div>
+        </div>
+        <div id="usStatus" role="status" aria-live="polite" style="font-size:0.78rem;color:#34d399;margin-bottom:8px;"></div>
+        <div id="usOut" class="us-out"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const US_FREELANCE_STATUTES = {
+      NY_FIFA: {
+        label: "New York Freelance Isn't Free Act (NY Labor Law § 191-d / NYC Admin. Code § 20-927)",
+        doubleDamages: true
+      },
+      CA_SB988: {
+        label: "California Freelance Worker Protection Act (SB 988, Bus. & Prof. Code §§ 18100–18107)",
+        doubleDamages: true
+      },
+      IL_FWPA: {
+        label: "Illinois Freelance Worker Protection Act (820 ILCS 193)",
+        doubleDamages: true
+      },
+      US_GENERAL: {
+        label: "US Commercial Contract Breach & Contractual Late-Fee Enforcement",
+        doubleDamages: false
+      }
+    };
+
+    function calcUsFreelance(announce) {
+      const principal = Math.max(0, parseFloat(document.getElementById('usPrincipal').value) || 0);
+      const days = Math.max(0, parseInt(document.getElementById('usDays').value, 10) || 0);
+      const rate = Math.max(0, parseFloat(document.getElementById('usInterest').value) || 0);
+      const jurEl = document.querySelector('input[name="usJur"]:checked');
+      const jurKey = jurEl ? jurEl.value : 'NY_FIFA';
+      const statute = US_FREELANCE_STATUTES[jurKey];
+      const debtor = (document.getElementById('usDebtor').value || 'Client').trim();
+
+      const accruedInterest = Math.round(((principal * (rate / 100)) / 365) * days * 100) / 100;
+      const statutoryDouble = statute.doubleDamages ? principal : 0;
+      const totalExposure = Math.round((principal + statutoryDouble + accruedInterest) * 100) / 100;
+
+      document.getElementById('usTotalBadge').textContent = `MAX EXPOSURE: $${totalExposure.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const brand = window.ITSGWhiteLabel
+        ? window.ITSGWhiteLabel.getAttribution('ClaimForge US Freelance Protection', 'Unpaid Invoice Demand Notice')
+        : '*Calculated locally via ClaimForge — IT Solutions Global (100% Client-Side • Zero Cloud Uploads)*';
+
+      const statutoryLine = statute.doubleDamages
+        ? `Statutory Double Damages (2x): $${statutoryDouble.toFixed(2)} (potential additional 100% under ${statute.label})`
+        : `Statutory Double Damages     : N/A (1x commercial principal + contractual interest)`;
+
+      const text = `US FREELANCE NON-PAYMENT & STATUTORY EXPOSURE STATEMENT
+====================================================================
+Hiring Party / Ref : ${debtor}
+Governing Framework: ${statute.label}
+Unpaid Principal   : $${principal.toFixed(2)} USD
+Days Past Due      : ${days} days
+Contract Interest  : $${accruedInterest.toFixed(2)} (${rate.toFixed(2)}% p.a. over ${days} days)
+${statutoryLine}
+--------------------------------------------------------------------
+TOTAL POTENTIAL RECOVERY EXPOSURE: $${totalExposure.toFixed(2)} USD (+ reasonable attorney's fees if applicable)
+
+--------------------------------------------------------------------
+DRAFT GOOD-FAITH SETTLEMENT NOTICE
+--------------------------------------------------------------------
+Subject: Past-Due Invoice Settlement Notice — ${debtor}
+
+Dear Accounts Payable / Project Lead,
+
+${debtor} in the principal amount of $${principal.toFixed(2)} USD is now ${days} days past due.
+
+We are reaching out in good faith to resolve this promptly without formal escalation. Please note that under ${statute.label}, untimely payment of covered freelance compensation can expose a hiring party to up to double damages ($${(principal * 2).toFixed(2)} USD total principal + statutory penalty) plus reasonable attorney's fees and costs—bringing potential formal claim exposure to $${totalExposure.toFixed(2)} USD.
+
+We would much prefer an amicable resolution: if full payment of the $${principal.toFixed(2)} USD principal is remitted within five (5) business days, we will waive any late-fee accrual and close the matter immediately.
+
+Please reply with your payment confirmation or scheduled ACH/wire date.
+
+Sincerely,
+
+${brand}`;
+
+      document.getElementById('usOut').textContent = text;
+      if (announce) {
+        document.getElementById('usStatus').textContent = `Calculated $${totalExposure.toFixed(2)} potential exposure for ${debtor}.`;
+      }
+    }
+
+    document.getElementById('usCalcForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      calcUsFreelance(true);
+    });
+    document.getElementById('usCalcForm').addEventListener('change', function() {
+      calcUsFreelance(false);
+    });
+    document.getElementById('usCalcForm').addEventListener('input', function() {
+      calcUsFreelance(false);
+    });
+    document.getElementById('usCopyBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText(document.getElementById('usOut').textContent || '');
+      document.getElementById('usStatus').textContent = 'Copied US freelance demand statement & notice to clipboard.';
+    });
+
+    window.addEventListener('DOMContentLoaded', function() { calcUsFreelance(false); });
+  </script>
+</body>
+</html>
