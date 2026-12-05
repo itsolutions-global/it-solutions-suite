@@ -16,6 +16,12 @@
   const TRIAL_BRAND_KEY = 'itsg_trial_brand_v1';
   const ORDER_LOG_KEY = 'itsg_commercial_orders_v1';
 
+  const BLINK_CHECKOUT_URLS = {
+    WL_PRO_29: 'https://itsolutionsglobal.blink.store/solo-practitioner-white-label-key-1-seat',
+    WL_FIRM_49: 'https://itsolutionsglobal.blink.store/agency-firm-white-label-key-up-to-10-seats',
+    WL_ENT_99: 'https://itsolutionsglobal.blink.store/enterprise-air-gapped-bundle-unlimited-seats'
+  };
+
   const VERIFY_PRIME_A = 0x811c9dc5;
   const VERIFY_PRIME_B = 0x01000193;
   const MASTER_NAMESPACE = 'ITSG::WHITELABEL::2026::ENTERPRISE::v1';
@@ -407,16 +413,21 @@
             </div>
             <div>
               <label for="wlOrderPkg" style="display:block;font-size:0.76rem;color:#cbd5e1;margin-bottom:3px;">Select Digital License Tier</label>
-              <select id="wlOrderPkg" style="width:100%;padding:9px 12px;border-radius:8px;background:#070b14;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:0.85rem;box-sizing:border-box;">
+              <select id="wlOrderPkg" onchange="var l=document.getElementById('wlInstantCheckoutLink');if(l)l.href=window.ITSGWhiteLabel.getCheckoutUrl(this.value.split('|')[0]);" style="width:100%;padding:9px 12px;border-radius:8px;background:#070b14;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:0.85rem;box-sizing:border-box;">
                 <option value="WL_PRO_29|Solo Practitioner White-Label Key (1 Seat)|29">$29 — Solo Practitioner Key (1 Seat)</option>
                 <option value="WL_FIRM_49|Agency & Firm White-Label Key (Up to 10 Seats)|49" selected>$49 — Agency &amp; Firm Key (Up to 10 Seats)</option>
                 <option value="WL_ENT_99|Enterprise Key + Offline Air-Gapped HTML Bundle|99">$99 — Enterprise Key + Offline Intranet Bundle</option>
               </select>
             </div>
           </div>
-          <button type="button" onclick="window.ITSGWhiteLabel.orderFromModal()" style="width:100%;background:#10b981;color:#04130e;font-weight:800;border:none;border-radius:8px;padding:11px 16px;cursor:pointer;font-size:0.88rem;">
-            🧾 Request Digital License Key &amp; Download Pro-Forma Invoice
-          </button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a id="wlInstantCheckoutLink" href="https://itsolutionsglobal.blink.store/agency-firm-white-label-key-up-to-10-seats" target="_blank" rel="noopener" style="flex:1;min-width:190px;text-align:center;text-decoration:none;background:linear-gradient(135deg,#00f0ff,#3b82f6);color:#040711;font-weight:800;border-radius:8px;padding:11px 16px;font-size:0.88rem;">
+              ⚡ Instant Card Checkout (Blink)
+            </a>
+            <button type="button" onclick="window.ITSGWhiteLabel.orderFromModal()" style="flex:1;min-width:190px;background:#10b981;color:#04130e;font-weight:800;border:none;border-radius:8px;padding:11px 16px;cursor:pointer;font-size:0.86rem;">
+              🧾 Pro-Forma Invoice / Email
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -574,6 +585,7 @@
     computeSignature,
     getConfig,
     getAttribution,
+    getCheckoutUrl: (pkgCode) => BLINK_CHECKOUT_URLS[pkgCode] || BLINK_CHECKOUT_URLS.WL_FIRM_49,
     openWhiteLabelModal,
     updateLivePreview,
     activateFromModal,
