@@ -584,6 +584,24 @@
         regex: /assigns?\s+all\s+(?:intellectual\s+property|rights|ip)\s+upon\s+creation|ip\s+transfers?\s+immediately\s+upon\s+delivery|work\s+for\s+hire\s+prior\s+to\s+full\s+payment/i,
         risk: "Transfers ownership of deliverables before you receive final payment, eliminating your strongest legal leverage if a client defaults.",
         redline: "PROPOSED REDLINE: 'All right, title, and interest in custom Deliverables shall transfer to Client exclusively upon Provider's receipt of full and final payment of all agreed fees.'"
+      },
+      {
+        id: "CLG-UNILATERAL-SUBPROCESSOR-CHANGE",
+        title: "Unilateral Sub-Processor Addition Without Prior Notice or Objection",
+        severity: "HIGH",
+        penalty: 18,
+        regex: /engage\s+new\s+sub-?processors?\s+without\s+prior\s+notice|add\s+sub-?processors?\s+at\s+its\s+sole\s+discretion\s+without\s+objection|change\s+sub-?processors?\s+without\s+notifying/i,
+        risk: "Violates GDPR Article 28(2) by letting the vendor onboard unknown third-party AI or cloud sub-processors without advance notice or your right to object.",
+        redline: "PROPOSED REDLINE: 'Processor shall notify Controller at least thirty (30) days prior to authorizing any new sub-processor and grant Controller a reasonable right to object pursuant to GDPR Article 28(2).'"
+      },
+      {
+        id: "CLG-DATA-LOCKIN-NO-EXPORT",
+        title: "SaaS Data Lock-In / No Post-Termination Data Export Window",
+        severity: "HIGH",
+        penalty: 16,
+        regex: /no\s+obligation\s+to\s+(?:return|export)\s+customer\s+data|delete\s+all\s+customer\s+data\s+immediately\s+upon\s+termination|fees\s+apply\s+to\s+export\s+(?:your|customer)\s+data/i,
+        risk: "Creates vendor lock-in by allowing immediate deletion of your operational records or charging extra fees when you switch providers.",
+        redline: "PROPOSED REDLINE: 'Upon termination or expiration, Vendor shall provide a thirty (30) day transition window during which Customer may export all Customer Data in standard JSON/CSV format without additional fees.'"
       }
     ];
 

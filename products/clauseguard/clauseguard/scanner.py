@@ -391,6 +391,52 @@ LEGAL_RISK_RULES: List[Dict[str, Any]] = [
             "PROPOSED REDLINE: Delete non-compete restriction in its entirety as void under California "
             "Business & Professions Code § 16600."
         )
+    },
+    {
+        "id": "CLG-UNILATERAL-SUBPROCESSOR-CHANGE",
+        "title": "Unilateral Sub-Processor Addition Without Prior Notice or Objection",
+        "severity": "HIGH",
+        "penalty": 18,
+        "category": "EU GDPR Art. 28 & Supply Chain",
+        "pattern": re.compile(
+            r"(?i)\b(?:engage\s+new\s+sub-?processors?\s+without\s+prior\s+notice|add\s+sub-?processors?\s+at\s+its\s+sole\s+discretion\s+without\s+objection|change\s+sub-?processors?\s+without\s+notifying)\b"
+        ),
+        "plain_english_risk": (
+            "Violates GDPR Article 28(2) by letting the vendor onboard unknown third-party AI or cloud "
+            "sub-processors without advance notice or your right to object."
+        ),
+        "suggested_alternative": (
+            "Vendor shall provide at least thirty (30) days prior written notice before engaging any new "
+            "sub-processor, and Customer may object on reasonable data protection grounds."
+        ),
+        "redline_counter_clause": (
+            "PROPOSED REDLINE: 'Processor shall notify Controller at least thirty (30) days prior to "
+            "authorizing any new sub-processor and grant Controller a reasonable right to object pursuant "
+            "to GDPR Article 28(2).'"
+        )
+    },
+    {
+        "id": "CLG-DATA-LOCKIN-NO-EXPORT",
+        "title": "SaaS Data Lock-In / No Post-Termination Data Export Window",
+        "severity": "HIGH",
+        "penalty": 16,
+        "category": "SaaS Exit & Continuity",
+        "pattern": re.compile(
+            r"(?i)\b(?:no\s+obligation\s+to\s+(?:return|export)\s+customer\s+data|delete\s+all\s+customer\s+data\s+immediately\s+upon\s+termination|fees\s+apply\s+to\s+export\s+(?:your|customer)\s+data)\b"
+        ),
+        "plain_english_risk": (
+            "Creates vendor lock-in by allowing immediate deletion of your operational records or charging "
+            "ransom-like export fees when you switch providers."
+        ),
+        "suggested_alternative": (
+            "For thirty (30) days following expiration or termination, Vendor shall make all Customer Data "
+            "available for self-service export in a standard machine-readable format (JSON/CSV) at no extra charge."
+        ),
+        "redline_counter_clause": (
+            "PROPOSED REDLINE: 'Upon termination or expiration, Vendor shall provide a thirty (30) day "
+            "transition window during which Customer may export all Customer Data in standard JSON/CSV "
+            "format without additional fees.'"
+        )
     }
 ]
 

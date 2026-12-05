@@ -66,6 +66,17 @@ class TestClauseGuard(unittest.TestCase):
         self.assertIn("CLG-IN-SECTION27-RESTRAINT", ids)
         self.assertIn("CLG-CA-16600-NONCOMPETE", ids)
 
+    def test_04_saas_subprocessor_and_data_lockin_rules(self):
+        scanner = ContractRiskScanner()
+        saas_tos = (
+            "1. Vendor may engage new sub-processors without prior notice.\n"
+            "2. Vendor has no obligation to export customer data upon termination.\n"
+        )
+        res = scanner.scan_contract(saas_tos, document_name="SaaS_ToS.txt")
+        ids = {f["id"] for f in res["findings"]}
+        self.assertIn("CLG-UNILATERAL-SUBPROCESSOR-CHANGE", ids)
+        self.assertIn("CLG-DATA-LOCKIN-NO-EXPORT", ids)
+
 
 if __name__ == "__main__":
     unittest.main()
