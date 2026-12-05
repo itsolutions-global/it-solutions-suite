@@ -103,6 +103,33 @@ class TestNexusShieldAdvanced(unittest.TestCase):
             self.assertIn("pkg:cargo/serde@1.0.197", purls)
             self.assertIn("pkg:cargo/tokio@1.36.0", purls)
 
+    def test_05_license_compatibility_audit(self):
+        import json
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
+            sbom_path = Path(tmpdir) / "sbom.cdx.json"
+            sbom_path.write_text(
+                json.dumps({
+                    "bomFormat": "CycloneDX",
+                    "specVersion": "1.5",
+                    "components": [
+                        {"name": "express", "version": "4.19.2", "licenses": [{"license": {"id": "MIT"}}]},
+                        {"name": "pdf-trap", "version": "1.0.0", "licenses": [{"license": {"id": "AGPL-3.0"}}]},
+                        {"name": "mpl-helper", "version": "2.0.0", "licenses": [{"license": {"id": "MPL-2.0"}}]},
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            scanner = NexusScanner()
+            prop_res = scanner.audit_licenses(sbom_path, target_model="PROPRIETARY")
+            self.assertEqual(prop_res["status"], "BLOCKER")
+            self.assertEqual(prop_res["summary"]["blockers"], 1)
+            self.assertEqual(prop_res["summary"]["reviews"], 1)
+            self.assertEqual(prop_res["summary"]["compatible"], 1)
+
+            gpl_res = scanner.audit_licenses(sbom_path, target_model="GPL3")
+            self.assertEqual(gpl_res["status"], "PASS")
+            self.assertEqual(gpl_res["summary"]["blockers"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

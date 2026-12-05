@@ -6,6 +6,7 @@ NexusShield Advanced Enterprise Capabilities (100% Python Standard Library):
 """
 
 from datetime import datetime, timezone
+import json
 import os
 from pathlib import Path
 import re
@@ -495,4 +496,117 @@ class SecretRemediator:
                 for v in extracted_vars
             ],
             "message": f"Extracted {len(extracted_vars)} secret(s) to {env_path.name} and updated {target.name}."
+        }
+
+
+class LicenseAuditor:
+    """
+    Open-Source License Compatibility & Copyleft Risk Auditor:
+    Evaluates CycloneDX SBOMs, package.json, package-lock.json, and project manifests
+    for AGPL/SSPL/GPL copyleft obligations against PROPRIETARY, PERMISSIVE, or GPL3 targets.
+    """
+
+    RULES = {
+        "AGPL-3.0": {"tier": "Network Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "COMPATIBLE", "note": "Requires source disclosure for SaaS/network users."},
+        "AGPL-3.0-ONLY": {"tier": "Network Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "COMPATIBLE", "note": "Requires source disclosure for SaaS/network users."},
+        "AGPL-3.0-OR-LATER": {"tier": "Network Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "COMPATIBLE", "note": "Requires source disclosure for SaaS/network users."},
+        "SSPL-1.0": {"tier": "Network Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "BLOCKER", "note": "Server Side Public License triggers full-stack disclosure for SaaS."},
+        "GPL-3.0": {"tier": "Strong Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "COMPATIBLE", "note": "Derivative/linked distribution requires GPL-3.0 source disclosure."},
+        "GPL-3.0-ONLY": {"tier": "Strong Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "COMPATIBLE", "note": "Derivative/linked distribution requires GPL-3.0 source disclosure."},
+        "GPL-3.0-OR-LATER": {"tier": "Strong Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "COMPATIBLE", "note": "Derivative/linked distribution requires GPL-3.0 source disclosure."},
+        "GPL-2.0": {"tier": "Strong Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "REVIEW", "note": "GPL-2.0-only is incompatible with GPL-3.0; risky for proprietary linkage."},
+        "GPL-2.0-ONLY": {"tier": "Strong Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "BLOCKER", "note": "Incompatible with both proprietary and GPL-3.0."},
+        "EUPL-1.2": {"tier": "Strong Copyleft", "prop": "BLOCKER", "perm": "BLOCKER", "gpl3": "REVIEW", "note": "EU Public License includes network SaaS triggers."},
+        "LGPL-2.1": {"tier": "Weak Copyleft", "prop": "REVIEW", "perm": "REVIEW", "gpl3": "COMPATIBLE", "note": "Safe if dynamically linked and user can relink."},
+        "LGPL-3.0": {"tier": "Weak Copyleft", "prop": "REVIEW", "perm": "REVIEW", "gpl3": "COMPATIBLE", "note": "Requires relinking freedom or dynamic linking."},
+        "MPL-2.0": {"tier": "Weak Copyleft", "prop": "REVIEW", "perm": "COMPATIBLE", "gpl3": "COMPATIBLE", "note": "File-level copyleft; modified MPL files must stay MPL-2.0."},
+        "EPL-2.0": {"tier": "Weak Copyleft", "prop": "REVIEW", "perm": "REVIEW", "gpl3": "REVIEW", "note": "Module-level copyleft; check derivative packaging."},
+        "MIT": {"tier": "Permissive", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Preserve copyright and MIT license notice."},
+        "APACHE-2.0": {"tier": "Permissive + Patent", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Preserve NOTICE/license + patent retaliation clause."},
+        "BSD-2-CLAUSE": {"tier": "Permissive", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Preserve copyright & disclaimer notice."},
+        "BSD-3-CLAUSE": {"tier": "Permissive", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Preserve notice & no-endorsement clause."},
+        "ISC": {"tier": "Permissive", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Preserve copyright & permission notice."},
+        "UNLICENSE": {"tier": "Public Domain", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Public domain dedication."},
+        "0BSD": {"tier": "Public Domain", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Zero-clause BSD; no attribution required."},
+        "CC0-1.0": {"tier": "Public Domain", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Public domain waiver."},
+        "PSF-2.0": {"tier": "Permissive", "prop": "PASS", "perm": "PASS", "gpl3": "PASS", "note": "Python Software Foundation permissive license."},
+    }
+
+    def evaluate_spdx(self, spdx: str, target_model: str = "PROPRIETARY") -> Dict[str, str]:
+        norm = re.sub(r"\s+", "", (spdx or "UNKNOWN").upper())
+        rule = self.RULES.get(norm)
+        if not rule:
+            return {
+                "tier": "Unknown / Custom",
+                "verdict": "REVIEW",
+                "note": "Non-standard or missing SPDX identifier; verify upstream LICENSE file.",
+            }
+        key = "prop" if target_model == "PROPRIETARY" else ("perm" if target_model == "PERMISSIVE" else "gpl3")
+        return {"tier": rule["tier"], "verdict": rule[key], "note": rule["note"]}
+
+    def audit_licenses(self, target_path: Union[str, Path], target_model: str = "PROPRIETARY") -> Dict[str, Any]:
+        target = Path(target_path).resolve()
+        model = target_model.upper() if target_model else "PROPRIETARY"
+        if model not in ("PROPRIETARY", "PERMISSIVE", "GPL3"):
+            model = "PROPRIETARY"
+
+        entries: List[Dict[str, str]] = []
+        if target.is_file() and target.suffix.lower() == ".json":
+            try:
+                data = json.loads(target.read_text(encoding="utf-8"))
+                if isinstance(data.get("components"), list):
+                    for comp in data["components"]:
+                        lics = comp.get("licenses") or []
+                        first = lics[0] if lics else {}
+                        lic_obj = first.get("license", first) if isinstance(first, dict) else {}
+                        spdx = lic_obj.get("id") or lic_obj.get("name") or comp.get("license") or "UNKNOWN"
+                        entries.append({"name": str(comp.get("name", "unnamed")), "version": str(comp.get("version", "*")), "license": str(spdx)})
+                elif isinstance(data.get("packages"), dict):
+                    for pkg_path, info in data["packages"].items():
+                        if not pkg_path or not isinstance(info, dict):
+                            continue
+                        name = pkg_path.split("node_modules/")[-1]
+                        entries.append({"name": name, "version": str(info.get("version", "*")), "license": str(info.get("license", "UNKNOWN"))})
+                elif isinstance(data.get("dependencies"), dict) or isinstance(data.get("devDependencies"), dict):
+                    deps = {**(data.get("dependencies") or {}), **(data.get("devDependencies") or {})}
+                    proj_lic = str(data.get("license") or "UNKNOWN")
+                    for k, v in deps.items():
+                        entries.append({"name": str(k), "version": str(v), "license": proj_lic if k == data.get("name") else "UNKNOWN"})
+            except (json.JSONDecodeError, OSError):
+                pass
+        else:
+            sbom = SBOMGenerator().generate_sbom(target)
+            for comp in sbom.get("components", []):
+                lics = comp.get("licenses") or []
+                first = lics[0] if lics else {}
+                lic_obj = first.get("license", first) if isinstance(first, dict) else {}
+                spdx = lic_obj.get("id") or lic_obj.get("name") or "UNKNOWN"
+                entries.append({"name": str(comp.get("name", "unnamed")), "version": str(comp.get("version", "*")), "license": str(spdx)})
+
+        audited: List[Dict[str, str]] = []
+        blockers = 0
+        reviews = 0
+        compatible = 0
+        for item in entries:
+            ev = self.evaluate_spdx(item["license"], model)
+            if ev["verdict"] == "BLOCKER":
+                blockers += 1
+            elif ev["verdict"] == "REVIEW":
+                reviews += 1
+            else:
+                compatible += 1
+            audited.append({**item, **ev})
+
+        status = "BLOCKER" if blockers > 0 else ("REVIEW" if reviews > 0 else "PASS")
+        return {
+            "target": str(target),
+            "target_model": model,
+            "status": status,
+            "summary": {
+                "total_packages": len(audited),
+                "blockers": blockers,
+                "reviews": reviews,
+                "compatible": compatible,
+            },
+            "dependencies": audited,
         }

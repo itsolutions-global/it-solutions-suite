@@ -170,8 +170,15 @@ def main():
     # remediate command
     rem_parser = subparsers.add_parser("remediate", help="1-Click extract hardcoded secrets to .env and rewrite source file")
     rem_parser.add_argument("file", help="Source file to remediate")
-    rem_parser.add_argument("--env-file", help="Optional custom .env file path")
+    rem_parser.add_argument("--env-file", help="Custom .env file path")
     rem_parser.add_argument("--json", action="store_true", help="Output remediation summary in JSON")
+
+    # licenses command
+    lic_parser = subparsers.add_parser("licenses", help="Audit CycloneDX SBOM or package manifests for copyleft license compatibility")
+    lic_parser.add_argument("path", nargs="?", default=".", help="Target SBOM JSON or project directory (default: .)")
+    lic_parser.add_argument("--model", choices=["PROPRIETARY", "PERMISSIVE", "GPL3"], default="PROPRIETARY", help="Target distribution model")
+    lic_parser.add_argument("--json", action="store_true", help="Output license audit report in JSON")
+    lic_parser.add_argument("--output", "-o", help="Write license audit JSON to file")
 
     # version command
     subparsers.add_parser("version", help="Show NexusShield version and system info")
@@ -245,6 +252,26 @@ def main():
             for v in rem_res.get("extracted_variables", []):
                 print(f"    - Line {v['line']}: `{v['variable']}` -> `os.environ.get(\"{v['env_key']}\")` ({v['title']})")
         sys.exit(0)
+
+    if args.command == "licenses":
+        scanner = NexusScanner()
+        lic_res = scanner.audit_licenses(args.path, target_model=args.model)
+        if args.output:
+            Path(args.output).write_text(json.dumps(lic_res, indent=2), encoding="utf-8")
+        if args.json:
+            print(json.dumps(lic_res, indent=2))
+        else:
+            print_banner()
+            border = "=" * 80
+            summary = lic_res.get("summary", {})
+            print(border)
+            print(f"  {BOLD}OPEN-SOURCE LICENSE COMPATIBILITY AUDIT ({lic_res.get('target_model')}){RESET}")
+            print(f"  Status: {lic_res.get('status')} | Packages: {summary.get('total_packages', 0)} | Blockers: {summary.get('blockers', 0)} | Reviews: {summary.get('reviews', 0)}")
+            print(border)
+            for dep in lic_res.get("dependencies", []):
+                print(f"  - {dep['name']} ({dep['version']}) [{dep['license']}] -> {dep['verdict']} ({dep['tier']})")
+            print(border)
+        sys.exit(1 if lic_res.get("status") == "BLOCKER" else 0)
 
     if args.command == "scan":
         target = Path(args.path)

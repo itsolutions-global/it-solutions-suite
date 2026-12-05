@@ -191,6 +191,14 @@ def cmd_shield(args):
             cmd.extend(["--output", args.output])
         proc = subprocess.run(cmd)
         sys.exit(proc.returncode)
+    elif args.shield_action == "licenses":
+        cmd = [sys.executable, str(main_py), "licenses", args.path, "--model", args.model]
+        if getattr(args, "json", False):
+            cmd.append("--json")
+        if getattr(args, "output", None):
+            cmd.extend(["--output", args.output])
+        proc = subprocess.run(cmd)
+        sys.exit(proc.returncode)
     elif args.shield_action == "scan-history":
         cmd = [sys.executable, str(main_py), "scan-history", args.path, "--commits", str(args.commits)]
         if getattr(args, "json", False):
@@ -857,6 +865,12 @@ def main():
     sbom_sub.add_argument("path", nargs="?", default=".", help="Target directory or manifest file (default: .)")
     sbom_sub.add_argument("--json", action="store_true", help="Output CycloneDX SBOM JSON to stdout")
     sbom_sub.add_argument("--output", "-o", help="Write CycloneDX SBOM JSON to file")
+
+    lic_sub = shield_sub.add_parser("licenses", help="Audit CycloneDX SBOM or manifests for copyleft license compatibility")
+    lic_sub.add_argument("path", nargs="?", default=".", help="Target SBOM JSON or project directory (default: .)")
+    lic_sub.add_argument("--model", choices=["PROPRIETARY", "PERMISSIVE", "GPL3"], default="PROPRIETARY", help="Target distribution model")
+    lic_sub.add_argument("--json", action="store_true", help="Output license audit JSON to stdout")
+    lic_sub.add_argument("--output", "-o", help="Write license audit JSON to file")
 
     hist_sub = shield_sub.add_parser("scan-history", help="Scan Git commit history ('git log -p') for historical leaked secrets")
     hist_sub.add_argument("path", nargs="?", default=".", help="Target git repository (default: .)")

@@ -196,6 +196,11 @@ class NexusScanner:
         rem = SecretRemediator(entropy_threshold=self.secret_scanner.entropy_threshold)
         return rem.remediate_file(file_path, env_file_path=env_file_path)
 
+    def audit_licenses(self, target_path: Union[str, Path], target_model: str = "PROPRIETARY") -> Dict[str, Any]:
+        """Audits dependency manifests or CycloneDX SBOMs for copyleft and SaaS license compatibility."""
+        from nexusshield.advanced import LicenseAuditor
+        return LicenseAuditor().audit_licenses(target_path, target_model=target_model)
+
 
 # Global convenience scanner instance
 scanner = NexusScanner()
