@@ -303,13 +303,14 @@
       };
 
       const orderId = await window.ITSGWhiteLabel.submitCommercialOrder(orderData);
-      msgEl.style.display = 'block';
-      msgEl.style.color = '#34d399';
-      msgEl.textContent = `✔ Order Reference ${orderId} ($${amountStr} USD) generated! Opening your printable Pro-Forma Invoice...`;
-
       const html = window.ITSGWhiteLabel.generateProFormaInvoiceHTML(orderId, orderData);
       const blob = new Blob([html], { type: 'text/html' });
-      window.open(URL.createObjectURL(blob), '_blank');
+      const invUrl = URL.createObjectURL(blob);
+      const mailtoHref = window.ITSGWhiteLabel.buildOrderMailto(orderId, orderData);
+      msgEl.style.display = 'block';
+      msgEl.style.color = '#34d399';
+      msgEl.innerHTML = `✔ Order Reference <strong>${orderId}</strong> ($${amountStr} USD) generated! <a href="${mailtoHref}" style="color:#00f0ff;font-weight:700;text-decoration:underline;">Send Order Email to isgc@sedain.com &rarr;</a> • <a href="${invUrl}" target="_blank" style="color:#cbd5e1;text-decoration:underline;">Open Pro-Forma Invoice</a>`;
+      window.open(invUrl, '_blank');
       setTimeout(() => { btn.disabled = false; }, 1500);
     }
 
