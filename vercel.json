@@ -44,6 +44,8 @@
     { "source": "/freelance-nonpayment-calculator", "destination": "/company/growth/portal/freelance-nonpayment-calculator.html" },
     { "source": "/ci-security-gate-generator.html", "destination": "/company/growth/portal/ci-security-gate-generator.html" },
     { "source": "/ci-security-gate-generator", "destination": "/company/growth/portal/ci-security-gate-generator.html" },
+    { "source": "/oss-license-checker.html", "destination": "/company/growth/portal/oss-license-checker.html" },
+    { "source": "/oss-license-checker", "destination": "/company/growth/portal/oss-license-checker.html" },
     { "source": "/whitelabel.js", "destination": "/company/growth/portal/whitelabel.js" },
     { "source": "/styles.css", "destination": "/company/growth/portal/styles.css" },
     { "source": "/app.js", "destination": "/company/growth/portal/app.js" },

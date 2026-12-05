@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Open-Source License Compatibility &amp; Copyleft Risk Checker (SBOM / package.json) | NexusShield</title>
+  <meta name="description" content="Audit package.json, requirements.txt, go.mod, Cargo.toml, or CycloneDX SBOMs for GPL, AGPL, SSPL copyleft risks and proprietary SaaS compatibility 100% locally in your browser.">
+  <meta name="keywords" content="open source license compatibility checker, GPL AGPL SaaS risk scanner, CycloneDX SBOM license audit, package.json license checker, third party notices generator">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/oss-license-checker">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "NexusShield Open-Source License Compatibility & Copyleft Checker",
+        "url": "https://itsolutions-global.vercel.app/oss-license-checker",
+        "applicationCategory": "DeveloperApplication, SecurityApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is AGPL-3.0 or SSPL-1.0 flagged as high risk for proprietary SaaS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AGPL-3.0 and SSPL-1.0 include network-interaction triggers: making modified or covered software available to users over a network (SaaS) can trigger obligations to disclose your corresponding source code unless you hold a separate commercial license."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool upload my CycloneDX SBOM or package.json to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All manifest parsing, SPDX classification, and THIRD_PARTY_LICENSES.txt generation run 100% locally in your browser using zero-dependency JavaScript."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 9999;
+      background: #00f0ff;
+      color: #06080d;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .oss-wrap { max-width: 1140px; margin: 0 auto; padding: 36px 16px 60px; }
+    .oss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 22px; margin-top: 24px; align-items: start; }
+    .oss-card { background: rgba(13,19,34,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; text-align: left; }
+    .f-group { display: flex; flex-direction: column; gap: 0.35rem; margin-block-end: 1rem; }
+    .f-group label { font-weight: 700; font-size: 0.88rem; color: #e2e8f0; }
+    .f-hint { font-size: 0.78rem; color: #94a3b8; margin: 0; }
+    .f-inp { width: 100%; padding: 0.75rem 0.85rem; min-height: 48px; border-radius: 9px; background: #050811; color: #f8fafc; border: 1px solid rgba(255,255,255,0.24); font: inherit; font-size: 0.9rem; box-sizing: border-box; }
+    .f-inp:focus-visible, button:focus-visible, a:focus-visible, input[type="radio"]:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+    fieldset.oss-set { border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px 14px; margin: 0 0 1rem; }
+    fieldset.oss-set legend { font-weight: 700; font-size: 0.86rem; color: #38bdf8; padding: 0 6px; }
+    .choice-row { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.4; min-height: 24px; }
+    .choice-row input { accent-color: #00f0ff; width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn-sm { min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #e2e8f0; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .btn-sm:hover { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.45); }
+    .verdict-box { border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.15); background: #050811; }
+    .verdict-pass { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.1); }
+    .verdict-review { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.1); }
+    .verdict-blocker { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.12); }
+    .table-wrap { overflow-x: auto; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: #050811; }
+    table.oss-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+    table.oss-table caption { padding: 10px 12px; font-weight: 700; color: #cbd5e1; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    table.oss-table th, table.oss-table td { padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+    table.oss-table th { color: #94a3b8; font-weight: 700; background: rgba(255,255,255,0.03); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; }
+    .b-ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .b-warn { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .b-bad { background: rgba(239,68,68,0.2); color: #f87171; }
+    .oss-out { background: #050811; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 14px; max-height: 280px; overflow-y: auto; font-family: monospace; font-size: 0.79rem; line-height: 1.5; color: #e2e8f0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">NexusShield Open-Source License Studio</span>
+        </div>
+      </a>
+      <nav aria-label="Primary" class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="sbom-generator.html" class="btn-nav">CycloneDX SBOM</a>
+        <a href="ci-security-gate-generator.html" class="btn-nav">CI/CD Gate</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 Legal &amp; Audit White-Label</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="oss-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);">
+        📜 SPDX Copyleft Risk Audit + CycloneDX SBOM Parser + THIRD_PARTY_LICENSES.txt • 100% Local
+      </span>
+      <h1 tabindex="-1" style="font-size:2.05rem;margin:14px 0 10px;">Free <span class="gradient-text">Open-Source License Compatibility</span> &amp; Copyleft Checker</h1>
+      <p style="color:#94a3b8;max-width:760px;margin:0 auto;font-size:0.95rem;">
+        Catch viral <strong>AGPL-3.0</strong>, <strong>SSPL-1.0</strong>, and <strong>GPL</strong> dependencies before M&amp;A due diligence or enterprise procurement blocks your deal. Paste a CycloneDX SBOM, <code>package.json</code>, or <code>pkg@license</code> list below.
+      </p>
+    </div>
+
+    <div class="oss-grid">
+      <section class="oss-card" aria-labelledby="inputHeading">
+        <h2 id="inputHeading" style="font-size:1.15rem;margin:0 0 14px;">1. Manifest Input &amp; Target License</h2>
+
+        <div class="btn-row" role="group" aria-label="Sample manifests">
+          <button type="button" class="btn-sm" id="loadTrapBtn">Load SaaS Copyleft Trap</button>
+          <button type="button" class="btn-sm" id="loadCleanBtn">Load Permissive Stack</button>
+          <button type="button" class="btn-sm" id="clearBtn">Clear</button>
+        </div>
+
+        <form id="ossForm">
+          <fieldset class="oss-set">
+            <legend>Your Project Distribution Model</legend>
+            <div class="choice-row">
+              <input type="radio" id="distProp" name="distModel" value="PROPRIETARY" checked>
+              <label for="distProp"><strong>Proprietary Commercial / Closed-Source SaaS</strong> (blocks AGPL, SSPL, GPL)</label>
+            </div>
+            <div class="choice-row">
+              <input type="radio" id="distPerm" name="distModel" value="PERMISSIVE">
+              <label for="distPerm"><strong>Permissive Open Source (MIT / Apache-2.0)</strong></label>
+            </div>
+            <div class="choice-row">
+              <input type="radio" id="distGpl" name="distModel" value="GPL3">
+              <label for="distGpl"><strong>GPL-3.0 Open Source</strong></label>
+            </div>
+          </fieldset>
+
+          <div class="f-group">
+            <label for="ossFile">Optional: Upload CycloneDX SBOM (.json) or package.json</label>
+            <p class="f-hint" id="ossFileHint">Processed locally via FileReader; never uploaded to any server.</p>
+            <input type="file" id="ossFile" class="f-inp" accept=".json,.txt,.csv" aria-describedby="ossFileHint" style="padding-top:10px;">
+          </div>
+
+          <div class="f-group">
+            <label for="ossInput">Paste CycloneDX SBOM JSON, package.json, or lines (package: SPDX)</label>
+            <p class="f-hint" id="ossInputHint">Supports CycloneDX components[], package.json dependencies, or lines like <code>redis-client: AGPL-3.0</code>.</p>
+            <textarea id="ossInput" class="f-inp" rows="10" aria-describedby="ossInputHint" required style="font-family:monospace;font-size:0.82rem;resize:vertical;"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;min-height:48px;font-size:0.95rem;">Run Compatibility &amp; Copyleft Audit</button>
+        </form>
+      </section>
+
+      <section class="oss-card" aria-labelledby="resultHeading">
+        <h2 id="resultHeading" style="font-size:1.15rem;margin:0 0 14px;">2. Compatibility Verdict &amp; Attribution Notice</h2>
+
+        <div id="ossStatus" class="verdict-box" role="status" aria-live="polite">
+          Ready to audit dependencies.
+        </div>
+
+        <div class="table-wrap">
+          <table class="oss-table">
+            <caption>Detected Dependencies &amp; License Risk</caption>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">SPDX</th>
+                <th scope="col">Tier</th>
+                <th scope="col">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="ossTableBody">
+              <tr><td colspan="4" style="color:#94a3b8;">Run an audit to inspect packages.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:0.95rem;margin:0 0 8px;">Generated THIRD_PARTY_LICENSES.txt</h3>
+        <div id="ossNoticeOut" class="oss-out"></div>
+
+        <div class="btn-row" style="margin-top:12px;margin-bottom:0;">
+          <button type="button" class="btn-sm" id="copyNoticeBtn">Copy Attribution Notice</button>
+          <button type="button" class="btn-sm" id="dlNoticeBtn">Download THIRD_PARTY_LICENSES.txt</button>
+          <button type="button" class="btn-sm" id="dlJsonBtn">Download Audit JSON</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="oss-card" style="margin-top:22px;" aria-labelledby="ctaHeading">
+      <h2 id="ctaHeading" style="font-size:1.1rem;margin:0 0 8px;">Automate SBOM &amp; License Gates in CI/CD</h2>
+      <p style="color:#94a3b8;font-size:0.88rem;margin:0 0 12px;">
+        Pair this browser audit with <code>pip install it-solutions-suite</code> (<code>it-solutions shield sbom .</code>) or deploy a white-labeled compliance portal for your engineering &amp; legal clients.
+      </p>
+      <p style="color:#64748b;font-size:0.78rem;margin:0 0 14px;">
+        <strong>Non-Legal-Advice Notice:</strong> This automated SPDX compatibility matrix provides engineering triage only and does not constitute formal legal counsel.
+      </p>
+      <div class="btn-row" style="margin-bottom:0;">
+        <a href="solutions.html" class="btn btn-primary" style="min-height:44px;display:inline-flex;align-items:center;">Get White-Label Commercial Key &rarr;</a>
+        <a href="sbom-generator.html" class="btn-sm" style="display:inline-flex;align-items:center;text-decoration:none;">Generate CycloneDX v1.5 SBOM</a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:#64748b;font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);">
+    <p style="margin:0;">IT Solutions Global • Local-First Security, Compliance &amp; Recovery Suite • <a href="solutions.html" style="color:#38bdf8;">Commercial Licensing</a></p>
+  </footer>
+
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const OSS_LICENSE_RULES = {
+      'AGPL-3.0': { tier: 'Network Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'COMPATIBLE', note: 'Requires source disclosure for SaaS/network users.' },
+      'AGPL-3.0-ONLY': { tier: 'Network Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'COMPATIBLE', note: 'Requires source disclosure for SaaS/network users.' },
+      'AGPL-3.0-OR-LATER': { tier: 'Network Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'COMPATIBLE', note: 'Requires source disclosure for SaaS/network users.' },
+      'SSPL-1.0': { tier: 'Network Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'BLOCKER', note: 'Server Side Public License triggers full-stack disclosure for SaaS.' },
+      'GPL-3.0': { tier: 'Strong Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'COMPATIBLE', note: 'Derivative/linked distribution requires GPL-3.0 source disclosure.' },
+      'GPL-3.0-ONLY': { tier: 'Strong Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'COMPATIBLE', note: 'Derivative/linked distribution requires GPL-3.0 source disclosure.' },
+      'GPL-3.0-OR-LATER': { tier: 'Strong Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'COMPATIBLE', note: 'Derivative/linked distribution requires GPL-3.0 source disclosure.' },
+      'GPL-2.0': { tier: 'Strong Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'REVIEW', note: 'GPL-2.0-only is incompatible with GPL-3.0; risky for proprietary linkage.' },
+      'GPL-2.0-ONLY': { tier: 'Strong Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'BLOCKER', note: 'Incompatible with both proprietary and GPL-3.0.' },
+      'EUPL-1.2': { tier: 'Strong Copyleft', risk: 'HIGH', prop: 'BLOCKER', perm: 'BLOCKER', gpl3: 'REVIEW', note: 'EU Public License includes network SaaS triggers.' },
+      'LGPL-2.1': { tier: 'Weak Copyleft', risk: 'MEDIUM', prop: 'REVIEW', perm: 'REVIEW', gpl3: 'COMPATIBLE', note: 'Safe if dynamically linked and user can relink; avoid static bundling.' },
+      'LGPL-3.0': { tier: 'Weak Copyleft', risk: 'MEDIUM', prop: 'REVIEW', perm: 'REVIEW', gpl3: 'COMPATIBLE', note: 'Requires relinking freedom or dynamic linking.' },
+      'MPL-2.0': { tier: 'Weak Copyleft', risk: 'MEDIUM', prop: 'REVIEW', perm: 'COMPATIBLE', gpl3: 'COMPATIBLE', note: 'File-level copyleft; modified MPL files must stay MPL-2.0.' },
+      'EPL-2.0': { tier: 'Weak Copyleft', risk: 'MEDIUM', prop: 'REVIEW', perm: 'REVIEW', gpl3: 'REVIEW', note: 'Module-level copyleft; check derivative packaging.' },
+      'MIT': { tier: 'Permissive', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Preserve copyright and MIT license notice.' },
+      'APACHE-2.0': { tier: 'Permissive + Patent', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Preserve NOTICE/license + patent retaliation clause.' },
+      'BSD-2-CLAUSE': { tier: 'Permissive', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Preserve copyright & disclaimer notice.' },
+      'BSD-3-CLAUSE': { tier: 'Permissive', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Preserve notice & no-endorsement clause.' },
+      'ISC': { tier: 'Permissive', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Preserve copyright & permission notice.' },
+      'UNLICENSE': { tier: 'Public Domain', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Public domain dedication.' },
+      '0BSD': { tier: 'Public Domain', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Zero-clause BSD; no attribution required.' },
+      'CC0-1.0': { tier: 'Public Domain', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Public domain waiver.' },
+      'PSF-2.0': { tier: 'Permissive', risk: 'LOW', prop: 'PASS', perm: 'PASS', gpl3: 'PASS', note: 'Python Software Foundation permissive license.' }
+    };
+
+    const SAMPLE_TRAP = JSON.stringify({
+      bomFormat: 'CycloneDX',
+      specVersion: '1.5',
+      components: [
+        { name: 'express', version: '4.19.2', licenses: [{ license: { id: 'MIT' } }] },
+        { name: 'pdf-renderer-pro', version: '2.1.0', licenses: [{ license: { id: 'AGPL-3.0' } }] },
+        { name: 'mongo-connector', version: '1.4.0', licenses: [{ license: { id: 'SSPL-1.0' } }] },
+        { name: 'sharp-img', version: '0.33.0', licenses: [{ license: { id: 'Apache-2.0' } }] },
+        { name: 'pdfjs-helper', version: '3.0.1', licenses: [{ license: { id: 'MPL-2.0' } }] }
+      ]
+    }, null, 2);
+
+    const SAMPLE_CLEAN = `express: MIT\naxios: MIT\nfastapi: MIT\npydantic: MIT\nboto3: Apache-2.0\nuuid: MIT\nsemver: ISC`;
+
+    let lastAuditReport = null;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function parseLicenseEntries(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return [];
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          const obj = JSON.parse(trimmed);
+          if (Array.isArray(obj.components)) {
+            return obj.components.map((c) => {
+              const licObj = (c.licenses && c.licenses[0] && (c.licenses[0].license || c.licenses[0])) || {};
+              const spdx = licObj.id || licObj.name || c.license || 'UNKNOWN';
+              return { name: c.name || 'unnamed', version: c.version || '*', license: String(spdx) };
+            });
+          }
+          if (obj.dependencies || obj.devDependencies) {
+            const deps = Object.assign({}, obj.dependencies || {}, obj.devDependencies || {});
+            return Object.keys(deps).map((k) => ({
+              name: k,
+              version: String(deps[k]),
+              license: obj.license ? String(obj.license) : 'UNSPECIFIED (Check node_modules)'
+            }));
+          }
+        } catch (err) {
+          // Fall through to line parser
+        }
+      }
+
+      const out = [];
+      for (const line of trimmed.split(/\r?\n/)) {
+        const clean = line.trim();
+        if (!clean || clean.startsWith('#') || clean.startsWith('//')) continue;
+        const m = clean.match(/^([^:=\s]+)\s*[:=]\s*(.+)$/);
+        if (m) {
+          out.push({ name: m[1].trim(), version: '*', license: m[2].trim() });
+        } else {
+          out.push({ name: clean, version: '*', license: 'UNKNOWN' });
+        }
+      }
+      return out;
+    }
+
+    function evaluateLicense(spdxRaw, distModel) {
+      const norm = spdxRaw.toUpperCase().replace(/\s+/g, '');
+      const rule = OSS_LICENSE_RULES[norm];
+      if (!rule) {
+        return {
+          tier: 'Unknown / Custom',
+          verdict: 'REVIEW',
+          note: 'Non-standard or missing SPDX identifier; verify upstream LICENSE file.'
+        };
+      }
+      const verdict = distModel === 'PROPRIETARY' ? rule.prop : (distModel === 'PERMISSIVE' ? rule.perm : rule.gpl3);
+      return { tier: rule.tier, verdict: verdict, note: rule.note };
+    }
+
+    function runAudit(announce) {
+      const raw = document.getElementById('ossInput').value;
+      const distModel = (document.querySelector('input[name="distModel"]:checked') || {}).value || 'PROPRIETARY';
+      const items = parseLicenseEntries(raw);
+      const tbody = document.getElementById('ossTableBody');
+      const statusEl = document.getElementById('ossStatus');
+
+      if (!items.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:#94a3b8;">No dependencies detected.</td></tr>';
+        statusEl.className = 'verdict-box';
+        statusEl.textContent = 'Enter a CycloneDX SBOM JSON, package.json, or package: SPDX lines.';
+        document.getElementById('ossNoticeOut').textContent = '';
+        return;
+      }
+
+      let blockers = 0;
+      let reviews = 0;
+      const rows = [];
+      const audited = items.map((item) => {
+        const ev = evaluateLicense(item.license, distModel);
+        if (ev.verdict === 'BLOCKER') blockers += 1;
+        else if (ev.verdict === 'REVIEW') reviews += 1;
+
+        const badgeClass = ev.verdict === 'BLOCKER' ? 'b-bad' : (ev.verdict === 'REVIEW' ? 'b-warn' : 'b-ok');
+        rows.push(
+          `<tr>` +
+          `<td><strong>${esc(item.name)}</strong> <span style="color:#64748b;">${esc(item.version)}</span></td>` +
+          `<td><code>${esc(item.license)}</code></td>` +
+          `<td>${esc(ev.tier)}</td>` +
+          `<td><span class="badge ${badgeClass}">${esc(ev.verdict)}</span><div style="color:#94a3b8;font-size:0.74rem;margin-top:3px;">${esc(ev.note)}</div></td>` +
+          `</tr>`
+        );
+        return { name: item.name, version: item.version, license: item.license, tier: ev.tier, verdict: ev.verdict, note: ev.note };
+      });
+
+      tbody.innerHTML = rows.join('');
+
+      if (blockers > 0) {
+        statusEl.className = 'verdict-box verdict-blocker';
+        statusEl.innerHTML = `<strong>BLOCKER (${blockers} high-risk, ${reviews} review):</strong> Incompatible copyleft or network-copyleft licenses detected for <code>${esc(distModel)}</code> distribution.`;
+      } else if (reviews > 0) {
+        statusEl.className = 'verdict-box verdict-review';
+        statusEl.innerHTML = `<strong>REVIEW (${reviews} items):</strong> Weak copyleft or unknown SPDX identifiers require attribution/linking review for <code>${esc(distModel)}</code>.`;
+      } else {
+        statusEl.className = 'verdict-box verdict-pass';
+        statusEl.innerHTML = `<strong>PASS (${audited.length} packages):</strong> All detected dependencies are compatible with <code>${esc(distModel)}</code>.`;
+      }
+
+      const noticeLines = [
+        'THIRD-PARTY SOFTWARE NOTICES AND INFORMATION',
+        `Generated by IT Solutions Global NexusShield (${new Date().toISOString().slice(0, 10)})`,
+        `Target Distribution Model: ${distModel}`,
+        '========================================================================',
+        ''
+      ];
+      for (const a of audited) {
+        noticeLines.push(`${a.name} (${a.version}) — License: ${a.license} [${a.verdict}]`);
+        noticeLines.push(`  Note: ${a.note}`);
+      }
+      document.getElementById('ossNoticeOut').textContent = noticeLines.join('\n');
+
+      lastAuditReport = {
+        generatedAt: new Date().toISOString(),
+        targetModel: distModel,
+        summary: { total: audited.length, blockers: blockers, reviews: reviews },
+        dependencies: audited
+      };
+
+      if (announce) {
+        statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function downloadText(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('loadTrapBtn').addEventListener('click', function() {
+      document.getElementById('ossInput').value = SAMPLE_TRAP;
+      runAudit(false);
+    });
+    document.getElementById('loadCleanBtn').addEventListener('click', function() {
+      document.getElementById('ossInput').value = SAMPLE_CLEAN;
+      runAudit(false);
+    });
+    document.getElementById('clearBtn').addEventListener('click', function() {
+      document.getElementById('ossInput').value = '';
+      runAudit(false);
+    });
+    document.getElementById('ossFile').addEventListener('change', function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        document.getElementById('ossInput').value = String(reader.result || '');
+        runAudit(true);
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById('ossForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      runAudit(true);
+    });
+    document.getElementById('ossForm').addEventListener('change', function() {
+      if (document.getElementById('ossInput').value.trim()) runAudit(false);
+    });
+    document.getElementById('copyNoticeBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText(document.getElementById('ossNoticeOut').textContent || '');
+    });
+    document.getElementById('dlNoticeBtn').addEventListener('click', function() {
+      downloadText('THIRD_PARTY_LICENSES.txt', document.getElementById('ossNoticeOut').textContent || '', 'text/plain');
+    });
+    document.getElementById('dlJsonBtn').addEventListener('click', function() {
+      downloadText('oss-license-audit.json', JSON.stringify(lastAuditReport || {}, null, 2), 'application/json');
+    });
+
+    window.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('ossInput').value = SAMPLE_TRAP;
+      runAudit(false);
+    });
+  </script>
+</body>
+</html>

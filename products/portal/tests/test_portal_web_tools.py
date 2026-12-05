@@ -139,6 +139,7 @@ class TestPortalWebTools(unittest.TestCase):
             "/eu-late-payment-calculator",
             "/freelance-nonpayment-calculator",
             "/ci-security-gate-generator",
+            "/oss-license-checker",
             "/solutions.html",
             "/solutions",
             "/whitelabel.js",
@@ -215,6 +216,7 @@ class TestPortalWebTools(unittest.TestCase):
             ("eu-late-payment-calculator.html", "EU_DIRECTIVE_MARGIN_PCT"),
             ("freelance-nonpayment-calculator.html", "US_FREELANCE_STATUTES"),
             ("ci-security-gate-generator.html", "CI_GATE_TARGETS"),
+            ("oss-license-checker.html", "OSS_LICENSE_RULES"),
         ]:
             content = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn(token, content)
