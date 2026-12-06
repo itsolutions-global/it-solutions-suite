@@ -657,11 +657,15 @@
       if (subtotal === null) subtotal = lineItemsSum > 0 ? lineItemsSum : (total !== null ? Math.round((total - tax + deductions) * 100) / 100 : 0);
       if (total === null) total = Math.round((subtotal + tax - deductions) * 100) / 100;
 
-      // Mathematical Verification
+      // Mathematical & Tax Compliance Verification
       const calculatedTotal = Math.round((subtotal + tax - deductions) * 100) / 100;
       const subtotalMatchesItems = (items.length > 0) ? (Math.abs(lineItemsSum - subtotal) < 0.05) : true;
       const totalMatchesMath = Math.abs(calculatedTotal - total) < 0.05;
-      const isMathValid = subtotalMatchesItems && totalMatchesMath;
+      const taxIdMatch = text.match(/\b(?:VAT\s*(?:ID|No\.?|Number)?|GSTIN|TIN|EIN)\s*[:#\-]?\s*([A-Z]{0,2}[0-9A-Z\-]{6,18})\b/i);
+      const taxId = taxIdMatch ? taxIdMatch[1].trim() : null;
+      const reverseCharge = /\breverse\s+charge\b/i.test(text);
+      const reverseChargeViolation = reverseCharge && tax > 0;
+      const isMathValid = subtotalMatchesItems && totalMatchesMath && !reverseChargeViolation;
 
       lastExtractedData = {
         vendor,
@@ -669,6 +673,9 @@
         issueDate,
         dueDate,
         currency,
+        taxId,
+        reverseCharge,
+        reverseChargeViolation,
         items,
         lineItemsSum,
         subtotal,
@@ -689,8 +696,13 @@
       if (isMathValid) {
         if (mathIcon) { mathIcon.textContent = '✔'; mathIcon.style.borderColor = '#10b981'; mathIcon.style.color = '#10b981'; }
         if (mathTitle) mathTitle.textContent = `✔ Math Verified (${currency}${total.toFixed(2)})`;
-        if (mathSubtitle) mathSubtitle.textContent = `All ${items.length} line items sum to subtotal + tax without discrepancies.`;
+        if (mathSubtitle) mathSubtitle.textContent = `All ${items.length} line items sum to subtotal + tax without discrepancies${reverseCharge ? ' (Reverse Charge 0% VAT verified)' : ''}.`;
         if (badge) { badge.className = 'risk-tag clean'; badge.textContent = 'MATH VERIFIED'; }
+      } else if (reverseChargeViolation) {
+        if (mathIcon) { mathIcon.textContent = '⚠'; mathIcon.style.borderColor = '#ef4444'; mathIcon.style.color = '#ef4444'; }
+        if (mathTitle) mathTitle.textContent = `⚠ Reverse Charge Tax Violation (${currency}${tax.toFixed(2)} Tax Charged)`;
+        if (mathSubtitle) mathSubtitle.textContent = `Invoice states VAT/GST Reverse Charge but still charges ${currency}${tax.toFixed(2)} in tax.`;
+        if (badge) { badge.className = 'risk-tag critical'; badge.textContent = 'TAX ANOMALY'; }
       } else {
         const discrepancy = Math.abs(lineItemsSum - subtotal) >= 0.05 
           ? Math.abs(lineItemsSum - subtotal) 
@@ -719,6 +731,8 @@
             <div><span style="color: var(--text-dim);">Invoice #:</span> <strong style="color: var(--cyan);">${escapeHtml(invoiceNum)}</strong></div>
             <div><span style="color: var(--text-dim);">Date:</span> <strong style="color: var(--text-main);">${escapeHtml(issueDate)}</strong></div>
             <div><span style="color: var(--text-dim);">Due:</span> <strong style="color: var(--text-main);">${escapeHtml(dueDate)}</strong></div>
+            ${taxId ? `<div><span style="color: var(--text-dim);">Tax/VAT ID:</span> <strong style="color: var(--cyan);">${escapeHtml(taxId)}</strong></div>` : ''}
+            ${reverseCharge ? `<div><span style="color: var(--text-dim);">Tax Regime:</span> <strong style="color: ${reverseChargeViolation ? '#f87171' : '#34d399'};">Reverse Charge</strong></div>` : ''}
           </div>
         </div>
 
