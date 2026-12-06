@@ -105,6 +105,23 @@ class TestDocuPulse(unittest.TestCase):
         self.assertEqual(len(res["line_items"]), 2)
         self.assertTrue(res["is_verified"])
 
+    def test_05_eu_reverse_charge_and_tax_id_extraction(self):
+        extractor = InvoiceExtractor()
+        rc_bad = (
+            "Vendor: Berlin SaaS GmbH\n"
+            "VAT ID: DE123456789\n"
+            "Invoice #: EU-2026-09\n"
+            "Note: EU B2B VAT Reverse Charge applies.\n"
+            "Subtotal: €1,000.00\n"
+            "VAT (19%): €190.00\n"
+            "Total: €1,190.00\n"
+        )
+        res = extractor.extract(rc_bad)
+        self.assertEqual(res["tax_id"], "DE123456789")
+        self.assertTrue(res["reverse_charge"])
+        self.assertFalse(res["is_verified"])
+        self.assertIn("FIN-REVERSE-CHARGE-TAX-APPLIED", [a["code"] for a in res["anomalies"]])
+
 
 if __name__ == "__main__":
     unittest.main()

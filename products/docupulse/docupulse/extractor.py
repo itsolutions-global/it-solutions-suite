@@ -206,6 +206,23 @@ class InvoiceExtractor:
                 "message": "No positive total amount detected on document."
             })
 
+        # 8. Extract Tax ID (VAT / GSTIN / EIN) & Reverse Charge Compliance Check
+        tax_id = None
+        tax_id_m = re.search(
+            r"(?i)\b(?:VAT\s*(?:ID|No\.?|Number)?|GSTIN|TIN|EIN)\s*[:#\-]?\s*([A-Z]{0,2}[0-9A-Z\-]{6,18})\b",
+            text,
+        )
+        if tax_id_m:
+            tax_id = tax_id_m.group(1).strip()
+
+        reverse_charge = bool(re.search(r"(?i)\breverse\s+charge\b", text))
+        if reverse_charge and tax > 0:
+            anomalies.append({
+                "code": "FIN-REVERSE-CHARGE-TAX-APPLIED",
+                "severity": "HIGH",
+                "message": f"Invoice states VAT/GST Reverse Charge but still charges {tax:.2f} in tax.",
+            })
+
         return {
             "id": f"doc-{uuid.uuid4().hex[:8]}",
             "source_file": source_name,
@@ -214,6 +231,8 @@ class InvoiceExtractor:
             "issue_date": issue_date,
             "due_date": due_date,
             "currency": currency,
+            "tax_id": tax_id,
+            "reverse_charge": reverse_charge,
             "subtotal": subtotal,
             "tax": tax,
             "discount": discount,
