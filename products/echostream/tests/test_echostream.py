@@ -275,6 +275,18 @@ class TestEchoStream(unittest.TestCase):
         for secret in (ant, gl, sg, jwt):
             self.assertNotIn(secret, res["redacted_text"])
 
+    def test_14_decision_prefix_not_mistaken_for_speaker(self):
+        """Verifies 'Decision:' and 'Agreed:' prefixes are parsed as decisions, not speakers."""
+        transcript = (
+            "Priya: Let's finalize the database.\n"
+            "Decision: Use PostgreSQL 16 for the compliance ledger.\n"
+            "Agreed: Ship the v1.2 release by Friday.\n"
+        )
+        parsed = self.parser.parse_stream(transcript)
+        self.assertNotIn("Decision", parsed["speakers"])
+        self.assertNotIn("Agreed", parsed["speakers"])
+        self.assertGreaterEqual(len(parsed["decisions"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

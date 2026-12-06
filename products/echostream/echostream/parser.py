@@ -20,6 +20,7 @@ ACTION_PATTERNS = [
 
 # Regex patterns for decision extraction
 DECISION_PATTERNS = [
+    re.compile(r"(?i)\b(?:decision|decisions|agreed|approved)\s*:\s*([^.?!;\n]+)", re.IGNORECASE),
     re.compile(r"(?i)\b(?:we decided to|decision was to|the decision is to|agreed that|agreed on|approved|we agreed to)\s+([^.?!;\n]+)", re.IGNORECASE),
     re.compile(r"(?i)\b(?:consensus is|we are going with|we're going with)\s+([^.?!;\n]+)", re.IGNORECASE),
 ]
@@ -173,7 +174,9 @@ class SemanticStreamParser:
                 if speaker not in speakers_detected:
                     speakers_detected.append(speaker)
             elif colon_match and colon_match.group(1).strip().lower() not in (
-                "action item", "action items", "todo", "task", "open question", "question", "blocker", "note"
+                "action item", "action items", "todo", "task", "open question", "question",
+                "blocker", "note", "decision", "decisions", "agreed", "approved", "follow-up",
+                "followup", "risk", "deadline", "summary"
             ):
                 speaker = colon_match.group(1).strip()
                 utterance = colon_match.group(2).strip()
