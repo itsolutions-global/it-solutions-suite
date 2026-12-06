@@ -6,11 +6,11 @@
 
 [![PyPI Version](https://img.shields.io/pypi/v/it-solutions-suite?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/it-solutions-suite/)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/it-solutions-suite?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/it-solutions-suite/)
-[![GitHub Release](https://img.shields.io/badge/Release-v1.0.0-3b82f6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite/releases/tag/v1.0.0)
+[![GitHub Release](https://img.shields.io/badge/Release-v1.1.0-3b82f6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite/releases)
 [![License MIT](https://img.shields.io/badge/License-MIT-amber?style=for-the-badge)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Pure%20Python%20stdlib)-8b5cf6?style=for-the-badge&logo=python&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite)
 [![Python Version](https://img.shields.io/badge/Python-3.8%2B-38bdf8?style=for-the-badge&logo=python&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite)
-[![Tests Passing](https://img.shields.io/badge/Tests-208%2F208%20Passing-22c55e?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite)
+[![Tests Passing](https://img.shields.io/badge/Tests-223%20Passing-22c55e?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite)
 [![Security Audited](https://img.shields.io/badge/Security-Audited%20%26%20Zero--Leak-00f2fe?style=for-the-badge&logo=shield&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite)
 
 ---
@@ -43,11 +43,11 @@
 | **🛡️ ClauseGuard** | **Contract, NDA & MSA Audit**: Instant local scanner detecting uncapped liability, non-competes, IP assignment overreach, and multi-jurisdiction clauses (US / UK UCTA 1977 / EU GDPR & AI Act / Indian Contract Act § 27/28). | [Launch ClauseGuard](https://itsolutions-global.vercel.app/contract-scanner) |
 | **📄 DocuPulse** | **Invoice & Receipt to CSV/TSV**: In-browser OCR & structured table extractor with line-item math reconciliation, subtotal/tax auditing, and RFC 4180 export. | [Launch DocuPulse](https://itsolutions-global.vercel.app/invoice-extractor) |
 | **🎙️ EchoStream** | **Meeting Copilot & Calendar Action Sync**: Audio transcript triage with VoiceGuard PII/secret scrubbing and 1-click RFC 5545 iCalendar (`.ics`) action items sync. | [Launch EchoStream](https://itsolutions-global.vercel.app/meeting-followup) |
-| **📦 CycloneDX SBOM Studio** | **Client-Side SBOM Generator**: Convert `package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, or `Cargo.toml` into CycloneDX v1.5 JSON SBOMs locally. | [Launch SBOM Studio](https://itsolutions-global.vercel.app/sbom-generator) |
-| **🔒 NexusShield Secret Sanitizer** | **Browser `.env` & Log Leak Scanner**: Shannon entropy + 12 credential signature scanner with 1-click safe redacted config/log output. | [Launch Secret Scanner](https://itsolutions-global.vercel.app/secret-scanner) |
-| **📑 NDA Risk & Residuals Checker** | **NDA Clause Redliner**: Flags hidden non-competes, unaided-memory residuals loopholes, and perpetual confidentiality traps. | [Launch NDA Checker](https://itsolutions-global.vercel.app/nda-checker) |
-| **🇮🇳 MSME 43B(h) & 🇬🇧 UK Calculators** | **Statutory Interest & Tax Calculators**: Dedicated MSME Sec 16 / Income Tax 43B(h) and UK Late Payment Act 1998 calculators. | [MSME 43B(h)](https://itsolutions-global.vercel.app/msme-43bh-calculator) • [UK 1998 Act](https://itsolutions-global.vercel.app/uk-late-payment-calculator) |
-| **💼 Digital White-Label Desk** | **Self-Serve Cryptographic Branding Keys**: Perpetual offline-verifiable white-label license keys (`ITSG-WL-...`) for law/CA firms, agencies, and security consultancies. | [Open Licensing Desk](https://itsolutions-global.vercel.app/solutions) |
+| **📦 CycloneDX SBOM & OSS License Checker** | **Client-Side SBOM & Copyleft Risk Audit**: Convert `package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, or `Cargo.toml` into CycloneDX v1.5 JSON SBOMs and flag AGPL/SSPL/GPL copyleft blockers + export `THIRD_PARTY_LICENSES.txt`. | [SBOM Studio](https://itsolutions-global.vercel.app/sbom-generator) • [OSS License Checker](https://itsolutions-global.vercel.app/oss-license-checker) |
+| **🔒 Secret Sanitizer & CI/CD Security Gate** | **Browser `.env` Scanner & GitHub Actions YAML**: Shannon entropy + credential scanner with 1-click redaction, plus ready-to-commit `.github/workflows/nexusshield.yml` & Git pre-commit hook generators. | [Secret Scanner](https://itsolutions-global.vercel.app/secret-scanner) • [CI/CD Gate](https://itsolutions-global.vercel.app/ci-security-gate-generator) |
+| **🛡️ GDPR DPA, EU AI Act & NIST IRP** | **Compliance Generators**: Generate GDPR Art. 28 DPAs, EU AI Act Art. 50 risk classifications, and SOC 2 / NIST SP 800-61 incident response playbooks locally. | [GDPR DPA](https://itsolutions-global.vercel.app/gdpr-dpa-generator) • [EU AI Act](https://itsolutions-global.vercel.app/eu-ai-act-checker) • [NIST IRP](https://itsolutions-global.vercel.app/incident-response-generator) |
+| **📑 NDA, Scope Creep & Late-Pay Calculators** | **Legal & Revenue Recovery**: NDA residuals checker, Scope Creep rush pricer, MSME 43B(h), UK 1998 Act, EU 2011/7/EU, and US Freelance 2x Damages calculators. | [NDA Checker](https://itsolutions-global.vercel.app/nda-checker) • [Scope Creep](https://itsolutions-global.vercel.app/scope-creep-calculator) • [MSME](https://itsolutions-global.vercel.app/msme-43bh-calculator) • [UK](https://itsolutions-global.vercel.app/uk-late-payment-calculator) • [EU](https://itsolutions-global.vercel.app/eu-late-payment-calculator) • [US 2x](https://itsolutions-global.vercel.app/freelance-nonpayment-calculator) |
+| **💼 Digital White-Label Desk** | **Instant Cryptographic Branding Keys (\$29 / \$49 / \$99)**: Perpetual offline-verifiable white-label license keys (`ITSG-WL-...`) for law/CA firms, agencies, and security consultancies via instant Blink checkout. | [Open Licensing Desk](https://itsolutions-global.vercel.app/solutions) |
 
 ---
 
@@ -77,7 +77,7 @@ graph TD
 ```
 
 1. **⚡ CorePulse v1.0 (Action)**: Desktop executive workspace cockpit, habit streak engine, local Snippet Vault & dynamic variable expander (`;;standup`), 2-way Markdown Vault export, and SQLite WAL persistence.
-2. **🛡️ NexusShield v1.0 (Defense)**: High-entropy Shannon secret interceptor, Git commit history time-machine scanner (`scan-history`), CycloneDX v1.5 SBOM generator (`sbom`), 1-click `.env` secret remediation (`remediate`), and offline dependency CVE auditor.
+2. **🛡️ NexusShield v1.1 (Defense)**: High-entropy Shannon secret interceptor, Git commit history time-machine scanner (`scan-history`), CycloneDX v1.5 SBOM generator (`sbom`), OSS copyleft license compatibility auditor (`licenses`), 1-click `.env` secret remediation (`remediate`), and offline dependency CVE auditor.
 3. **🎙️ EchoStream v1.0 (Perception)**: Speech transcript triage, VoiceGuard credential DLP redaction, Granola-style live scratchpad + transcript merger (`merge`), follow-up email draft generator, and cross-meeting commitment tracker (`commitments`).
 4. **📄 DocuPulse v1.0 (Finance & Operations)**: Autonomous invoice, receipt & purchase order extraction engine with math discrepancy auditing, duplicate billing fraud detection, and 1-click CSV financial ledger export (`it-solutions invoice demo`).
 5. **⚖️ ClauseGuard v1.0 (Legal & Contract Protection)**: 100% offline contract, NDA & MSA risk scanner that catches predatory clauses (*Uncapped Liability, Auto-Renewal Traps, Broad IP Grabs, Non-Competes, Net-90 Payment Delays*) and generates ready-to-paste redline counter-proposals (`it-solutions contract demo`).
