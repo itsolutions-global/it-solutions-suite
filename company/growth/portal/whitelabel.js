@@ -52,9 +52,20 @@
   function verifyLicenseKey(keyStr) {
     if (!keyStr || typeof keyStr !== 'string') return { valid: false, reason: 'Empty license key' };
     const clean = keyStr.trim().toUpperCase();
+    const blinkMatch = clean.match(/^(SOLO|AGENCY|ENT)_([A-Z0-9\-]{8,48})$/);
+    if (blinkMatch) {
+      const tierMap = { SOLO: 'PRO', AGENCY: 'FIRM', ENT: 'ENT' };
+      return {
+        valid: true,
+        tier: tierMap[blinkMatch[1]],
+        firmCode: 'BLINK',
+        signature: blinkMatch[2].slice(0, 8)
+      };
+    }
+
     const parts = clean.split('-');
     if (parts.length !== 5 || parts[0] !== 'ITSG' || parts[1] !== 'WL') {
-      return { valid: false, reason: 'Invalid format. Expected: ITSG-WL-PRO-<FIRMCODE>-<SIGNATURE>' };
+      return { valid: false, reason: 'Invalid format. Expected: ITSG-WL-PRO-<FIRMCODE>-<SIGNATURE> or Blink key (SOLO_... / AGENCY_... / ENT_...)' };
     }
     const tier = parts[2];
     const firmCode = parts[3];
@@ -384,8 +395,8 @@
               </div>
             </div>
             <div>
-              <label for="wlLicenseKey" style="display:block;font-size:0.78rem;color:#cbd5e1;margin-bottom:3px;font-weight:600;">Cryptographic License Key (Format: ITSG-WL-PRO-FIRM-XXXXXXXX)</label>
-              <input id="wlLicenseKey" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="ITSG-WL-FIRM-APEX-XXXXXXXX" value="${escHtml(cfg.licenseKey || '')}" style="width:100%;padding:9px 12px;border-radius:8px;background:#0d1322;border:1px solid rgba(0,240,255,0.35);color:#00f0ff;font-family:monospace;font-size:0.88rem;box-sizing:border-box;">
+              <label for="wlLicenseKey" style="display:block;font-size:0.78rem;color:#cbd5e1;margin-bottom:3px;font-weight:600;">License Key (ITSG-WL-... or Blink Key: SOLO_... / AGENCY_... / ENT_...)</label>
+              <input id="wlLicenseKey" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="AGENCY_XXXXXXXX or ITSG-WL-FIRM-APEX-XXXXXXXX" value="${escHtml(cfg.licenseKey || '')}" style="width:100%;padding:9px 12px;border-radius:8px;background:#0d1322;border:1px solid rgba(0,240,255,0.35);color:#00f0ff;font-family:monospace;font-size:0.88rem;box-sizing:border-box;">
             </div>
             <div id="wlStatusMsg" role="status" aria-live="polite" style="font-size:0.82rem;display:none;"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
