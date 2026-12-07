@@ -280,6 +280,13 @@ class TestOmnibarMultiModalRouting(unittest.TestCase):
         self.assertEqual(res_sbom["mode"], "sbom")
         self.assertEqual(res_sbom["data"]["summary"]["total_components"], 1)
 
+        sbom_json = sbom_dir / "sbom.cdx.json"
+        sbom_json.write_text('{"components":[{"name":"trap","version":"1.0","licenses":[{"license":{"id":"AGPL-3.0"}}]}]}', encoding="utf-8")
+        res_lic = self.router.parse_and_route(f"licenses {sbom_json}")
+        self.assertTrue(res_lic["success"])
+        self.assertEqual(res_lic["mode"], "licenses")
+        self.assertEqual(res_lic["data"]["status"], "BLOCKER")
+
 
 class TestOmnibarUIAndHotkeyLifecycle(unittest.TestCase):
     """Validates live preview generation, UI creation safety, and hotkey listener lifecycle."""

@@ -222,6 +222,11 @@ class OmnibarRouter:
             rest = re.sub(r"(?i)^(?:/?sbom|cyclonedx)\s*", "", text).strip()
             return "sbom", rest or "."
 
+        # Open-Source License Compatibility Audit
+        if re.match(r"(?i)^(?:/?licenses|oss)\b", text):
+            rest = re.sub(r"(?i)^(?:/?licenses|oss)\s*", "", text).strip()
+            return "licenses", rest or "."
+
         # Security Scan
         if re.match(r"(?i)^(?:/?scan|shield|secrets)\b", text):
             rest = re.sub(r"(?i)^(?:/?scan|shield(?:\s+scan)?|secrets)\s*", "", text).strip()
@@ -294,6 +299,14 @@ class OmnibarRouter:
                 "mode": "sbom",
                 "preview": f"Generate CycloneDX v1.5 SBOM for '{target}' (Python, npm, Go, Rust)",
                 "badge": "CYCLONEDX SBOM"
+            }
+
+        if mode == "licenses":
+            target = payload or "."
+            return {
+                "mode": "licenses",
+                "preview": f"Audit OSS copyleft license compatibility for '{target}' (AGPL/GPL/SSPL)",
+                "badge": "OSS LICENSE AUDIT"
             }
 
         if mode == "contract":
@@ -774,6 +787,22 @@ class OmnibarRouter:
         except Exception as ex:
             return {"success": False, "mode": "sbom", "summary": f"✖ SBOM Error: {ex}", "error": str(ex)}
 
+    def execute_licenses(self, target_path: str) -> Dict[str, Any]:
+        """Audits a CycloneDX SBOM or project directory for OSS copyleft license risks."""
+        try:
+            from nexusshield.scanner import NexusScanner
+            scanner = NexusScanner()
+            res = scanner.audit_licenses(target_path or ".")
+            s = res["summary"]
+            return {
+                "success": True,
+                "mode": "licenses",
+                "summary": f"✔ OSS License Audit ({res['status']}): {s['total_packages']} pkg(s), {s['blockers']} blocker(s), {s['reviews']} review(s)",
+                "data": res
+            }
+        except Exception as ex:
+            return {"success": False, "mode": "licenses", "summary": f"✖ License Audit Error: {ex}", "error": str(ex)}
+
     def execute_contract_audit(self, payload: str) -> Dict[str, Any]:
         """Audits a contract file or inline clause directly from the Omnibar using ClauseGuard."""
         if not payload:
@@ -840,6 +869,8 @@ class OmnibarRouter:
             return self.execute_scan(payload)
         elif mode == "sbom":
             return self.execute_sbom(payload)
+        elif mode == "licenses":
+            return self.execute_licenses(payload)
         elif mode == "contract":
             return self.execute_contract_audit(payload)
         elif mode == "invoice":
