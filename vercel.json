@@ -48,6 +48,8 @@
     { "source": "/oss-license-checker", "destination": "/company/growth/portal/oss-license-checker.html" },
     { "source": "/security-questionnaire-generator.html", "destination": "/company/growth/portal/security-questionnaire-generator.html" },
     { "source": "/security-questionnaire-generator", "destination": "/company/growth/portal/security-questionnaire-generator.html" },
+    { "source": "/privacy-policy-generator.html", "destination": "/company/growth/portal/privacy-policy-generator.html" },
+    { "source": "/privacy-policy-generator", "destination": "/company/growth/portal/privacy-policy-generator.html" },
     { "source": "/whitelabel.js", "destination": "/company/growth/portal/whitelabel.js" },
     { "source": "/styles.css", "destination": "/company/growth/portal/styles.css" },
     { "source": "/app.js", "destination": "/company/growth/portal/app.js" },
