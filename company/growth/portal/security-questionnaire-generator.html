@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free SOC 2 &amp; SIG-Lite Vendor Security Questionnaire Generator | IT Solutions Global</title>
+  <meta name="description" content="Generate a truthful, enterprise-ready SOC 2 / ISO 27001 / SIG-Lite Vendor Security Assessment (VSA) response table in CSV and Markdown 100% locally in your browser.">
+  <meta name="keywords" content="SOC 2 security questionnaire generator, SIG-Lite template, vendor security assessment tool, SaaS procurement security answers, ISO 27001 questionnaire">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/security-questionnaire-generator">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ComplianceForge SOC 2 & SIG-Lite Security Questionnaire Generator",
+        "url": "https://itsolutions-global.vercel.app/security-questionnaire-generator",
+        "applicationCategory": "BusinessApplication, SecurityApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does this security questionnaire generator avoid inaccurate compliance claims?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of hardcoding YES/PASS answers, every control is mapped to explicit checkboxes you verify yourself. Unchecked controls are truthfully exported as PLANNED / IN PROGRESS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export the security questionnaire responses to CSV for Excel or Google Sheets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can download a ready-to-submit RFC 4180 CSV or Markdown table 100% locally without uploading your architecture details to any external server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: 12px; left: 12px; z-index: 9999;
+      background: #00f0ff; color: #06080d; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; text-decoration: none;
+    }
+    .sq-wrap { max-width: 1140px; margin: 0 auto; padding: 36px 16px 60px; }
+    .sq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 22px; margin-top: 24px; align-items: start; }
+    .sq-card { background: rgba(13,19,34,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; text-align: left; }
+    .f-group { display: flex; flex-direction: column; gap: 0.35rem; margin-block-end: 1rem; }
+    .f-group label { font-weight: 700; font-size: 0.88rem; color: #e2e8f0; }
+    .f-inp { width: 100%; padding: 0.7rem 0.85rem; min-height: 48px; border-radius: 9px; background: #050811; color: #f8fafc; border: 1px solid rgba(255,255,255,0.24); font: inherit; font-size: 0.92rem; box-sizing: border-box; }
+    .f-inp:focus-visible, button:focus-visible, a:focus-visible, input[type="checkbox"]:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+    fieldset.sq-set { border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px 14px; margin: 0 0 1rem; }
+    fieldset.sq-set legend { font-weight: 700; font-size: 0.86rem; color: #38bdf8; padding: 0 6px; }
+    .choice-row { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.4; }
+    .choice-row input { accent-color: #00f0ff; width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .table-wrap { overflow-x: auto; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: #050811; }
+    table.sq-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; text-align: left; }
+    table.sq-table caption { padding: 10px 12px; font-weight: 700; color: #cbd5e1; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    table.sq-table th, table.sq-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+    table.sq-table th { color: #94a3b8; font-weight: 700; background: rgba(255,255,255,0.03); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
+    .b-ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .b-plan { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn-sm { min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #e2e8f0; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn-sm:hover { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.45); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">ComplianceForge VSA &amp; SIG-Lite Studio</span>
+        </div>
+      </a>
+      <nav aria-label="Primary" class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="compliance-dossier.html" class="btn-nav">5-Part Dossier</a>
+        <a href="gdpr-dpa-generator.html" class="btn-nav">GDPR DPA</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 White-Label Keys</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="sq-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(16,185,129,0.14);color:#34d399;border:1px solid rgba(16,185,129,0.35);">
+        🛡️ SOC 2 / ISO 27001 / SIG-Lite Vendor Security Assessment • CSV &amp; Markdown Export
+      </span>
+      <h1 tabindex="-1" style="font-size:2.05rem;margin:14px 0 10px;">Free <span class="gradient-text">SOC 2 &amp; SIG-Lite Security Questionnaire</span> Generator</h1>
+      <p style="color:#94a3b8;max-width:760px;margin:0 auto;font-size:0.95rem;">
+        Answer enterprise buyer security questionnaires in 60 seconds. Check only the controls you actually enforce—nothing is hardcoded—and export a clean CSV or Markdown table 100% locally.
+      </p>
+    </div>
+
+    <div class="sq-grid">
+      <section class="sq-card" aria-labelledby="vsaFormHeading">
+        <h2 id="vsaFormHeading" style="font-size:1.15rem;margin:0 0 14px;">1. Vendor Profile &amp; Verified Controls</h2>
+        <form id="vsaForm">
+          <div class="f-group">
+            <label for="vsaVendor">Company / Vendor Name</label>
+            <input id="vsaVendor" class="f-inp" type="text" value="Acme Cloud SaaS Inc." required>
+          </div>
+          <div class="f-group">
+            <label for="vsaCloud">Primary Hosting / Infrastructure</label>
+            <input id="vsaCloud" class="f-inp" type="text" value="AWS (us-east-1 / eu-central-1)" required>
+          </div>
+
+          <fieldset class="sq-set">
+            <legend>Check Controls Currently Implemented</legend>
+            <div id="vsaControlChecks"></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;min-height:48px;font-size:0.95rem;">Generate VSA Questionnaire Responses</button>
+        </form>
+      </section>
+
+      <section class="sq-card" aria-labelledby="vsaOutHeading">
+        <h2 id="vsaOutHeading" style="font-size:1.15rem;margin:0 0 12px;">2. Enterprise VSA Response Matrix</h2>
+        <div id="vsaStatus" role="status" aria-live="polite" style="margin-bottom:12px;font-size:0.86rem;color:#cbd5e1;"></div>
+
+        <div class="table-wrap">
+          <table class="sq-table">
+            <caption>Vendor Security Assessment Controls</caption>
+            <thead>
+              <tr>
+                <th scope="col">Domain</th>
+                <th scope="col">Control Question</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="vsaTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-sm" id="copyMdBtn">Copy Markdown Table</button>
+          <button type="button" class="btn-sm" id="dlCsvBtn">Download VSA CSV</button>
+          <a href="solutions.html" class="btn btn-primary" style="min-height:44px;display:inline-flex;align-items:center;">Rebrand With White-Label Key ($29) &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:#64748b;font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);">
+    <p style="margin:0;">IT Solutions Global • Local-First Security &amp; Compliance Suite • <a href="solutions.html" style="color:#38bdf8;">Commercial Licensing</a></p>
+  </footer>
+
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const VSA_CONTROL_MATRIX = [
+      { id: 'vsaTls', domain: 'Encryption', question: 'Is all data encrypted in transit (TLS 1.2+/1.3) and at rest (AES-256)?', detail: 'Enforced across load balancers, databases, and object storage.', checked: true },
+      { id: 'vsaMfa', domain: 'Access Control', question: 'Is Multi-Factor Authentication (MFA) mandatory for production & admin access?', detail: 'Hardware key / TOTP enforced with least-privilege RBAC.', checked: true },
+      { id: 'vsaBackup', domain: 'Resilience', question: 'Are automated encrypted backups performed daily and tested for recovery?', detail: 'Point-in-time recovery and periodic restore drills documented.', checked: true },
+      { id: 'vsaIrp', domain: 'Incident Response', question: 'Is a formal Incident Response Plan maintained with <=72h breach notification?', detail: 'Aligned with NIST SP 800-61 and GDPR Article 33.', checked: true },
+      { id: 'vsaSbom', domain: 'Supply Chain', question: 'Are dependencies scanned for secrets/CVEs with a CycloneDX v1.5 SBOM?', detail: 'Automated SAST and dependency checks in CI/CD.', checked: true },
+      { id: 'vsaNoAi', domain: 'AI Governance', question: 'Is customer data strictly excluded from training third-party AI/ML models?', detail: 'Zero model training on controller/customer payloads.', checked: true },
+      { id: 'vsaDpa', domain: 'Privacy', question: 'Do you execute a GDPR Article 28 DPA with EU Standard Contractual Clauses?', detail: 'Signed DPA and sub-processor notice provided on request.', checked: true },
+      { id: 'vsaPentest', domain: 'Assurance', question: 'Do you conduct annual independent penetration testing or vulnerability audits?', detail: 'Third-party annual assessment with remediation tracking.', checked: false },
+      { id: 'vsaSoc2', domain: 'Certification', question: 'Do you hold a current SOC 2 Type II or ISO 27001 attestation report?', detail: 'External audit report available under NDA.', checked: false }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderCheckboxes() {
+      const wrap = document.getElementById('vsaControlChecks');
+      wrap.innerHTML = VSA_CONTROL_MATRIX.map((c) => (
+        `<div class="choice-row">` +
+        `<input type="checkbox" id="${c.id}" ${c.checked ? 'checked' : ''}>` +
+        `<label for="${c.id}"><strong>${esc(c.domain)}:</strong> ${esc(c.question)}</label>` +
+        `</div>`
+      )).join('');
+    }
+
+    function buildVsaData() {
+      const vendor = document.getElementById('vsaVendor').value.trim() || 'Vendor';
+      const cloud = document.getElementById('vsaCloud').value.trim() || 'Cloud Infrastructure';
+      return {
+        vendor,
+        cloud,
+        rows: VSA_CONTROL_MATRIX.map((c) => {
+          const active = Boolean(document.getElementById(c.id)?.checked);
+          return {
+            domain: c.domain,
+            question: c.question,
+            status: active ? 'IMPLEMENTED' : 'PLANNED / ROADMAP',
+            response: active ? `Yes — ${c.detail} (${cloud})` : 'In progress / planned on security roadmap.'
+          };
+        })
+      };
+    }
+
+    function renderVsa(announce) {
+      const data = buildVsaData();
+      const implementedCount = data.rows.filter((r) => r.status === 'IMPLEMENTED').length;
+      document.getElementById('vsaStatus').innerHTML =
+        `<strong>${esc(data.vendor)}</strong> (${esc(data.cloud)}): <strong>${implementedCount}/${data.rows.length}</strong> controls attested as <code>IMPLEMENTED</code>.`;
+
+      document.getElementById('vsaTableBody').innerHTML = data.rows.map((r) => {
+        const cls = r.status === 'IMPLEMENTED' ? 'b-ok' : 'b-plan';
+        return `<tr><td><strong>${esc(r.domain)}</strong></td><td>${esc(r.question)}<div style="color:#94a3b8;font-size:0.74rem;margin-top:3px;">${esc(r.response)}</div></td><td><span class="badge ${cls}">${esc(r.status)}</span></td></tr>`;
+      }).join('');
+
+      if (announce) {
+        document.getElementById('vsaStatus').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    document.getElementById('copyMdBtn').addEventListener('click', function() {
+      const data = buildVsaData();
+      const attr = (window.ITSGWhiteLabel && window.ITSGWhiteLabel.getAttribution)
+        ? window.ITSGWhiteLabel.getAttribution('ComplianceForge VSA', 'Vendor Security Assessment')
+        : '';
+      const lines = [
+        `# Vendor Security Assessment — ${data.vendor}`,
+        `Infrastructure: ${data.cloud}`,
+        '',
+        '| Domain | Security Question | Status | Response |',
+        '| :--- | :--- | :--- | :--- |',
+        ...data.rows.map((r) => `| ${r.domain} | ${r.question} | ${r.status} | ${r.response} |`),
+        '',
+        attr
+      ];
+      navigator.clipboard.writeText(lines.join('\n'));
+    });
+
+    document.getElementById('dlCsvBtn').addEventListener('click', function() {
+      const data = buildVsaData();
+      const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = [
+        ['Vendor', 'Domain', 'Question', 'Status', 'Response'].map(q).join(','),
+        ...data.rows.map((r) => [data.vendor, r.domain, r.question, r.status, r.response].map(q).join(','))
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vendor-security-questionnaire.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('vsaForm').addEventListener('submit', function(e) { e.preventDefault(); renderVsa(true); });
+    document.getElementById('vsaForm').addEventListener('change', function() { renderVsa(false); });
+    window.addEventListener('DOMContentLoaded', function() { renderCheckboxes(); renderVsa(false); });
+  </script>
+</body>
+</html>
