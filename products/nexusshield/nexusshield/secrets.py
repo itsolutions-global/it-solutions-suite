@@ -112,6 +112,30 @@ SECRET_PATTERNS: List[Dict[str, Any]] = [
         "category": "Authentication Credentials",
         "pattern": re.compile(r"\b(eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,})\b"),
         "description": "Hardcoded signed JWT authentication or service bearer token."
+    },
+    {
+        "id": "SEC-HUGGINGFACE-TOKEN",
+        "name": "Hugging Face Access Token",
+        "severity": "High",
+        "category": "AI / API Credentials",
+        "pattern": re.compile(r"\b(hf_[A-Za-z0-9]{30,})\b"),
+        "description": "Exposed Hugging Face Hub read/write access token."
+    },
+    {
+        "id": "SEC-SUPABASE-SECRET",
+        "name": "Supabase Service Secret Key",
+        "severity": "Critical",
+        "category": "Database Credentials",
+        "pattern": re.compile(r"\b(sb_secret_[A-Za-z0-9_\-]{20,})\b"),
+        "description": "Exposed Supabase elevated service secret key."
+    },
+    {
+        "id": "SEC-GROQ-KEY",
+        "name": "Groq API Key",
+        "severity": "High",
+        "category": "AI / API Credentials",
+        "pattern": re.compile(r"\b(gsk_[A-Za-z0-9]{40,})\b"),
+        "description": "Exposed Groq inference API key."
     }
 ]
 

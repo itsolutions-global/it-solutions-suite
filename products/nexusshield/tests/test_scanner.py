@@ -239,6 +239,18 @@ class NexusShieldScannerTests(unittest.TestCase):
         self.assertIn("SEC-SENDGRID-KEY", rule_ids)
         self.assertIn("SEC-JWT-BEARER", rule_ids)
 
+    def test_13_huggingface_supabase_and_groq_tokens(self):
+        """Validates detection of Hugging Face, Supabase secret, and Groq API tokens."""
+        hf_tok = "hf_" + "AbCdEfGhIjKlMnOpQrStUvWxYz12345678"
+        sb_tok = "sb_secret_" + "1234567890abcdefghijklmnop"
+        gsk_tok = "gsk_" + "AbCdEfGhIjKlMnOpQrStUvWxYz1234567890abcdefghij"
+        sample = f'HF="{hf_tok}"\nSB="{sb_tok}"\nGROQ="{gsk_tok}"\n'
+        findings = self.secret_scanner.scan_content(sample, "ai_cloud.env")
+        rule_ids = {f["id"] for f in findings}
+        self.assertIn("SEC-HUGGINGFACE-TOKEN", rule_ids)
+        self.assertIn("SEC-SUPABASE-SECRET", rule_ids)
+        self.assertIn("SEC-GROQ-KEY", rule_ids)
+
 
 if __name__ == "__main__":
     unittest.main()
