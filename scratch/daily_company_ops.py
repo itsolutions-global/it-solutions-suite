@@ -42,6 +42,7 @@ WEB_ROUTES = [
     ("OSS License Risk Checker (SEO)", "https://itsolutions-global.vercel.app/oss-license-checker"),
     ("SOC 2 & SIG-Lite VSA (SEO)", "https://itsolutions-global.vercel.app/security-questionnaire-generator"),
     ("SaaS Privacy Policy (SEO)", "https://itsolutions-global.vercel.app/privacy-policy-generator"),
+    ("SaaS Terms & SLA (SEO)", "https://itsolutions-global.vercel.app/terms-of-service-generator"),
     ("Digital White-Label Desk", "https://itsolutions-global.vercel.app/solutions"),
     ("Blink Checkout ($29 Solo)", "https://itsolutionsglobal.blink.store/solo-practitioner-white-label-key-1-seat"),
     ("Blink Checkout ($49 Firm)", "https://itsolutionsglobal.blink.store/agency-firm-white-label-key-up-to-10-seats"),
