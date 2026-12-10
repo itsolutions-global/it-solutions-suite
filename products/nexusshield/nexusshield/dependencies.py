@@ -120,6 +120,17 @@ KNOWN_ADVISORIES: Dict[str, List[Dict[str, Any]]] = {
             "description": "Interactive developer debugger pin bypass leading to unauthorized command execution."
         }
     ],
+    "fastapi": [
+        {
+            "cve": "CVE-2024-24762",
+            "title": "Content-Type Header Regular Expression Denial of Service",
+            "vulnerable_below": "0.109.1",
+            "safe_version": "0.109.1",
+            "severity": "High",
+            "cvss": 7.5,
+            "description": "FastAPI/Starlette multipart header parsing ReDoS allows unauthenticated CPU exhaustion."
+        }
+    ],
 
     # --- JavaScript / Node Ecosystem ---
     "lodash": [
@@ -175,6 +186,17 @@ KNOWN_ADVISORIES: Dict[str, List[Dict[str, Any]]] = {
             "severity": "Medium",
             "cvss": 6.1,
             "description": "Express open redirect vulnerability handling malformed relative path headers."
+        }
+    ],
+    "next": [
+        {
+            "cve": "CVE-2024-34351",
+            "title": "Server-Side Request Forgery (SSRF) in Server Actions",
+            "vulnerable_below": "14.1.1",
+            "safe_version": "14.1.1",
+            "severity": "High",
+            "cvss": 7.5,
+            "description": "Next.js Server Actions Host header SSRF allows internal network probing."
         }
     ],
     "semver": [

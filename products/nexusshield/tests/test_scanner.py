@@ -251,6 +251,15 @@ class NexusShieldScannerTests(unittest.TestCase):
         self.assertIn("SEC-SUPABASE-SECRET", rule_ids)
         self.assertIn("SEC-GROQ-KEY", rule_ids)
 
+    def test_14_nextjs_and_fastapi_cves(self):
+        """Validates offline CVE matching for Next.js and FastAPI advisories."""
+        pkg = json.dumps({"dependencies": {"next": "14.0.0"}})
+        req = "fastapi==0.109.0\n"
+        pkg_cves = [f["id"] for f in self.dep_scanner.scan_manifest("package.json", pkg)]
+        req_cves = [f["id"] for f in self.dep_scanner.scan_manifest("requirements.txt", req)]
+        self.assertIn("CVE-2024-34351", pkg_cves)
+        self.assertIn("CVE-2024-24762", req_cves)
+
 
 if __name__ == "__main__":
     unittest.main()
