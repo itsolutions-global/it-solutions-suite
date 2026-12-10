@@ -52,6 +52,8 @@
     { "source": "/privacy-policy-generator", "destination": "/company/growth/portal/privacy-policy-generator.html" },
     { "source": "/terms-of-service-generator.html", "destination": "/company/growth/portal/terms-of-service-generator.html" },
     { "source": "/terms-of-service-generator", "destination": "/company/growth/portal/terms-of-service-generator.html" },
+    { "source": "/retainer-schedule-generator.html", "destination": "/company/growth/portal/retainer-schedule-generator.html" },
+    { "source": "/retainer-schedule-generator", "destination": "/company/growth/portal/retainer-schedule-generator.html" },
     { "source": "/whitelabel.js", "destination": "/company/growth/portal/whitelabel.js" },
     { "source": "/styles.css", "destination": "/company/growth/portal/styles.css" },
     { "source": "/app.js", "destination": "/company/growth/portal/app.js" },

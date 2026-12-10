@@ -143,6 +143,7 @@ class TestPortalWebTools(unittest.TestCase):
             "/security-questionnaire-generator",
             "/privacy-policy-generator",
             "/terms-of-service-generator",
+            "/retainer-schedule-generator",
             "/solutions.html",
             "/solutions",
             "/whitelabel.js",
@@ -223,6 +224,7 @@ class TestPortalWebTools(unittest.TestCase):
             ("security-questionnaire-generator.html", "VSA_CONTROL_MATRIX"),
             ("privacy-policy-generator.html", "PRIVACY_POLICY_SECTIONS"),
             ("terms-of-service-generator.html", "TOS_CLAUSE_KEYS"),
+            ("retainer-schedule-generator.html", "MILESTONE_SPLITS"),
         ]:
             content = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn(token, content)
