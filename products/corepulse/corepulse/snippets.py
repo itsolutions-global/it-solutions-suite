@@ -76,6 +76,31 @@ DEFAULT_SNIPPETS: List[Dict[str, Any]] = [
         "tags": ["security", "cli", "devops"],
         "usage_count": 9,
         "created_at": "2026-11-01T09:15:00+00:00"
+    },
+    {
+        "id": "snip-sbom",
+        "trigger": ";;sbom",
+        "title": "CycloneDX v1.5 SBOM & Copyleft Gate Command",
+        "category": "DevSecOps",
+        "content": "it-solutions shield sbom . --output sbom.cdx.json && it-solutions shield licenses sbom.cdx.json --model PROPRIETARY",
+        "tags": ["sbom", "cyclonedx", "licenses"],
+        "usage_count": 3,
+        "created_at": "2026-12-10T00:00:00+00:00"
+    },
+    {
+        "id": "snip-latepay",
+        "trigger": ";;latepay",
+        "title": "Polite Overdue Invoice Reminder",
+        "category": "Finance",
+        "content": (
+            "Hi {{recipient}},\n\n"
+            "Friendly reminder on {{date}} regarding Invoice {{invoice_id}}, which is now past due. "
+            "Please confirm your scheduled settlement date so we can keep our ledger updated.\n\n"
+            "Best regards,"
+        ),
+        "tags": ["invoice", "finance", "recovery"],
+        "usage_count": 2,
+        "created_at": "2026-12-10T00:00:00+00:00"
     }
 ]
 

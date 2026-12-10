@@ -26,7 +26,10 @@ class TestCorePulseSnippetsAndVault(unittest.TestCase):
 
             # Verify default snippets are seeded
             initial = vault.list_snippets()
-            self.assertGreaterEqual(len(initial), 4)
+            self.assertGreaterEqual(len(initial), 6)
+            triggers = {s["trigger"] for s in initial}
+            self.assertIn(";;sbom", triggers)
+            self.assertIn(";;latepay", triggers)
 
             # Create custom snippet with dynamic variables
             created = vault.save_snippet({
