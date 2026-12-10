@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate CycloneDX v1.5 SBOM from pom.xml (Java (Maven)) | NexusShield</title>
+  <meta name="description" content="Convert pom.xml (Java (Maven)) into a CycloneDX v1.5 JSON SBOM with PURLs (pkg:maven/&lt;groupId&gt;/&lt;artifactId&gt;@&lt;version&gt;) 100% locally in your browser or pure Python CLI.">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/sbom/pom-xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Generate CycloneDX v1.5 SBOM from pom.xml (Java (Maven)) | NexusShield",
+      "url": "https://itsolutions-global.vercel.app/sbom/pom-xml"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I generate a CycloneDX v1.5 SBOM from pom.xml without uploading code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste your pom.xml into our client-side SBOM Studio (/sbom-generator) or run `pip install it-solutions-suite && it-solutions shield sbom . --output sbom.cdx.json`. Documents Maven artifact coordinates alongside license audit guidance in procurement SBOM packs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Package URL (PURL) format is generated for Java (Maven)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Components are emitted using the CycloneDX v1.5 standard PURL format `pkg:maven/<groupId>/<artifactId>@<version>`."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feedback.css">
+  <style>
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+      border: 0 !important; white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: 12px; left: 12px; z-index: 9999; background: #00f0ff; color: #06080d;
+      padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none;
+    }
+    .sb-wrap { max-width: 980px; margin: 0 auto; padding: 36px 16px 60px; }
+    .sb-card { background: rgba(13,19,34,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 24px; text-align: left; margin-top: 20px; }
+    pre.sb-code { background: #050811; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: monospace; font-size: 0.84rem; color: #e2e8f0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn-sm { min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #e2e8f0; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+    <div class="container nav-flex">
+      <a href="/index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">NexusShield CycloneDX v1.5 Guide</span>
+        </div>
+      </a>
+      <nav aria-label="Primary" class="nav-actions">
+        <a href="/sbom-guides" class="btn-nav">&larr; All SBOM Guides</a>
+        <a href="/sbom-generator" class="btn-nav">SBOM Studio</a>
+        <a href="/oss-license-checker" class="btn-nav">OSS License Checker</a>
+        <a href="/solutions" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 White-Label Keys</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="sb-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);">
+        📦 Java (Maven) • PURL: pkg:maven/&lt;groupId&gt;/&lt;artifactId&gt;@&lt;version&gt;
+      </span>
+      <h1 tabindex="-1" style="font-size:2rem;margin:14px 0 10px;">Generate CycloneDX v1.5 SBOM from <span class="gradient-text">pom.xml</span></h1>
+      <p style="color:#94a3b8;max-width:740px;margin:0 auto;font-size:0.95rem;">Documents Maven artifact coordinates alongside license audit guidance in procurement SBOM packs.</p>
+    </div>
+
+    <section class="sb-card" aria-labelledby="sampleHeading">
+      <h2 id="sampleHeading" style="font-size:1.15rem;margin:0 0 8px;">1. Example pom.xml Input</h2>
+      <pre class="sb-code">&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+  &lt;version&gt;3.2.4&lt;/version&gt;
+&lt;/dependency&gt;</pre>
+
+      <h2 style="font-size:1.15rem;margin:18px 0 8px;">2. Zero-Dependency CLI Command (Pure Python Stdlib)</h2>
+      <pre class="sb-code">pip install it-solutions-suite
+it-solutions shield sbom . --output sbom.cdx.json
+it-solutions shield licenses sbom.cdx.json --model PROPRIETARY</pre>
+
+      <div class="btn-row">
+        <a href="/sbom-generator" class="btn btn-primary" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none;">Open Free Browser SBOM Studio &rarr;</a>
+        <a href="/oss-license-checker" class="btn-sm" style="text-decoration:none;">Check Copyleft License Risk</a>
+        <a href="/ci-security-gate-generator" class="btn-sm" style="text-decoration:none;">Generate GitHub Actions Gate</a>
+        <a href="/solutions" class="btn-sm" style="text-decoration:none;border-color:rgba(16,185,129,0.45);color:#34d399;">White-Label Keys ($29)</a>
+      </div>
+    </section>
+
+    <section class="sb-card" aria-labelledby="otherEcoHeading">
+      <h2 id="otherEcoHeading" style="font-size:1.05rem;margin:0 0 10px;">Other Package Manifests &amp; Ecosystems</h2>
+      <div class="btn-row">
+        <a href="/sbom/package-json" class="btn-sm" style="text-decoration:none;">package.json (Node.js / npm)</a>
+        <a href="/sbom/requirements-txt" class="btn-sm" style="text-decoration:none;">requirements.txt (Python (pip))</a>
+        <a href="/sbom/pyproject-toml" class="btn-sm" style="text-decoration:none;">pyproject.toml (Python (PEP 621 / Poetry))</a>
+        <a href="/sbom/go-mod" class="btn-sm" style="text-decoration:none;">go.mod (Go Modules)</a>
+        <a href="/sbom/cargo-toml" class="btn-sm" style="text-decoration:none;">Cargo.toml (Rust (Cargo))</a>
+        <a href="/sbom/gemfile" class="btn-sm" style="text-decoration:none;">Gemfile (Ruby (Bundler))</a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:#64748b;font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);">
+    <p style="margin:0;">IT Solutions Global • NexusShield Supply-Chain &amp; SBOM Suite • <a href="/solutions" style="color:#38bdf8;">Commercial Licensing</a></p>
+  </footer>
+  <script src="../whitelabel.js"></script>
+</body>
+</html>

@@ -46,6 +46,8 @@ WEB_ROUTES = [
     ("Milestone Payment Schedule (SEO)", "https://itsolutions-global.vercel.app/retainer-schedule-generator"),
     ("OSS License Guides Hub (pSEO)", "https://itsolutions-global.vercel.app/license-guides"),
     ("AGPL-3.0 Guide (pSEO)", "https://itsolutions-global.vercel.app/license/agpl-3.0"),
+    ("SBOM Guides Hub (pSEO)", "https://itsolutions-global.vercel.app/sbom-guides"),
+    ("package.json SBOM Guide (pSEO)", "https://itsolutions-global.vercel.app/sbom/package-json"),
     ("Digital White-Label Desk", "https://itsolutions-global.vercel.app/solutions"),
     ("Blink Checkout ($29 Solo)", "https://itsolutionsglobal.blink.store/solo-practitioner-white-label-key-1-seat"),
     ("Blink Checkout ($49 Firm)", "https://itsolutionsglobal.blink.store/agency-firm-white-label-key-up-to-10-seats"),

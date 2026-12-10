@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CycloneDX v1.5 SBOM Manifest Guides (npm, Python, Go, Rust, Maven, Ruby) | NexusShield</title>
+  <meta name="description" content="Ecosystem guides for generating CycloneDX v1.5 SBOMs from package.json, requirements.txt, pyproject.toml, go.mod, Cargo.toml, pom.xml, and Gemfile locally.">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/sbom-guides">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+      border: 0 !important; white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: 12px; left: 12px; z-index: 9999; background: #00f0ff; color: #06080d;
+      padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none;
+    }
+    .hub-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 16px 60px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; text-align: left; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">NexusShield SBOM Ecosystem Guides</span>
+        </div>
+      </a>
+      <nav aria-label="Primary" class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="sbom-generator.html" class="btn-nav">SBOM Studio</a>
+        <a href="oss-license-checker.html" class="btn-nav">OSS License Checker</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 White-Label Keys</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="hub-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);">
+        📦 7 Ecosystem Guides • CycloneDX v1.5 + Zero Server Uploads
+      </span>
+      <h1 tabindex="-1" style="font-size:2.05rem;margin:14px 0 10px;">CycloneDX v1.5 <span class="gradient-text">SBOM Ecosystem Guides</span></h1>
+      <p style="color:#94a3b8;max-width:740px;margin:0 auto;font-size:0.95rem;">
+        Choose your manifest format below or convert manifests immediately in the <a href="sbom-generator.html" style="color:#00f0ff;">CycloneDX SBOM Studio</a>.
+      </p>
+    </div>
+
+    <div class="hub-grid">
+        <a href="/sbom/package-json" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><strong style="color:#f8fafc;font-size:0.95rem;">package.json (Node.js / npm)</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Parses both dependencies and devDependencies into CycloneDX v1.5 JSON locally without running npm install.</div></a>
+        <a href="/sbom/requirements-txt" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><strong style="color:#f8fafc;font-size:0.95rem;">requirements.txt (Python (pip))</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Extracts pinned and ranged PyPI packages with offline CVE matching against known advisories.</div></a>
+        <a href="/sbom/pyproject-toml" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><strong style="color:#f8fafc;font-size:0.95rem;">pyproject.toml (Python (PEP 621 / Poetry))</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Supports PEP 621 project.dependencies tables cleanly in pure Python stdlib and browser JS.</div></a>
+        <a href="/sbom/go-mod" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><strong style="color:#f8fafc;font-size:0.95rem;">go.mod (Go Modules)</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Generates standard pkg:golang PURLs from Go module require blocks for NTIA &amp; EU CRA compliance.</div></a>
+        <a href="/sbom/cargo-toml" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><strong style="color:#f8fafc;font-size:0.95rem;">Cargo.toml (Rust (Cargo))</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Extracts Rust crates (including inline table versions) into CycloneDX v1.5 components.</div></a>
+        <a href="/sbom/pom-xml" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><strong style="color:#f8fafc;font-size:0.95rem;">pom.xml (Java (Maven))</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Documents Maven artifact coordinates alongside license audit guidance in procurement SBOM packs.</div></a>
+        <a href="/sbom/gemfile" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><strong style="color:#f8fafc;font-size:0.95rem;">Gemfile (Ruby (Bundler))</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Helps Rails teams map gem dependencies and pair them with AGPL/GPL copyleft checks before M&amp;A or enterprise review.</div></a>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:#64748b;font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);">
+    <p style="margin:0;">IT Solutions Global • Local-First DevSecOps Suite • <a href="solutions.html" style="color:#38bdf8;">Commercial Licensing</a></p>
+  </footer>
+  <script src="whitelabel.js"></script>
+  <script>
+    const SBOM_GUIDE_INDEX = ["package-json", "requirements-txt", "pyproject-toml", "go-mod", "cargo-toml", "pom-xml", "gemfile"];
+  </script>
+</body>
+</html>

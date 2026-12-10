@@ -145,6 +145,7 @@ class TestPortalWebTools(unittest.TestCase):
             "/terms-of-service-generator",
             "/retainer-schedule-generator",
             "/license-guides",
+            "/sbom-guides",
             "/solutions.html",
             "/solutions",
             "/whitelabel.js",
@@ -227,6 +228,7 @@ class TestPortalWebTools(unittest.TestCase):
             ("terms-of-service-generator.html", "TOS_CLAUSE_KEYS"),
             ("retainer-schedule-generator.html", "MILESTONE_SPLITS"),
             ("license-guides.html", "LICENSE_GUIDE_INDEX"),
+            ("sbom-guides.html", "SBOM_GUIDE_INDEX"),
         ]:
             content = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn(token, content)
@@ -239,6 +241,14 @@ class TestPortalWebTools(unittest.TestCase):
         agpl_html = (PORTAL_DIR / "license" / "agpl-3.0.html").read_text(encoding="utf-8")
         self.assertIn("FAQPage", agpl_html)
         self.assertIn("BLOCKER", agpl_html)
+
+    def test_12_programmatic_sbom_guides(self):
+        """Verifies programmatic ecosystem SBOM guides."""
+        sbom_files = list((PORTAL_DIR / "sbom").glob("*.html"))
+        self.assertGreaterEqual(len(sbom_files), 7)
+        pkg_html = (PORTAL_DIR / "sbom" / "package-json.html").read_text(encoding="utf-8")
+        self.assertIn("FAQPage", pkg_html)
+        self.assertIn("pkg:npm", pkg_html)
 
 
 if __name__ == "__main__":
