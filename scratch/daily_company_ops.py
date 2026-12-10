@@ -44,6 +44,8 @@ WEB_ROUTES = [
     ("SaaS Privacy Policy (SEO)", "https://itsolutions-global.vercel.app/privacy-policy-generator"),
     ("SaaS Terms & SLA (SEO)", "https://itsolutions-global.vercel.app/terms-of-service-generator"),
     ("Milestone Payment Schedule (SEO)", "https://itsolutions-global.vercel.app/retainer-schedule-generator"),
+    ("OSS License Guides Hub (pSEO)", "https://itsolutions-global.vercel.app/license-guides"),
+    ("AGPL-3.0 Guide (pSEO)", "https://itsolutions-global.vercel.app/license/agpl-3.0"),
     ("Digital White-Label Desk", "https://itsolutions-global.vercel.app/solutions"),
     ("Blink Checkout ($29 Solo)", "https://itsolutionsglobal.blink.store/solo-practitioner-white-label-key-1-seat"),
     ("Blink Checkout ($49 Firm)", "https://itsolutionsglobal.blink.store/agency-firm-white-label-key-up-to-10-seats"),
@@ -51,7 +53,7 @@ WEB_ROUTES = [
     ("Hugging Face Mirror", "https://itsolutions-global-it-solutions-suite.static.hf.space/"),
 ]
 
-DEVTO_ARTICLES = [5206344, 5191237, 5174001, 5141307, 5126716, 5089743, 5026986, 5025435]
+DEVTO_ARTICLES = [5233413, 5206344, 5191237, 5174001, 5141307, 5126716, 5089743, 5026986, 5025435]
 
 
 def check_web_endpoints():

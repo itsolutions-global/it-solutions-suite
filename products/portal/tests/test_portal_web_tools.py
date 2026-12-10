@@ -144,6 +144,7 @@ class TestPortalWebTools(unittest.TestCase):
             "/privacy-policy-generator",
             "/terms-of-service-generator",
             "/retainer-schedule-generator",
+            "/license-guides",
             "/solutions.html",
             "/solutions",
             "/whitelabel.js",
@@ -225,10 +226,19 @@ class TestPortalWebTools(unittest.TestCase):
             ("privacy-policy-generator.html", "PRIVACY_POLICY_SECTIONS"),
             ("terms-of-service-generator.html", "TOS_CLAUSE_KEYS"),
             ("retainer-schedule-generator.html", "MILESTONE_SPLITS"),
+            ("license-guides.html", "LICENSE_GUIDE_INDEX"),
         ]:
             content = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn(token, content)
             self.assertIn("whitelabel.js", content)
+
+    def test_11_programmatic_license_guides(self):
+        """Verifies programmatic SPDX compatibility guides and AGPL-3.0 BLOCKER schema."""
+        license_files = list((PORTAL_DIR / "license").glob("*.html"))
+        self.assertGreaterEqual(len(license_files), 20)
+        agpl_html = (PORTAL_DIR / "license" / "agpl-3.0.html").read_text(encoding="utf-8")
+        self.assertIn("FAQPage", agpl_html)
+        self.assertIn("BLOCKER", agpl_html)
 
 
 if __name__ == "__main__":

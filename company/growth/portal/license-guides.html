@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source SPDX License Compatibility Directory (AGPL, GPL, MIT, Apache) | NexusShield</title>
+  <meta name="description" content="Quick-reference SPDX compatibility guides for 23 open-source licenses (AGPL-3.0, SSPL-1.0, GPL-3.0, LGPL, MPL-2.0, MIT, Apache-2.0) in Commercial SaaS, MIT, and GPL projects.">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/license-guides">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+      border: 0 !important; white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: 12px; left: 12px; z-index: 9999; background: #00f0ff; color: #06080d;
+      padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none;
+    }
+    .hub-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 16px 60px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; text-align: left; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
+    .b-ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .b-warn { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .b-bad { background: rgba(239,68,68,0.2); color: #f87171; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">NexusShield SPDX Compatibility Directory</span>
+        </div>
+      </a>
+      <nav aria-label="Primary" class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="oss-license-checker.html" class="btn-nav">OSS License Checker</a>
+        <a href="sbom-generator.html" class="btn-nav">CycloneDX SBOM</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">💼 White-Label Keys</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="hub-wrap">
+    <div style="text-align:center;">
+      <span style="font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);">
+        📜 23 SPDX Open-Source License Compatibility Guides • Zero-Dependency Triage
+      </span>
+      <h1 tabindex="-1" style="font-size:2.05rem;margin:14px 0 10px;">Open-Source <span class="gradient-text">License Compatibility</span> Directory</h1>
+      <p style="color:#94a3b8;max-width:740px;margin:0 auto;font-size:0.95rem;">
+        Select any SPDX identifier below to check Commercial SaaS, MIT/Apache, and GPL-3.0 compatibility rules, or run a full CycloneDX SBOM scan in <a href="oss-license-checker.html" style="color:#00f0ff;">OSS License Checker</a>.
+      </p>
+    </div>
+
+    <div class="hub-grid">
+        <a href="/license/agpl-3.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">AGPL-3.0</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Network Copyleft — Requires source disclosure for SaaS/network users.</div></a>
+        <a href="/license/agpl-3.0-only" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">AGPL-3.0-ONLY</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Network Copyleft — Requires source disclosure for SaaS/network users.</div></a>
+        <a href="/license/agpl-3.0-or-later" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">AGPL-3.0-OR-LATER</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Network Copyleft — Requires source disclosure for SaaS/network users.</div></a>
+        <a href="/license/sspl-1.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">SSPL-1.0</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Network Copyleft — Server Side Public License triggers full-stack disclosure for SaaS.</div></a>
+        <a href="/license/gpl-3.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">GPL-3.0</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Strong Copyleft — Derivative/linked distribution requires GPL-3.0 source disclosure.</div></a>
+        <a href="/license/gpl-3.0-only" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">GPL-3.0-ONLY</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Strong Copyleft — Derivative/linked distribution requires GPL-3.0 source disclosure.</div></a>
+        <a href="/license/gpl-3.0-or-later" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">GPL-3.0-OR-LATER</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Strong Copyleft — Derivative/linked distribution requires GPL-3.0 source disclosure.</div></a>
+        <a href="/license/gpl-2.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">GPL-2.0</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Strong Copyleft — GPL-2.0-only is incompatible with GPL-3.0; risky for proprietary linkage.</div></a>
+        <a href="/license/gpl-2.0-only" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">GPL-2.0-ONLY</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Strong Copyleft — Incompatible with both proprietary and GPL-3.0.</div></a>
+        <a href="/license/eupl-1.2" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">EUPL-1.2</strong><span class="badge b-bad">SaaS: BLOCKER</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Strong Copyleft — EU Public License includes network SaaS triggers.</div></a>
+        <a href="/license/lgpl-2.1" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">LGPL-2.1</strong><span class="badge b-warn">SaaS: REVIEW</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Weak Copyleft — Safe if dynamically linked and user can relink; avoid static bundling.</div></a>
+        <a href="/license/lgpl-3.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">LGPL-3.0</strong><span class="badge b-warn">SaaS: REVIEW</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Weak Copyleft — Requires relinking freedom or dynamic linking.</div></a>
+        <a href="/license/mpl-2.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">MPL-2.0</strong><span class="badge b-warn">SaaS: REVIEW</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Weak Copyleft — File-level copyleft; modified MPL files must stay MPL-2.0.</div></a>
+        <a href="/license/epl-2.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">EPL-2.0</strong><span class="badge b-warn">SaaS: REVIEW</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Weak Copyleft — Module-level copyleft; check derivative packaging.</div></a>
+        <a href="/license/mit" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">MIT</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Permissive — Preserve copyright and MIT license notice.</div></a>
+        <a href="/license/apache-2.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">APACHE-2.0</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Permissive + Patent — Preserve NOTICE/license + patent retaliation clause.</div></a>
+        <a href="/license/bsd-2-clause" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">BSD-2-CLAUSE</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Permissive — Preserve copyright &amp; disclaimer notice.</div></a>
+        <a href="/license/bsd-3-clause" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">BSD-3-CLAUSE</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Permissive — Preserve notice &amp; no-endorsement clause.</div></a>
+        <a href="/license/isc" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">ISC</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Permissive — Preserve copyright &amp; permission notice.</div></a>
+        <a href="/license/unlicense" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">UNLICENSE</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Public Domain — Public domain dedication.</div></a>
+        <a href="/license/0bsd" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">0BSD</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Public Domain — Zero-clause BSD; no attribution required.</div></a>
+        <a href="/license/cc0-1.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">CC0-1.0</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Public Domain — Public domain waiver.</div></a>
+        <a href="/license/psf-2.0" style="text-decoration:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;display:block;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:#f8fafc;font-size:0.95rem;">PSF-2.0</strong><span class="badge b-ok">SaaS: PASS</span></div><div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">Permissive — Python Software Foundation permissive license.</div></a>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:#64748b;font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.08);">
+    <p style="margin:0;">IT Solutions Global • Non-Legal-Advice Engineering Triage • <a href="solutions.html" style="color:#38bdf8;">Commercial Licensing</a></p>
+  </footer>
+  <script src="whitelabel.js"></script>
+  <script>
+    const LICENSE_GUIDE_INDEX = ["agpl-3.0", "agpl-3.0-only", "agpl-3.0-or-later", "sspl-1.0", "gpl-3.0", "gpl-3.0-only", "gpl-3.0-or-later", "gpl-2.0", "gpl-2.0-only", "eupl-1.2", "lgpl-2.1", "lgpl-3.0", "mpl-2.0", "epl-2.0", "mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause", "isc", "unlicense", "0bsd", "cc0-1.0", "psf-2.0"];
+  </script>
+</body>
+</html>
