@@ -146,6 +146,7 @@ class TestPortalWebTools(unittest.TestCase):
             "/retainer-schedule-generator",
             "/license-guides",
             "/sbom-guides",
+            "/late-pay-guides",
             "/solutions.html",
             "/solutions",
             "/whitelabel.js",
@@ -229,6 +230,7 @@ class TestPortalWebTools(unittest.TestCase):
             ("retainer-schedule-generator.html", "MILESTONE_SPLITS"),
             ("license-guides.html", "LICENSE_GUIDE_INDEX"),
             ("sbom-guides.html", "SBOM_GUIDE_INDEX"),
+            ("late-pay-guides.html", "LATEPAY_GUIDE_INDEX"),
         ]:
             content = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn(token, content)
@@ -249,6 +251,14 @@ class TestPortalWebTools(unittest.TestCase):
         pkg_html = (PORTAL_DIR / "sbom" / "package-json.html").read_text(encoding="utf-8")
         self.assertIn("FAQPage", pkg_html)
         self.assertIn("pkg:npm", pkg_html)
+
+    def test_13_programmatic_latepay_guides(self):
+        """Verifies programmatic late-payment jurisdiction guides."""
+        lp_files = list((PORTAL_DIR / "late-pay").glob("*.html"))
+        self.assertGreaterEqual(len(lp_files), 7)
+        ny_html = (PORTAL_DIR / "late-pay" / "new-york-fifa.html").read_text(encoding="utf-8")
+        self.assertIn("FAQPage", ny_html)
+        self.assertIn("NY General Business Law", ny_html)
 
 
 if __name__ == "__main__":
