@@ -54,6 +54,7 @@ WEB_ROUTES = [
     ("Blink Checkout ($29 Solo)", "https://itsolutionsglobal.blink.store/solo-practitioner-white-label-key-1-seat"),
     ("Blink Checkout ($49 Firm)", "https://itsolutionsglobal.blink.store/agency-firm-white-label-key-up-to-10-seats"),
     ("Blink Checkout ($99 Ent)", "https://itsolutionsglobal.blink.store/enterprise-air-gapped-bundle-unlimited-seats"),
+    ("Blink Checkout ($49 Automation Kit)", "https://itsolutionsglobal.blink.store/ci-cd-enterprise-compliance-automation-kit"),
     ("Hugging Face Mirror", "https://itsolutions-global-it-solutions-suite.static.hf.space/"),
 ]
 

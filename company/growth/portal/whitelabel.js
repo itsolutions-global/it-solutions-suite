@@ -414,7 +414,7 @@
         <!-- Section 2: Digital License Key Tiers (100% Automated Software Keys) -->
         <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.28);border-radius:12px;padding:15px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-weight:700;font-size:0.9rem;color:#34d399;">⚡ Purchase a Perpetual White-Label Key</span>
+            <span style="font-weight:700;font-size:0.9rem;color:#34d399;">⚡ Purchase a Perpetual White-Label Key ($0/mo vs. $199/mo SaaS)</span>
             <a href="solutions.html" style="font-size:0.8rem;color:#00f0ff;text-decoration:underline;font-weight:600;">Compare Digital Tiers &rarr;</a>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
