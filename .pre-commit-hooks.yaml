@@ -1,0 +1,7 @@
+- id: nexusshield-secrets
+  name: NexusShield Local Secret & CVE Gate
+  description: Local-first secret interception and vulnerability audit via it-solutions-suite
+  entry: it-solutions shield scan
+  language: python
+  pass_filenames: false
+  args: ['.']

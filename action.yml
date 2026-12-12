@@ -1,0 +1,41 @@
+name: 'NexusShield Secret & License Gate'
+description: 'Local-first secret scanner, CVE vulnerability auditor, and SPDX open-source license compliance gate.'
+author: 'IT Solutions Global'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Target directory or file path to audit'
+    required: false
+    default: '.'
+  fail-under:
+    description: 'Exit with code 1 if security score falls below threshold (0-100)'
+    required: false
+    default: '0'
+  check-licenses:
+    description: 'Run open-source copyleft license compatibility audit (true/false)'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install it-solutions-suite
+      shell: bash
+      run: pip install --no-cache-dir it-solutions-suite==1.1.0
+
+    - name: Run NexusShield Secret & CVE Scan
+      shell: bash
+      run: it-solutions shield scan "${{ inputs.path }}" --fail-under "${{ inputs.fail-under }}"
+
+    - name: Run NexusShield License Audit
+      if: ${{ inputs.check-licenses == 'true' }}
+      shell: bash
+      run: it-solutions shield licenses "${{ inputs.path }}"

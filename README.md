@@ -32,6 +32,29 @@
 
 ---
 
+## Use in CI / pre-commit
+
+**GitHub Actions:**
+```yaml
+- uses: actions/checkout@v4
+- uses: itsolutions-global/it-solutions-suite@v1.1.1
+  with:
+    path: '.'
+    fail-under: '80'
+    check-licenses: 'true'
+```
+
+**pre-commit (`.pre-commit-config.yaml`):**
+```yaml
+repos:
+  - repo: https://github.com/itsolutions-global/it-solutions-suite
+    rev: v1.1.1
+    hooks:
+      - id: nexusshield-secrets
+```
+
+---
+
 ## 🌐 Zero-Install Web Tools (Browser Studio)
 *Instant in-browser productivity. 100% Client-Side. No account required. Zero cloud uploads.*
 

@@ -1,0 +1,21 @@
+name: NexusShield Action Self-Test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  action-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run NexusShield Composite Action
+        uses: ./
+        with:
+          path: 'company/growth/portal/api'
+          fail-under: '0'
+          check-licenses: 'true'
