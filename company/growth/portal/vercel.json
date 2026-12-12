@@ -34,7 +34,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' https://img.shields.io data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https://pypi.org https://api.github.com;"
+          "value": "default-src 'self'; img-src 'self' https://img.shields.io data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://pypi.org https://api.github.com https://cloudflareinsights.com;"
         }
       ]
     },

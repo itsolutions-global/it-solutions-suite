@@ -62,6 +62,18 @@ class NexusShieldScannerTests(unittest.TestCase):
             # Secrets must be redacted
             self.assertIn("...", f["redacted_secret"])
 
+    def test_02b_vercel_cloudflare_npm_detection(self):
+        """Verifies detection of Vercel, Cloudflare, and npm tokens."""
+        vcp = "vcp_" + "AbCdEfGhIjKlMnOpQrStUvWx"
+        cfat = "cfat_" + "1234567890abcdef1234567890abcdef"
+        npm_t = "npm_" + "ZyXwVuTsRqPoNmLkJiHgFeDcBa987654"
+        sample = f"VERCEL_TOKEN={vcp}\nCF_API_TOKEN={cfat}\nNPM_TOKEN={npm_t}\n"
+        findings = self.secret_scanner.scan_content(sample, ".env")
+        ids = [f["id"] for f in findings]
+        self.assertIn("SEC-VERCEL-TOKEN", ids)
+        self.assertIn("SEC-CLOUDFLARE-TOKEN", ids)
+        self.assertIn("SEC-NPM-TOKEN", ids)
+
     def test_03_github_and_private_key_detection(self):
         """Verifies detection of GitHub PAT and RSA Private Key header."""
         sample = """

@@ -136,6 +136,30 @@ SECRET_PATTERNS: List[Dict[str, Any]] = [
         "category": "AI / API Credentials",
         "pattern": re.compile(r"\b(gsk_[A-Za-z0-9]{40,})\b"),
         "description": "Exposed Groq inference API key."
+    },
+    {
+        "id": "SEC-VERCEL-TOKEN",
+        "name": "Vercel Access Token",
+        "severity": "Critical",
+        "category": "Cloud / Deployment Credentials",
+        "pattern": re.compile(r"\b(vcp_[A-Za-z0-9]{20,})\b"),
+        "description": "Exposed Vercel platform access token."
+    },
+    {
+        "id": "SEC-CLOUDFLARE-TOKEN",
+        "name": "Cloudflare API Token",
+        "severity": "Critical",
+        "category": "Cloud / Deployment Credentials",
+        "pattern": re.compile(r"\b(cfat_[A-Za-z0-9_\-]{30,})\b"),
+        "description": "Exposed Cloudflare scoped API token."
+    },
+    {
+        "id": "SEC-NPM-TOKEN",
+        "name": "npm Access Token",
+        "severity": "Critical",
+        "category": "Package Registry Credentials",
+        "pattern": re.compile(r"\b(npm_[A-Za-z0-9]{30,})\b"),
+        "description": "Exposed npm registry publish or automation token."
     }
 ]
 

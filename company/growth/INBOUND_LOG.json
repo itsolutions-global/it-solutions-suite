@@ -1,78 +1,288 @@
 {
-  "last_updated_utc": "2026-11-18T05:20:18.185710+00:00",
+  "last_updated_utc": "2026-12-12T14:40:50.512550+00:00",
   "latest_snapshot": {
-    "timestamp_utc": "2026-11-18T05:20:18.185710+00:00",
+    "timestamp_utc": "2026-12-12T14:40:50.512550+00:00",
+    "web_endpoints_healthy": "37/37",
+    "web_details": {
+      "Portal Hub": {
+        "status": 200,
+        "bytes": 52558,
+        "healthy": true
+      },
+      "ClauseGuard (Contracts)": {
+        "status": 200,
+        "bytes": 60393,
+        "healthy": true
+      },
+      "DocuPulse (Invoices)": {
+        "status": 200,
+        "bytes": 52104,
+        "healthy": true
+      },
+      "EchoStream (Meetings)": {
+        "status": 200,
+        "bytes": 48560,
+        "healthy": true
+      },
+      "ClaimForge (Debt Recovery)": {
+        "status": 200,
+        "bytes": 32362,
+        "healthy": true
+      },
+      "ComplianceForge (GDPR/AI Act)": {
+        "status": 200,
+        "bytes": 30913,
+        "healthy": true
+      },
+      "ScopeShield (Change Orders)": {
+        "status": 200,
+        "bytes": 22979,
+        "healthy": true
+      },
+      "MSME 43B(h) Calculator (SEO)": {
+        "status": 200,
+        "bytes": 13651,
+        "healthy": true
+      },
+      "UK Late-Pay Calculator (SEO)": {
+        "status": 200,
+        "bytes": 11107,
+        "healthy": true
+      },
+      "CycloneDX SBOM Studio (SEO)": {
+        "status": 200,
+        "bytes": 13055,
+        "healthy": true
+      },
+      "NDA Risk Checker (SEO)": {
+        "status": 200,
+        "bytes": 14324,
+        "healthy": true
+      },
+      "NexusShield Secret Scanner (SEO)": {
+        "status": 200,
+        "bytes": 16403,
+        "healthy": true
+      },
+      "GDPR Art. 28 DPA Generator (SEO)": {
+        "status": 200,
+        "bytes": 19749,
+        "healthy": true
+      },
+      "Scope Creep Rush Calculator (SEO)": {
+        "status": 200,
+        "bytes": 15423,
+        "healthy": true
+      },
+      "EU AI Act Classifier (SEO)": {
+        "status": 200,
+        "bytes": 18916,
+        "healthy": true
+      },
+      "SOC 2 & NIST IRP Generator (SEO)": {
+        "status": 200,
+        "bytes": 18250,
+        "healthy": true
+      },
+      "EU 2011/7/EU Late-Pay (SEO)": {
+        "status": 200,
+        "bytes": 12881,
+        "healthy": true
+      },
+      "US Freelance 2x Damages (SEO)": {
+        "status": 200,
+        "bytes": 15462,
+        "healthy": true
+      },
+      "CI/CD Secret & SBOM Gate (SEO)": {
+        "status": 200,
+        "bytes": 13846,
+        "healthy": true
+      },
+      "OSS License Risk Checker (SEO)": {
+        "status": 200,
+        "bytes": 27642,
+        "healthy": true
+      },
+      "SOC 2 & SIG-Lite VSA (SEO)": {
+        "status": 200,
+        "bytes": 16485,
+        "healthy": true
+      },
+      "SaaS Privacy Policy (SEO)": {
+        "status": 200,
+        "bytes": 13699,
+        "healthy": true
+      },
+      "SaaS Terms & SLA (SEO)": {
+        "status": 200,
+        "bytes": 13595,
+        "healthy": true
+      },
+      "Milestone Payment Schedule (SEO)": {
+        "status": 200,
+        "bytes": 12168,
+        "healthy": true
+      },
+      "SOC 2 Policy & RBAC Matrix (SEO)": {
+        "status": 200,
+        "bytes": 18194,
+        "healthy": true
+      },
+      "OSS License Guides Hub (pSEO)": {
+        "status": 200,
+        "bytes": 16681,
+        "healthy": true
+      },
+      "AGPL-3.0 Guide (pSEO)": {
+        "status": 200,
+        "bytes": 10622,
+        "healthy": true
+      },
+      "SBOM Guides Hub (pSEO)": {
+        "status": 200,
+        "bytes": 6938,
+        "healthy": true
+      },
+      "package.json SBOM Guide (pSEO)": {
+        "status": 200,
+        "bytes": 7671,
+        "healthy": true
+      },
+      "Late-Pay Guides Hub (pSEO)": {
+        "status": 200,
+        "bytes": 7269,
+        "healthy": true
+      },
+      "NY FIFA Late-Pay Guide (pSEO)": {
+        "status": 200,
+        "bytes": 8470,
+        "healthy": true
+      },
+      "Digital White-Label Desk": {
+        "status": 200,
+        "bytes": 30812,
+        "healthy": true
+      },
+      "Blink Checkout ($29 Solo)": {
+        "status": 200,
+        "bytes": 58832,
+        "healthy": true
+      },
+      "Blink Checkout ($49 Firm)": {
+        "status": 200,
+        "bytes": 58993,
+        "healthy": true
+      },
+      "Blink Checkout ($99 Ent)": {
+        "status": 200,
+        "bytes": 58940,
+        "healthy": true
+      },
+      "Blink Checkout ($49 Automation Kit)": {
+        "status": 200,
+        "bytes": 62212,
+        "healthy": true
+      },
+      "Hugging Face Mirror": {
+        "status": 200,
+        "bytes": 48079,
+        "healthy": true
+      }
+    },
     "github": {
       "status": "healthy",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
-      "open_issues_count": 0,
-      "recent_issues": []
+      "open_issues": 0
+    },
+    "pypi": {
+      "status": "healthy",
+      "version": "1.1.0",
+      "releases_count": 2
     },
     "dev_community": {
       "status": "healthy",
-      "articles_tracked": 2,
-      "total_comments": 0,
+      "articles_tracked": 10,
       "total_reactions": 0,
+      "total_comments": 0,
       "articles": [
+        {
+          "id": 5246095,
+          "title": "Automating SOC 2 CC6\u2013CC8 Evidence in GitHub Actions (Plus a Local-First Policy & RBAC Matrix Generator)",
+          "url": "https://dev.to/itsolutionsglobal/automating-soc-2-cc6-cc8-evidence-in-github-actions-plus-a-local-first-policy-rbac-matrix-3nn9",
+          "reactions": 0,
+          "comments": 0
+        },
+        {
+          "id": 5233413,
+          "title": "Shipping a SaaS Without a Lawyer on Day 1: Local-First ToS, Privacy Policy, SOC 2 VSA & Milestone Schedule Generators",
+          "url": "https://dev.to/itsolutionsglobal/shipping-a-saas-without-a-lawyer-on-day-1-local-first-tos-privacy-policy-soc-2-vsa-milestone-1m2b",
+          "reactions": 0,
+          "comments": 0
+        },
+        {
+          "id": 5206344,
+          "title": "Catching SaaS Data Lock-In, Unilateral Sub-Processors & Reverse-Charge VAT Errors Locally",
+          "url": "https://dev.to/itsolutionsglobal/catching-saas-data-lock-in-unilateral-sub-processors-reverse-charge-vat-errors-locally-228g",
+          "reactions": 0,
+          "comments": 0
+        },
+        {
+          "id": 5191237,
+          "title": "Auditing CycloneDX v1.5 SBOMs for AGPL & SSPL Copyleft Traps in Pure Python & JS",
+          "url": "https://dev.to/itsolutionsglobal/auditing-cyclonedx-v15-sboms-for-agpl-sspl-copyleft-traps-in-pure-python-js-563a",
+          "reactions": 0,
+          "comments": 0
+        },
+        {
+          "id": 5174001,
+          "title": "Generating GDPR Art. 28 DPAs & EU AI Act Art. 50 Notices in Pure Browser JS",
+          "url": "https://dev.to/itsolutionsglobal/generating-gdpr-art-28-dpas-eu-ai-act-art-50-notices-in-pure-browser-js-22p",
+          "reactions": 0,
+          "comments": 0
+        },
+        {
+          "id": 5141307,
+          "title": "Scanning .env Files & Logs for Leaked Secrets in Pure JS Using Shannon Entropy",
+          "url": "https://dev.to/itsolutionsglobal/scanning-env-files-logs-for-leaked-secrets-in-pure-js-using-shannon-entropy-3nhj",
+          "reactions": 0,
+          "comments": 0
+        },
+        {
+          "id": 5126716,
+          "title": "Generating CycloneDX v1.5 SBOMs from package.json, requirements.txt & go.mod in Pure JS",
+          "url": "https://dev.to/itsolutionsglobal/generating-cyclonedx-v15-sboms-from-packagejson-requirementstxt-gomod-in-pure-js-4lgb",
+          "reactions": 0,
+          "comments": 0
+        },
+        {
+          "id": 5089743,
+          "title": "I Built 6 Local-First Browser Tools for Freelancers & SaaS (Late-Pay Recovery, CycloneDX SBOM, GDPR & Contracts)",
+          "url": "https://dev.to/itsolutionsglobal/i-built-6-local-first-browser-tools-for-freelancers-saas-late-pay-recovery-cyclonedx-sbom-gdpr-1fhp",
+          "reactions": 0,
+          "comments": 0
+        },
         {
           "id": 5026986,
           "title": "How to Scan Client Contracts & NDAs in Your Browser Without Uploading Them Anywhere",
           "url": "https://dev.to/itsolutionsglobal/how-to-scan-client-contracts-ndas-in-your-browser-without-uploading-them-anywhere-3d5n",
-          "comments_count": 0,
-          "reactions_count": 0,
-          "published_at": "2026-11-13T04:19:09Z"
+          "reactions": 0,
+          "comments": 0
         },
         {
           "id": 5025435,
           "title": "I built a zero-dependency, local-first Python & browser suite (SAST, contracts, invoices, tasks)",
           "url": "https://dev.to/itsolutionsglobal/i-built-a-zero-dependency-local-first-python-browser-suite-sast-contracts-invoices-tasks-53ll",
-          "comments_count": 0,
-          "reactions_count": 0,
-          "published_at": "2026-11-12T19:58:36Z"
+          "reactions": 0,
+          "comments": 0
         }
       ]
     },
-    "pypi": {
-      "status": "healthy",
-      "name": "it-solutions-suite",
-      "version": "1.0.0",
-      "home_page": "https://github.com/itsolutions-corp/it-solutions-suite",
-      "project_urls": {
-        "Homepage": "https://github.com/itsolutions-corp/it-solutions-suite",
-        "Repository": "https://github.com/itsolutions-corp/it-solutions-suite"
-      },
-      "releases_count": 1
+    "alternativeto": {
+      "status": "APPROVED_AND_LIVE",
+      "url": "https://alternativeto.net/software/it-solutions-browser-studio/about/"
     }
   },
-  "action_items": [],
-  "history": [
-    {
-      "timestamp": "2026-11-15T08:00:05.323841+00:00",
-      "gh_stars": 0,
-      "gh_issues": 0,
-      "dev_reactions": 0,
-      "dev_comments": 0,
-      "pypi_version": "1.0.0",
-      "pending_actions_count": 0
-    },
-    {
-      "timestamp": "2026-11-16T03:29:42.216646+00:00",
-      "gh_stars": 0,
-      "gh_issues": 0,
-      "dev_reactions": 0,
-      "dev_comments": 0,
-      "pypi_version": "1.0.0",
-      "pending_actions_count": 0
-    },
-    {
-      "timestamp": "2026-11-18T05:20:18.185710+00:00",
-      "gh_stars": 0,
-      "gh_issues": 0,
-      "dev_reactions": 0,
-      "dev_comments": 0,
-      "pypi_version": "1.0.0",
-      "pending_actions_count": 0
-    }
-  ]
+  "action_items": []
 }

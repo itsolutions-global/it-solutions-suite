@@ -471,7 +471,8 @@ ${attribution}`;
       <h2>3. NIST SP 800-61 Aligned Incident Response Plan</h2><pre>${escapeHtml(cfDocs.irp)}</pre>
       <h2>4. Vendor Self-Attested Security Questionnaire (SIG-Lite)</h2><pre>${escapeHtml(cfDocs.sig)}</pre>
       <h2>5. CycloneDX v1.5 Software Bill of Materials (SBOM)</h2><pre>${escapeHtml(cfDocs.sbom)}</pre>
-      <script>window.print();<\/script></body></html>`;
+      <script>window.print();<\/script>  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7deae0c9b78349ccb96e62cf3c56e747"}'></script>
+</body></html>`;
       const blob = new Blob([html], { type: 'text/html' });
       window.open(URL.createObjectURL(blob), '_blank');
     }

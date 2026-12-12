@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free SOC 2 Security Policy &amp; Access Control Matrix Generator | IT Solutions Global</title>
+  <meta name="description" content="Generate an audit-ready SOC 2 Trust Services Criteria (CC6/CC7/CC8) Information Security Policy, RBAC Access Control Matrix, and Change Management Policy 100% locally in your browser.">
+  <meta name="keywords" content="SOC 2 security policy generator, access control matrix template, CC6 CC7 CC8 policy pack, information security policy generator, SaaS compliance policy">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/soc2-policy-generator">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ComplianceForge SOC 2 Security Policy & Access Control Matrix Generator",
+        "url": "https://itsolutions-global.vercel.app/soc2-policy-generator",
+        "applicationCategory": "BusinessApplication, SecurityApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which SOC 2 Trust Services Criteria does this policy generator cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It generates structured policies mapped to SOC 2 Common Criteria CC6 (Logical & Physical Access Controls), CC7 (System Operations & Incident Monitoring), and CC8 (Change Management & CI/CD)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is any company or architecture data uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All policy drafting, RBAC matrix generation, and Markdown/text export run 100% locally in your browser with zero server uploads."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: 12px; left: 12px; z-index: 9999;
+      background: #00f0ff; color: #06080d; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; text-decoration: none;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px; }
+    .card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.85rem; color: #cbd5e1; font-weight: 600; }
+    .field input, .field select {
+      background: #0b1220; color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.92rem;
+    }
+    .matrix-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.85rem; }
+    .matrix-table th, .matrix-table td { padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); text-align: left; }
+    .matrix-table th { color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .b-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .b-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    pre.policy-out {
+      background: #060b14; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px;
+      padding: 16px; color: #cbd5e1; font-size: 0.82rem; line-height: 1.55;
+      white-space: pre-wrap; max-height: 460px; overflow-y: auto; margin-top: 12px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn-sec {
+      background: rgba(30, 41, 59, 0.9); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+    }
+    .btn-sec:hover { border-color: #00f0ff; color: #00f0ff; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="logo" style="text-decoration:none;color:inherit;">
+        <span class="logo-icon">⚡</span>
+        <span>IT Solutions <span class="accent">Global</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/">Suite</a>
+        <a href="/security-questionnaire-generator">SOC 2 VSA</a>
+        <a href="/ci-security-gate-generator">CI Security Gate</a>
+        <a href="/privacy-policy-generator">Privacy Policy</a>
+        <a href="/solutions" class="btn-nav">White-Label &amp; Kits</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container" style="padding: 96px 0 64px;">
+    <header style="max-width: 820px;">
+      <div class="badge b-ok" style="margin-bottom: 12px;">100% LOCAL-FIRST • SOC 2 CC6 / CC7 / CC8</div>
+      <h1 style="font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0 0 12px;">
+        SOC 2 Security Policy &amp; <span class="accent">Access Control Matrix</span> Generator
+      </h1>
+      <p style="color: #94a3b8; font-size: 1.02rem; line-height: 1.6;">
+        Draft an audit-ready Information Security Policy, Role-Based Access Control (RBAC) matrix, and Change Management policy mapped to SOC 2 Trust Services Criteria — exported locally in Markdown or printable format.
+      </p>
+    </header>
+
+    <div class="grid-2">
+      <section class="card" aria-label="Organization Configuration">
+        <h2 style="margin-top:0;font-size:1.15rem;">1. Organization &amp; Stack Controls</h2>
+        <form id="soc2Form">
+          <div class="field">
+            <label for="orgName">Company / Legal Entity Name</label>
+            <input id="orgName" type="text" value="Acme Cloud Inc." required>
+          </div>
+          <div class="field">
+            <label for="secEmail">Security Contact Email</label>
+            <input id="secEmail" type="email" value="security@acmecloud.example" required>
+          </div>
+          <div class="field">
+            <label for="secOwner">Security Officer / Policy Owner</label>
+            <input id="secOwner" type="text" value="VP of Engineering &amp; Security" required>
+          </div>
+          <div class="field">
+            <label for="idpProvider">Identity Provider (SSO &amp; MFA)</label>
+            <select id="idpProvider">
+              <option value="Google Workspace (Enforced Hardware/App MFA)">Google Workspace (Enforced MFA)</option>
+              <option value="Okta Workforce Identity (SAML 2.0 + Phishing-Resistant MFA)">Okta Workforce Identity</option>
+              <option value="Microsoft Entra ID (Conditional Access + MFA)">Microsoft Entra ID</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cloudStack">Primary Cloud &amp; Hosting</label>
+            <select id="cloudStack">
+              <option value="AWS (Multi-AZ VPC, KMS, IAM Least Privilege)">AWS (VPC + KMS + IAM)</option>
+              <option value="Google Cloud Platform (Cloud KMS, IAM)">GCP (Cloud KMS + IAM)</option>
+              <option value="Vercel + Managed Postgres (TLS 1.3 + Encrypted Backups)">Vercel + Managed Postgres</option>
+              <option value="Microsoft Azure (Key Vault + RBAC)">Microsoft Azure</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reviewCadence">Access &amp; Policy Review Cadence</label>
+            <select id="reviewCadence">
+              <option value="Quarterly (every 90 days)">Quarterly (every 90 days)</option>
+              <option value="Semi-Annually (every 180 days)">Semi-Annually (every 180 days)</option>
+              <option value="Monthly (every 30 days)">Monthly (every 30 days)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="effectiveDate">Effective Date</label>
+            <input id="effectiveDate" type="date" value="2026-12-11">
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:6px;">Generate SOC 2 Policy Pack</button>
+        </form>
+      </section>
+
+      <section class="card" aria-label="RBAC Access Control Matrix">
+        <h2 style="margin-top:0;font-size:1.15rem;">2. Generated RBAC Access Control Matrix (CC6.1–CC6.3)</h2>
+        <div id="soc2Status" style="font-size:0.9rem;color:#cbd5e1;margin-bottom:8px;"></div>
+        <div style="overflow-x:auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Prod DB / Infra</th>
+                <th>CI/CD Merge</th>
+                <th>MFA &amp; Approval</th>
+              </tr>
+            </thead>
+            <tbody id="rbacBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:16px;padding:12px;border-radius:10px;background:rgba(0,240,255,0.06);border:1px solid rgba(0,240,255,0.22);font-size:0.86rem;color:#cbd5e1;">
+          <strong>Automate CC8.1 Evidence in CI/CD:</strong> Pair this policy with our <a href="/ci-security-gate-generator" style="color:#00f0ff;">Free CI Security Gate Generator</a> or grab the <a href="/solutions" style="color:#00f0ff;">$49 CI/CD + Compliance Automation Kit</a>.
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;" aria-label="Exportable Policy Document">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <h2 style="margin:0;font-size:1.15rem;">3. Full SOC 2 Policy Pack (Markdown)</h2>
+        <div class="btn-row" style="margin:0;">
+          <button id="copyPolicyBtn" type="button" class="btn-sec">Copy Markdown</button>
+          <button id="dlPolicyBtn" type="button" class="btn-sec">Download .md</button>
+          <button id="printPolicyBtn" type="button" class="btn-sec">Print / Save PDF</button>
+        </div>
+      </div>
+      <pre id="policyOutput" class="policy-out"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 IT Solutions Global. Local-first compliance &amp; security tools.</div>
+        <div><a href="/solutions" style="color: var(--cyan); text-decoration: none;">White-Label Keys &amp; Enterprise Kits</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const RBAC_MATRIX = [
+      { role: 'Engineering (Standard)', prodAccess: 'Read-Only / Break-Glass JIT', cicd: 'PR Author (Requires 1+ Peer Review)', mfa: 'Hardware/TOTP MFA Required', badge: 'b-ok' },
+      { role: 'Site Reliability / DevOps', prodAccess: 'Time-Bound Admin (Audit Logged)', cicd: 'Release Approver + Prod Deploy', mfa: 'Phishing-Resistant MFA + Manager Approval', badge: 'b-warn' },
+      { role: 'Security & Compliance', prodAccess: 'Audit Logs & Config Read-Only', cicd: 'Security Gate & Policy Owner', mfa: 'Phishing-Resistant MFA Required', badge: 'b-ok' },
+      { role: 'Customer Support / Ops', prodAccess: 'No Direct Prod DB Access', cicd: 'None', mfa: 'SSO + MFA Required', badge: 'b-ok' },
+      { role: 'External Contractors', prodAccess: 'Denied by Default (Scoped Sandbox)', cicd: 'Fork / Non-Prod Only', mfa: 'SSO + Time-Limited Expiry', badge: 'b-warn' }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function buildPolicyMarkdown() {
+      const org = document.getElementById('orgName').value.trim() || 'Organization';
+      const email = document.getElementById('secEmail').value.trim() || 'security@example.com';
+      const owner = document.getElementById('secOwner').value.trim() || 'Security Officer';
+      const idp = document.getElementById('idpProvider').value;
+      const cloud = document.getElementById('cloudStack').value;
+      const cadence = document.getElementById('reviewCadence').value;
+      const effDate = document.getElementById('effectiveDate').value || '2026-12-11';
+      const attr = (window.ITSGWhiteLabel && window.ITSGWhiteLabel.getAttribution)
+        ? window.ITSGWhiteLabel.getAttribution('ComplianceForge SOC 2 Policy Pack', 'Information Security Policy')
+        : '';
+
+      const rbacLines = RBAC_MATRIX.map((r) => `| ${r.role} | ${r.prodAccess} | ${r.cicd} | ${r.mfa} |`).join('\n');
+
+      return `# Information Security & SOC 2 Compliance Policy — ${org}
+
+**Effective Date:** ${effDate}
+**Policy Owner:** ${owner}
+**Security Contact:** ${email}
+**Review Cadence:** ${cadence}
+
+---
+
+## 1. Purpose & Scope (SOC 2 Common Criteria)
+This policy establishes mandatory security controls for ${org} across all production systems, source code repositories, cloud infrastructure (${cloud}), and workforce endpoints to satisfy SOC 2 Trust Services Criteria (CC6, CC7, CC8).
+
+## 2. Logical Access Control & Authentication (CC6.1 – CC6.3)
+- **Single Sign-On & MFA:** All workforce access to source control, cloud consoles, and production tooling is governed by ${idp}.
+- **Least Privilege:** Users are granted the minimum permissions required for their job function. Shared or generic administrator accounts are prohibited.
+- **Access Reviews:** User entitlements and service-account tokens are audited **${cadence}** by ${owner}.
+- **Offboarding:** Access is revoked within 4 hours of termination or role change.
+
+### Role-Based Access Control (RBAC) Matrix
+| Role | Production / Infra Access | CI/CD & Code Merge | MFA & Approval Requirement |
+| :--- | :--- | :--- | :--- |
+${rbacLines}
+
+## 3. Encryption & Key Management (CC6.6 – CC6.7)
+- **Data in Transit:** All external and internal service traffic enforces TLS 1.2+ (preferring TLS 1.3).
+- **Data at Rest:** Databases, object storage, and backups on ${cloud} are encrypted at rest using AES-256.
+- **Secret Hygiene:** Hardcoded API keys, tokens, and private keys are blocked pre-merge via automated secret scanning in CI/CD.
+
+## 4. System Operations & Incident Response (CC7.1 – CC7.4)
+- **Logging & Monitoring:** Authentication events, privilege escalations, and production deployments are logged to tamper-evident audit trails.
+- **Vulnerability Management:** Dependencies and SBOM artifacts are scanned on every pull request; critical CVEs are remediated within 7 days.
+- **Incident Escalation:** Suspected security incidents are reported immediately to ${email} and triaged per the Incident Response Plan.
+
+## 5. Change Management & SDLC (CC8.1)
+- **Peer Review:** Production branches require pull-request approval from at least one qualified engineer other than the author.
+- **Automated Quality & Security Gates:** Every merge to \`main\` must pass automated unit tests, secret scanning, and dependency vulnerability checks before deployment.
+
+---
+${attr}`.trim();
+    }
+
+    function renderSoc2(announce) {
+      const org = document.getElementById('orgName').value.trim() || 'Organization';
+      const cadence = document.getElementById('reviewCadence').value;
+      document.getElementById('soc2Status').innerHTML =
+        `Active Policy Pack for <strong>${esc(org)}</strong> • Review Cadence: <code>${esc(cadence)}</code>`;
+
+      document.getElementById('rbacBody').innerHTML = RBAC_MATRIX.map((r) => (
+        `<tr>` +
+        `<td><strong>${esc(r.role)}</strong></td>` +
+        `<td>${esc(r.prodAccess)}</td>` +
+        `<td>${esc(r.cicd)}</td>` +
+        `<td><span class="badge ${r.badge}">${esc(r.mfa)}</span></td>` +
+        `</tr>`
+      )).join('');
+
+      document.getElementById('policyOutput').textContent = buildPolicyMarkdown();
+      if (announce) {
+        document.getElementById('policyOutput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    document.getElementById('copyPolicyBtn').addEventListener('click', function() {
+      navigator.clipboard.writeText(buildPolicyMarkdown());
+      this.textContent = 'Copied!';
+      setTimeout(() => { this.textContent = 'Copy Markdown'; }, 1600);
+    });
+
+    document.getElementById('dlPolicyBtn').addEventListener('click', function() {
+      const blob = new Blob([buildPolicyMarkdown()], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'soc2-security-policy-pack.md';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('printPolicyBtn').addEventListener('click', function() { window.print(); });
+    document.getElementById('soc2Form').addEventListener('submit', function(e) { e.preventDefault(); renderSoc2(true); });
+    document.getElementById('soc2Form').addEventListener('change', function() { renderSoc2(false); });
+    window.addEventListener('DOMContentLoaded', function() { renderSoc2(false); });
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7deae0c9b78349ccb96e62cf3c56e747"}'></script>
+</body>
+</html>
