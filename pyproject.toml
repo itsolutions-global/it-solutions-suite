@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "it-solutions-suite"
-version = "1.1.0"
+version = "1.1.1"
 description = "100% Local-First Zero-Dependency Python & Browser Suite: CorePulse, NexusShield (SAST & CycloneDX v1.5 SBOM), EchoStream, DocuPulse & ClauseGuard"
 readme = "README.md"
 requires-python = ">=3.8"

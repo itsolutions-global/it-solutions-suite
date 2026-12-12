@@ -6,7 +6,7 @@
 
 [![PyPI Version](https://img.shields.io/pypi/v/it-solutions-suite?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/it-solutions-suite/)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/it-solutions-suite?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/it-solutions-suite/)
-[![GitHub Release](https://img.shields.io/badge/Release-v1.1.0-3b82f6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite/releases)
+[![GitHub Release](https://img.shields.io/badge/Release-v1.1.1-3b82f6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite/releases)
 [![License MIT](https://img.shields.io/badge/License-MIT-amber?style=for-the-badge)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20(Pure%20Python%20stdlib)-8b5cf6?style=for-the-badge&logo=python&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite)
 [![Python Version](https://img.shields.io/badge/Python-3.8%2B-38bdf8?style=for-the-badge&logo=python&logoColor=white)](https://github.com/itsolutions-global/it-solutions-suite)

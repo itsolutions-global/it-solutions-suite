@@ -29,7 +29,7 @@ runs:
 
     - name: Install it-solutions-suite
       shell: bash
-      run: pip install --no-cache-dir it-solutions-suite==1.1.0
+      run: pip install --no-cache-dir "${{ github.action_path }}"
 
     - name: Run NexusShield Secret & CVE Scan
       shell: bash
