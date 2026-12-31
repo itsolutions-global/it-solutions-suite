@@ -440,6 +440,7 @@ class TestPortalWebTools(unittest.TestCase):
             "MCP-LETHAL-TRIFECTA",
             "mcpGlobalInput",
             "CROSS-CONFIG",
+            "CROSS-FILE LETHAL TRIFECTA",
             "mcp-policy.allowlist.json",
             "mcp-config-audit.yml",
             "offlineProofBadge",
