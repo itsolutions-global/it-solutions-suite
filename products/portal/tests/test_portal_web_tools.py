@@ -52,6 +52,7 @@ class TestPortalWebTools(unittest.TestCase):
             "env-diff-sanitizer.html",
             "csp-security-headers-auditor.html",
             "sql-pii-guard.html",
+            "mcp-security-auditor.html",
             "solutions.html",
             "whitelabel.js",
             "styles.css",
@@ -153,6 +154,8 @@ class TestPortalWebTools(unittest.TestCase):
             "/soc2-policy-generator",
             "/env-diff-sanitizer",
             "/csp-security-headers-auditor",
+            "/sql-pii-guard",
+            "/mcp-security-auditor",
             "/license-guides",
             "/sbom-guides",
             "/late-pay-guides",
@@ -241,6 +244,7 @@ class TestPortalWebTools(unittest.TestCase):
             ("env-diff-sanitizer.html", "ENV_SANITIZER_PATTERNS"),
             ("csp-security-headers-auditor.html", "SECURITY_HEADER_RULES"),
             ("sql-pii-guard.html", "SQL_PII_PATTERNS"),
+            ("mcp-security-auditor.html", "MCP_SECURITY_RULES"),
             ("license-guides.html", "LICENSE_GUIDE_INDEX"),
             ("sbom-guides.html", "SBOM_GUIDE_INDEX"),
             ("late-pay-guides.html", "LATEPAY_GUIDE_INDEX"),
@@ -423,6 +427,25 @@ class TestPortalWebTools(unittest.TestCase):
                     os.unlink(tmp_path)
         self.assertGreaterEqual(checked, 30)
         self.assertEqual(failures, [], "Invalid inline JavaScript detected:\n" + "\n".join(failures))
+
+    def test_22_mcp_security_auditor_rules_and_a11y(self):
+        """Verifies /mcp-security-auditor includes security rules, Lethal Trifecta, policy/CI generators, MWG tabs/table, beacon, and kit CTA."""
+        html = (PORTAL_DIR / "mcp-security-auditor.html").read_text(encoding="utf-8")
+        self.assertNotIn("\u200b", html)
+        for token in (
+            "MCP_SECURITY_RULES",
+            "MCP-LETHAL-TRIFECTA",
+            "mcp-policy.allowlist.json",
+            "mcp-config-audit.yml",
+            "offlineProofBadge",
+            'focusgroup="tablist nomemory"',
+            'hidden="until-found"',
+            "container-type: inline-size",
+            "visually-hidden",
+            "7deae0c9b78349ccb96e62cf3c56e747",
+            "https://itsolutionsglobal.blink.store/ci-cd-enterprise-compliance-automation-kit",
+        ):
+            self.assertIn(token, html, f"Missing token in mcp-security-auditor.html: {token}")
 
 
 if __name__ == "__main__":

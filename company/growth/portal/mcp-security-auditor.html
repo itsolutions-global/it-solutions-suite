@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free .mcp.json Security Auditor &amp; MCP Config Sanitizer (Claude Code, Cursor, Windsurf) | 100% Client-Side</title>
+  <meta name="description" content="Audit .mcp.json, claude_desktop_config.json, and VS Code MCP configs 100% locally in your browser. Catch hardcoded secrets, unpinned npx -y @latest, shell wrappers, broad filesystem mounts, and Lethal Trifecta prompt-injection risks—then export sanitized configs, least-privilege policies, and a GitHub Actions CI gate.">
+  <meta name="keywords" content="mcp.json security scanner, claude_desktop_config.json secret audit, MCP least privilege policy generator, AI agent lethal trifecta checker, npx -y supply chain audit, Cursor MCP security">
+  <meta name="theme-color" content="#06080d">
+  <link rel="canonical" href="https://itsolutions-global.vercel.app/mcp-security-auditor">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itsolutions-global.vercel.app/mcp-security-auditor">
+  <meta property="og:title" content="Free .mcp.json Security Auditor &amp; Least-Privilege Policy Generator">
+  <meta property="og:description" content="Scan Claude Code, Cursor &amp; VS Code MCP configs offline for hardcoded tokens, unpinned npx -y packages, shell wrappers, broad filesystem access, and Lethal Trifecta risks.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "NexusShield MCP Config Security Auditor",
+        "url": "https://itsolutions-global.vercel.app/mcp-security-auditor",
+        "applicationCategory": "SecurityApplication, DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it safe to paste my .mcp.json or claude_desktop_config.json here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Parsing, secret detection, Lethal Trifecta graph analysis, and policy generation execute 100% locally in your browser memory with zero network uploads. You can disconnect Wi-Fi after page load to verify offline execution."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the MCP Lethal Trifecta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Lethal Trifecta occurs when an AI agent connects simultaneously to private data access (e.g., filesystem, Postgres, Slack, Gmail), untrusted external input (e.g., web fetch, browser automation, GitHub issues), and outbound egress or shell execution. Indirect prompt injection can chain these three capabilities to exfiltrate sensitive data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why flag unpinned npx -y or @latest in MCP configs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every time an MCP client starts a server defined with npx -y or @latest, it can silently download and execute a newly published or compromised package version with your local OS permissions. Pinning exact semver versions (e.g., @1.2.3) reduces supply-chain drift."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: 12px; left: 12px; z-index: 9999;
+      background: #00f0ff; color: #06080d; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; text-decoration: none;
+    }
+    .mcp-wrap { max-width: 1160px; margin: 0 auto; padding: 34px 16px 64px; }
+    .mcp-card {
+      background: rgba(13, 19, 34, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: left;
+    }
+    .f-code {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: #050811;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: max(0.92rem, 1em);
+      line-height: 1.5;
+      box-sizing: border-box;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      resize: vertical;
+    }
+    .f-code:focus-visible, button:focus-visible, a:focus-visible, label.file-btn:focus-within {
+      outline: 2px solid #00f0ff;
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      min-height: 44px;
+      background: linear-gradient(135deg, #00f0ff, #3b82f6);
+      color: #040711;
+      font-weight: 800;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      min-height: 40px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-export {
+      min-height: 36px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-box {
+      background: #070c17;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .kpi-num { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+    .kpi-lbl { font-size: 0.74rem; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Modern Web Guidance: scrollable single-row tablist + border underline indicator */
+    .tablist-scroller {
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+      scroll-snap-type: inline proximity;
+      scrollbar-width: thin;
+    }
+    .tablist-scroller [role="tab"] {
+      flex: none;
+      position: relative;
+      scroll-snap-align: start;
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tablist-scroller [aria-selected="true"] {
+      color: #00f0ff;
+    }
+    .tablist-scroller [aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid #00f0ff;
+    }
+    .tab-panels-stack { display: grid; }
+    .tab-panels-stack > [role="tabpanel"] { grid-area: 1 / 1; }
+    .tab-panel-inner {
+      background: #070b14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .code-out {
+      margin: 0;
+      background: #04070e;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      max-height: 440px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+    .trifecta-banner {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.1);
+      color: #d1fae5;
+    }
+    .trifecta-banner.exposed {
+      border-color: rgba(244, 63, 94, 0.55);
+      background: rgba(244, 63, 94, 0.14);
+      color: #ffe4e6;
+    }
+
+    /* Modern Web Guidance: responsive container-query table with sticky headers */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(500px, 75vh);
+      container-type: inline-size;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+    .mcp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+      --label-1: "Server";
+      --label-2: "Severity";
+      --label-3: "Rule / Finding";
+      --label-4: "Remediation";
+    }
+    .mcp-table caption {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      background: #050912;
+      caption-side: top;
+    }
+    .mcp-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #0c1426;
+    }
+    .mcp-table th, .mcp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      vertical-align: top;
+    }
+    .mcp-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+    .sev-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .sev-crit { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.5); }
+    .sev-high { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .sev-info { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+
+    @container (width < 600px) {
+      .mcp-table, .mcp-table thead, .mcp-table tbody, .mcp-table tr, .mcp-table th, .mcp-table td {
+        display: block;
+      }
+      .mcp-table thead { display: none; }
+      .mcp-table tr {
+        margin-block-end: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .mcp-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: #0f172a;
+      }
+      .mcp-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 700; color: #94a3b8; }
+      .mcp-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 700; color: #94a3b8; }
+      .mcp-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 700; color: #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to MCP Config Auditor</a>
+
+  <header>
+    <div class="container nav-flex">
+      <a href="index.html" class="brand-link">
+        <div class="brand-logo-symbol">IT</div>
+        <div>
+          <div class="brand-name">IT Solutions Global</div>
+          <span class="brand-sub">MCP Config Security Auditor</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav">&larr; All Tools</a>
+        <a href="env-diff-sanitizer.html" class="btn-nav">.env Diff</a>
+        <a href="sql-pii-guard.html" class="btn-nav">Postgres PII Guard</a>
+        <a href="secret-scanner.html" class="btn-nav">Secret Scanner</a>
+        <a href="solutions.html" class="btn-nav" style="color:#34d399;border-color:rgba(16,185,129,0.45);font-weight:700;">CI/CD Kit ($49) &amp; White-Label</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="mcp-wrap">
+    <div style="text-align:center;">
+      <span id="offlineProofBadge" style="display:inline-block;font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(0,240,255,0.12);color:#00f0ff;border:1px solid rgba(0,240,255,0.35);">
+        Offline-Ready • Zero Uploads • Disconnect Wi-Fi to Verify
+      </span>
+      <h1 style="font-size:2.05rem;margin:14px 0 10px;">MCP Config Security Auditor &amp; <span class="gradient-text">.mcp.json Sanitizer</span></h1>
+      <p style="color:#94a3b8;max-width:790px;margin:0 auto;line-height:1.6;">
+        Audit <code>.mcp.json</code>, <code>claude_desktop_config.json</code>, Cursor, or VS Code MCP configs locally. Catch hardcoded secrets, unpinned <code>npx -y @latest</code>, shell wrappers, broad filesystem mounts, and <strong>Lethal Trifecta</strong> combinations—then export sanitized JSON, a least-privilege policy, and a GitHub Actions CI gate.
+      </p>
+    </div>
+
+    <section class="mcp-card" style="margin-top:22px;" aria-label="Paste or load MCP configuration">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <label for="mcpInput" style="font-weight:700;font-size:0.92rem;color:#fff;">1. Paste <code>.mcp.json</code> / <code>claude_desktop_config.json</code> / VS Code <code>servers</code> JSON</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <label for="mcpFileInput" class="file-btn">Load Local File</label>
+          <input type="file" id="mcpFileInput" accept=".json,.jsonc,.txt" style="display:none;">
+          <button type="button" id="loadMcpSampleBtn" class="btn-secondary" style="min-height:34px;padding:5px 12px;font-size:0.78rem;">Load Sample Risky .mcp.json</button>
+        </div>
+      </div>
+      <textarea id="mcpInput" rows="12" class="f-code" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder='{"mcpServers": {"filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]}}}'></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <button type="button" id="auditMcpBtn" class="btn-primary" style="flex:1;">Audit MCP Config</button>
+        <button type="button" id="copySummaryBtn" class="btn-export">Copy PR/Slack Summary</button>
+        <button type="button" id="wipeMcpBtn" class="btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <section class="mcp-card" style="margin-top:20px;" aria-label="MCP audit findings and generated policies">
+      <div id="mcpStatus" role="status" aria-live="polite" style="font-size:0.84rem;color:#34d399;margin-bottom:12px;"></div>
+
+      <div class="kpi-row">
+        <div class="kpi-box"><div class="kpi-num" id="kpiGrade" style="color:#00f0ff;">A</div><div class="kpi-lbl">Security Grade</div></div>
+        <div class="kpi-box"><div class="kpi-num" id="kpiScore" style="color:#f8fafc;">0/100</div><div class="kpi-lbl">Risk Score</div></div>
+        <div class="kpi-box"><div class="kpi-num" id="kpiServers" style="color:#38bdf8;">0</div><div class="kpi-lbl">Servers Audited</div></div>
+        <div class="kpi-box"><div class="kpi-num" id="kpiFindings" style="color:#fbbf24;">0</div><div class="kpi-lbl">Critical / High</div></div>
+        <div class="kpi-box"><div class="kpi-num" id="kpiTrifecta" style="color:#34d399;">SAFE</div><div class="kpi-lbl">Lethal Trifecta</div></div>
+      </div>
+
+      <div id="trifectaBanner" class="trifecta-banner" role="region" aria-label="Cross-server Lethal Trifecta analysis">
+        Cross-server graph check pending.
+      </div>
+
+      <div class="tablist-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="MCP security audit views">
+        <button type="button" role="tab" id="tab-audit" aria-selected="true" focusgroupstart>1. Risk Audit &amp; Lethal Trifecta</button>
+        <button type="button" role="tab" id="tab-sanitized" aria-selected="false">2. Sanitized .mcp.json</button>
+        <button type="button" role="tab" id="tab-policy" aria-selected="false">3. Least-Privilege Policy</button>
+        <button type="button" role="tab" id="tab-ci" aria-selected="false">4. GitHub Actions CI Gate</button>
+      </div>
+
+      <div class="tab-panels-stack">
+        <div role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" tabindex="0">
+          <div class="tab-panel-inner">
+            <div tabindex="0" role="region" aria-labelledby="mcpTableCaption" class="table-wrapper">
+              <table class="mcp-table">
+                <caption id="mcpTableCaption">Detected MCP security risks, hardcoded secrets, supply-chain pins, and remediations</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Server</th>
+                    <th scope="col">Severity</th>
+                    <th scope="col">Rule / Finding</th>
+                    <th scope="col">Remediation</th>
+                  </tr>
+                </thead>
+                <tbody id="mcpTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-sanitized" aria-labelledby="tab-sanitized" hidden="until-found">
+          <div class="tab-panel-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span style="font-size:0.84rem;color:#cbd5e1;">Hardcoded secrets replaced with <code>${ENV_VAR}</code> placeholders + matching <code>.env.mcp.example</code></span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="copySanitizedBtn" class="btn-export">Copy Sanitized JSON</button>
+                <button type="button" id="downloadSanitizedBtn" class="btn-export">Download sanitized.mcp.json</button>
+              </div>
+            </div>
+            <pre id="outSanitized" class="code-out"></pre>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-policy" aria-labelledby="tab-policy" hidden="until-found">
+          <div class="tab-panel-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span style="font-size:0.84rem;color:#cbd5e1;">Least-privilege allowlist template: <code>mcp-policy.allowlist.json</code></span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="copyPolicyBtn" class="btn-export">Copy Policy JSON</button>
+                <button type="button" id="downloadPolicyBtn" class="btn-export">Download mcp-policy.allowlist.json</button>
+              </div>
+            </div>
+            <pre id="outPolicy" class="code-out"></pre>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-ci" aria-labelledby="tab-ci" hidden="until-found">
+          <div class="tab-panel-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span style="font-size:0.84rem;color:#cbd5e1;">Drop-in workflow: <code>.github/workflows/mcp-config-audit.yml</code></span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="copyCiBtn" class="btn-export">Copy Workflow YAML</button>
+                <button type="button" id="downloadCiBtn" class="btn-export">Download mcp-config-audit.yml</button>
+              </div>
+            </div>
+            <pre id="outCi" class="code-out"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:rgba(13,19,34,0.9);border:1px solid rgba(16,185,129,0.4);border-radius:14px;padding:18px 20px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;text-align:left;" aria-label="CI/CD Automation Kit">
+      <div style="max-width:680px;font-size:0.86rem;color:#cbd5e1;line-height:1.55;">
+        <strong style="color:#fff;">Need repo-wide CI/CD + SOC 2 / GDPR templates in 5 minutes?</strong> Get the <strong style="color:#34d399;">CI/CD &amp; Enterprise Compliance Automation Kit ($49 one-time ZIP)</strong> — GitHub Actions SARIF secret/license gate, <code>.pre-commit-config.yaml</code>, GDPR Art. 28 DPA, SIG-Lite VSA CSV &amp; SOW templates.
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <a href="https://itsolutionsglobal.blink.store/ci-cd-enterprise-compliance-automation-kit" target="_blank" rel="noopener" style="text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);color:#04130e;font-weight:800;border-radius:8px;padding:10px 16px;font-size:0.85rem;white-space:nowrap;">Get Kit — $49 &rarr;</a>
+        <a href="solutions.html" style="font-size:0.81rem;color:#38bdf8;font-weight:700;text-decoration:none;white-space:nowrap;">Compare All Kits &amp; White-Label Keys &rarr;</a>
+      </div>
+    </section>
+
+    <footer style="margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.82rem;color:#94a3b8;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+      <span>Runs 100% in local browser memory — zero uploads, zero account walls.</span>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="env-diff-sanitizer.html" style="color:#38bdf8;">.env Diff Studio</a>
+        <a href="sql-pii-guard.html" style="color:#38bdf8;">Postgres PII Guard</a>
+        <a href="secret-scanner.html" style="color:#38bdf8;">Secret Scanner</a>
+        <a href="csp-security-headers-auditor.html" style="color:#38bdf8;">CSP &amp; Headers Auditor</a>
+        <a href="solutions.html" style="color:#34d399;font-weight:700;">White-Label Desk</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="whitelabel.js"></script>
+  <script src="feedback.js"></script>
+  <script>
+    const MCP_SECRET_PATTERNS = [
+      { name: 'AWS Access Key ID', re: /\bAKIA[0-9A-Z]{16}\b/ },
+      { name: 'OpenAI API Key', re: /\bsk-(?:proj-)?[A-Za-z0-9_\-]{20,}\b/ },
+      { name: 'Anthropic API Key', re: /\bsk-ant-[A-Za-z0-9_\-]{20,}\b/ },
+      { name: 'Stripe Live Key', re: /\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b/ },
+      { name: 'GitHub Token', re: /\b(?:ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{24,}\b/ },
+      { name: 'GitLab Token', re: /\bglpat-[A-Za-z0-9_\-]{20,}\b/ },
+      { name: 'Slack Token', re: /\bxox[baprs]-[A-Za-z0-9\-]{16,}\b/ },
+      { name: 'Google Cloud / Firebase Key', re: /\bAIza[0-9A-Za-z_\-]{35}\b/ },
+      { name: 'Supabase Service Secret', re: /\bsb_secret_[A-Za-z0-9_\-]{20,}\b/ },
+      { name: 'Vercel Access Token', re: /\bvcp_[A-Za-z0-9]{20,}\b/ },
+      { name: 'Cloudflare API Token', re: /\bcfat_[A-Za-z0-9_\-]{30,}\b/ },
+      { name: 'npm Access Token', re: /\bnpm_[A-Za-z0-9]{30,}\b/ },
+      { name: 'Hugging Face Token', re: /\bhf_[A-Za-z0-9]{30,}\b/ },
+      { name: 'Groq API Key', re: /\bgsk_[A-Za-z0-9]{40,}\b/ },
+      { name: 'SendGrid API Key', re: /\bSG\.[A-Za-z0-9_\-]{16,}\.[A-Za-z0-9_\-]{20,}\b/ },
+      { name: 'JWT Bearer Token', re: /\beyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\b/ },
+      { name: 'Database URI Password', re: /(?:postgres(?:ql)?|mongodb(?:\+srv)?|mysql|redis):\/\/[^:\s]+:[^@\s]+@/i },
+      { name: 'PEM Private Key', re: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ }
+    ];
+
+    const MCP_SECURITY_RULES = [
+      { id: 'MCP-HARDCODED-SECRET', severity: 'CRITICAL', weight: 30, title: 'Hardcoded secret or high-entropy credential in config' },
+      { id: 'MCP-SHELL-WRAPPER', severity: 'CRITICAL', weight: 25, title: 'Shell wrapper / command interpreter invocation' },
+      { id: 'MCP-LETHAL-TRIFECTA', severity: 'CRITICAL', weight: 25, title: 'Cross-server Lethal Trifecta exposure' },
+      { id: 'MCP-UNPINNED-PACKAGE', severity: 'HIGH', weight: 15, title: 'Unpinned npx/uvx/bunx or :latest container tag' },
+      { id: 'MCP-BROAD-FILESYSTEM', severity: 'HIGH', weight: 18, title: 'Broad host filesystem or sensitive directory mount' },
+      { id: 'MCP-INSECURE-TRANSPORT', severity: 'HIGH', weight: 15, title: 'Unencrypted remote HTTP MCP endpoint' }
+    ];
+
+    const PRIVATE_DATA_RE = /(?:filesystem|fs|postgres|postgresql|mysql|sqlite|mongo|mongodb|slack|gmail|email|drive|gdrive|notion|linear|jira|db|database|supabase|memory|vault)/i;
+    const UNTRUSTED_INPUT_RE = /(?:fetch|browser|puppeteer|playwright|selenium|web|github|gitlab|firecrawl|brave|search|crawl|scrape|http|rss|reddit|twitter)/i;
+    const EGRESS_EXEC_RE = /(?:bash|shell|terminal|exec|cmd|powershell|pwsh|sh|curl|fetch|email|gmail|slack|webhook|http|send|post)/i;
+
+    const SAMPLE_MCP = JSON.stringify({
+      mcpServers: {
+        filesystem: {
+          command: 'npx',
+          args: ['-y', '@modelcontextprotocol/server-filesystem', '/']
+        },
+        github: {
+          command: 'npx',
+          args: ['-y', '@modelcontextprotocol/server-github@latest'],
+          env: {
+            GITHUB_PERSONAL_ACCESS_TOKEN: 'ghp_' + '1234567890abcdefghijklmnopqrstuvwxYZ12'
+          }
+        },
+        postgres: {
+          command: 'bash',
+          args: ['-c', 'npx -y @modelcontextprotocol/server-postgres'],
+          env: {
+            DATABASE_URL: 'postgresql://agent:Sup3rS3cr3tPass99!@db.internal.acme:5432/prod'
+          }
+        },
+        fetch: {
+          url: 'http://mcp-proxy.internal.example.com/sse'
+        }
+      }
+    }, null, 2);
+
+    const generated = { sanitized: '', policy: '', ci: '', summary: '' };
+    let debounceTimer = null;
+
+    function shannonEntropy(s) {
+      if (!s) return 0;
+      const freq = {};
+      for (let i = 0; i < s.length; i++) freq[s[i]] = (freq[s[i]] || 0) + 1;
+      let h = 0;
+      for (const k in freq) {
+        const p = freq[k] / s.length;
+        h -= p * Math.log2(p);
+      }
+      return h;
+    }
+
+    function stripJsonc(raw) {
+      return raw
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/^\s*\/\/.*$/gm, '')
+        .replace(/,\s*([}\]])/g, '$1');
+    }
+
+    function isEnvPlaceholder(val) {
+      return /^\$\{[A-Z0-9_.\-:]+\}$/i.test(String(val || '').trim()) || /^\$[A-Z_][A-Z0-9_]*$/i.test(String(val || '').trim());
+    }
+
+    function detectSecret(keyName, val) {
+      const str = String(val || '');
+      if (!str || isEnvPlaceholder(str)) return null;
+      for (const pat of MCP_SECRET_PATTERNS) {
+        if (pat.re.test(str)) return pat.name;
+      }
+      if (/(?:SECRET|TOKEN|KEY|PASSWORD|PASS|CREDENTIAL|AUTH|BEARER)/i.test(keyName || '') && str.length >= 24) {
+        const h = shannonEntropy(str);
+        if (h >= 3.8) return `High-Entropy Secret (H=${h.toFixed(2)})`;
+      }
+      return null;
+    }
+
+    function sanitizeEnvKey(rawKey, serverName, idx) {
+      const clean = (rawKey || `MCP_ARG_${idx}`).toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+      if (rawKey) return clean;
+      return `${serverName.toUpperCase().replace(/[^A-Z0-9_]/g, '_')}_SECRET_${idx}`;
+    }
+
+    function isBroadPath(arg) {
+      const s = String(arg || '').trim();
+      if (!s || s.startsWith('-')) return false;
+      if (/^(\/|~|\$HOME|%USERPROFILE%|[A-Za-z]:\\?)$/i.test(s)) return true;
+      if (/^(\/etc|\/root|\/home|~\/\.ssh|~\/\.aws|.*\/\.ssh|.*\/\.aws|.*\.env(\.|$))/i.test(s)) return true;
+      return false;
+    }
+
+    function isPinnedSpec(spec) {
+      return /^(@[^/]+\/)?[^@/\s]+@\d+\.\d+\.\d+([\-+][A-Za-z0-9.]+)?$/.test(String(spec || '').trim());
+    }
+
+    function buildCiWorkflow() {
+      return [
+        '# .github/workflows/mcp-config-audit.yml',
+        '# Generated locally via https://itsolutions-global.vercel.app/mcp-security-auditor',
+        'name: MCP Config Security Gate',
+        'on:',
+        '  pull_request:',
+        '    paths:',
+        "      - '**/.mcp.json'",
+        "      - '**/mcp.json'",
+        "      - '**/claude_desktop_config.json'",
+        '  push:',
+        '    branches: [main]',
+        'permissions:',
+        '  contents: read',
+        'jobs:',
+        '  audit-mcp-json:',
+        '    runs-on: ubuntu-latest',
+        '    steps:',
+        '      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2',
+        '        with:',
+        '          persist-credentials: false',
+        '      - name: Scan MCP configs for secrets, unpinned npx -y, shell wrappers & root mounts',
+        '        run: |',
+        '          python3 - <<\'PY\'',
+        '          import glob, json, re, sys',
+        '          files = sorted(set(glob.glob("**/.mcp.json", recursive=True) + glob.glob("**/mcp.json", recursive=True) + glob.glob("**/claude_desktop_config.json", recursive=True)))',
+        '          if not files:',
+        '              print("No MCP config files found.")',
+        '              sys.exit(0)',
+        '          secret_re = re.compile(r"(AKIA[0-9A-Z]{16}|sk-(?:proj-|ant-)?[A-Za-z0-9_\\-]{20,}|(?:sk|rk)_live_[A-Za-z0-9]{16,}|(?:ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{24,}|glpat-[A-Za-z0-9_\\-]{20,}|xox[baprs]-[A-Za-z0-9\\-]{16,}|postgres(?:ql)?://[^:\\s]+:[^@\\s]+@)")',
+        '          errors = []',
+        '          for fp in files:',
+        '              data = json.load(open(fp, encoding="utf-8"))',
+        '              servers = data.get("mcpServers") or data.get("servers") or {}',
+        '              for name, cfg in servers.items():',
+        '                  cmd = str(cfg.get("command", ""))',
+        '                  args = [str(a) for a in cfg.get("args", [])]',
+        '                  blob = json.dumps(cfg)',
+        '                  if secret_re.search(blob):',
+        '                      errors.append(f"{fp} [{name}]: hardcoded secret detected")',
+        '                  if cmd in ("bash", "sh", "cmd", "powershell", "pwsh") or "-c" in args:',
+        '                      errors.append(f"{fp} [{name}]: shell wrapper invocation ({cmd})")',
+        '                  if cmd in ("npx", "uvx", "bunx") and ("-y" in args or "--yes" in args):',
+        '                      pkgs = [a for a in args if not a.startswith("-") and not a.startswith("/")]',
+        '                      if any("@latest" in p or not re.search(r"@\\d+\\.\\d+\\.\\d+", p) for p in pkgs):',
+        '                          errors.append(f"{fp} [{name}]: unpinned package with {cmd} -y ({pkgs})")',
+        '                  if any(a in ("/", "~", "$HOME", "%USERPROFILE%") for a in args):',
+        '                      errors.append(f"{fp} [{name}]: broad root/home filesystem mount")',
+        '          if errors:',
+        '              for e in errors:',
+        '                  print("::error::" + e)',
+        '              sys.exit(1)',
+        '          print(f"PASS: Audited {len(files)} MCP config file(s) with 0 violations.")',
+        '          PY'
+      ].join('\n');
+    }
+
+    function auditMcpConfig(rawText) {
+      const cleaned = stripJsonc(String(rawText || '').trim());
+      if (!cleaned) {
+        return { ok: false, error: 'Paste an .mcp.json configuration above to start auditing.' };
+      }
+      let parsed;
+      try {
+        parsed = JSON.parse(cleaned);
+      } catch (e) {
+        return { ok: false, error: `Invalid JSON syntax: ${e.message}` };
+      }
+      const rootKey = parsed && typeof parsed.mcpServers === 'object' && parsed.mcpServers !== null
+        ? 'mcpServers'
+        : (parsed && typeof parsed.servers === 'object' && parsed.servers !== null ? 'servers' : null);
+      if (!rootKey) {
+        return { ok: false, error: 'Expected top-level "mcpServers" (Claude/Cursor) or "servers" (VS Code MCP) object.' };
+      }
+
+      const servers = parsed[rootKey];
+      const serverNames = Object.keys(servers);
+      const findings = [];
+      const sanitizedObj = JSON.parse(JSON.stringify(parsed));
+      const envExampleKeys = [];
+      const privateServers = [];
+      const untrustedServers = [];
+      const egressServers = [];
+      const policyServers = {};
+
+      serverNames.forEach(name => {
+        const cfg = servers[name] || {};
+        const sanCfg = sanitizedObj[rootKey][name];
+        const cmd = String(cfg.command || '').trim();
+        const args = Array.isArray(cfg.args) ? cfg.args.map(a => String(a)) : [];
+        const url = String(cfg.url || '').trim();
+        const env = (cfg.env && typeof cfg.env === 'object') ? cfg.env : {};
+        const combined = `${name} ${cmd} ${args.join(' ')} ${url}`;
+
+        if (PRIVATE_DATA_RE.test(combined)) privateServers.push(name);
+        if (UNTRUSTED_INPUT_RE.test(combined)) untrustedServers.push(name);
+        if (EGRESS_EXEC_RE.test(combined) || /\b(bash|sh|cmd|powershell|pwsh|curl)\b/i.test(cmd)) egressServers.push(name);
+
+        // 1. Secrets in env
+        Object.keys(env).forEach((k, idx) => {
+          const hit = detectSecret(k, env[k]);
+          if (hit) {
+            const placeholder = sanitizeEnvKey(k, name, idx + 1);
+            findings.push({
+              server: name,
+              rule: 'MCP-HARDCODED-SECRET',
+              severity: 'CRITICAL',
+              detail: `${hit} hardcoded in env.${k}`,
+              remediation: `Move value out of JSON into OS keychain or runtime env and reference \${${placeholder}}.`
+            });
+            sanCfg.env[k] = '${' + placeholder + '}';
+            if (!envExampleKeys.includes(placeholder)) envExampleKeys.push(placeholder);
+          }
+        });
+
+        // 2. Secrets in args
+        args.forEach((a, idx) => {
+          const hit = detectSecret('', a);
+          if (hit) {
+            const placeholder = sanitizeEnvKey('', name, idx + 1);
+            findings.push({
+              server: name,
+              rule: 'MCP-HARDCODED-SECRET',
+              severity: 'CRITICAL',
+              detail: `${hit} hardcoded in args[${idx}]`,
+              remediation: `Pass credentials via env var \${${placeholder}} instead of CLI args (visible in process list).`
+            });
+            sanCfg.args[idx] = '${' + placeholder + '}';
+            if (!envExampleKeys.includes(placeholder)) envExampleKeys.push(placeholder);
+          }
+        });
+
+        // 3. Shell wrappers
+        const joinedArgs = args.join(' ');
+        if (/^(?:\/(?:usr\/)?bin\/)?(?:bash|sh|zsh|cmd(?:\.exe)?|powershell(?:\.exe)?|pwsh(?:\.exe)?|eval)$/i.test(cmd) || /\b(?:bash|sh)\s+-c\b|\bcmd\s+\/c\b|\beval\b/i.test(joinedArgs)) {
+          findings.push({
+            server: name,
+            rule: 'MCP-SHELL-WRAPPER',
+            severity: 'CRITICAL',
+            detail: `Invokes shell interpreter (${cmd || joinedArgs.slice(0, 32)})`,
+            remediation: 'Execute the binary directly (e.g., "node" or absolute path) with an explicit args array—no shell wrapper.'
+          });
+        }
+
+        // 4. Unpinned npx/uvx/bunx or docker :latest
+        const lowerCmd = cmd.toLowerCase();
+        if (['npx', 'uvx', 'bunx'].includes(lowerCmd) || (lowerCmd === 'npx' && args.some(a => a === '-y' || a === '--yes'))) {
+          const pkgArg = args.find(a => !a.startsWith('-') && !a.startsWith('/') && a !== '.');
+          const hasAutoYes = args.includes('-y') || args.includes('--yes');
+          if (hasAutoYes || (pkgArg && (/@latest\b/i.test(pkgArg) || !isPinnedSpec(pkgArg)))) {
+            const badPkg = pkgArg || 'package';
+            const reason = /@latest\b/i.test(badPkg)
+              ? `Mutable @latest tag on "${badPkg}"`
+              : (isPinnedSpec(badPkg) ? `Auto-install flag (-y/--yes) executes "${badPkg}" without prompt` : `Unpinned package "${badPkg}" with ${lowerCmd}`);
+            findings.push({
+              server: name,
+              rule: 'MCP-UNPINNED-PACKAGE',
+              severity: 'HIGH',
+              detail: reason,
+              remediation: `Pin exact semver (e.g., ${badPkg.replace(/@latest$/i, '')}@1.2.3) and prefer pre-installed local binaries.`
+            });
+          }
+        }
+        if (lowerCmd === 'docker' && args.includes('run')) {
+          const img = args.slice().reverse().find(a => !a.startsWith('-') && a.includes('/')) || '';
+          if (img && (!img.includes(':') || /:latest$/i.test(img))) {
+            findings.push({
+              server: name,
+              rule: 'MCP-UNPINNED-PACKAGE',
+              severity: 'HIGH',
+              detail: `Unpinned Docker image "${img}"`,
+              remediation: 'Pin the container image to an explicit version tag or @sha256: digest.'
+            });
+          }
+        }
+
+        // 5. Broad filesystem access
+        args.forEach(a => {
+          if (isBroadPath(a)) {
+            findings.push({
+              server: name,
+              rule: 'MCP-BROAD-FILESYSTEM',
+              severity: 'HIGH',
+              detail: `Broad or sensitive path mount "${a}"`,
+              remediation: 'Scope mount strictly to a dedicated project subdirectory (e.g., ./src, ./docs) and block **/.env* and **/.ssh/**.'
+            });
+          }
+        });
+
+        // 6. Unencrypted remote HTTP URL
+        if (/^http:\/\//i.test(url) && !/^http:\/\/(localhost|127\.0\.0\.1|\[\:\:1\])(:|\/|$)/i.test(url)) {
+          findings.push({
+            server: name,
+            rule: 'MCP-INSECURE-TRANSPORT',
+            severity: 'HIGH',
+            detail: `Unencrypted remote HTTP endpoint (${url})`,
+            remediation: 'Require HTTPS with OAuth 2.1 / PKCE or restrict endpoint to localhost loopback only.'
+          });
+        }
+
+        // Build least-privilege allowlist policy entry
+        if (/filesystem|fs/i.test(name + ' ' + joinedArgs)) {
+          policyServers[name] = {
+            allowedTools: ['read_file', 'list_directory'],
+            deniedTools: ['write_file', 'delete_file', 'move_file'],
+            allowedPaths: ['./src', './docs'],
+            blockedPathPatterns: ['**/.env*', '**/.ssh/**', '**/.aws/**', '**/*secret*']
+          };
+        } else if (/postgres|mysql|sqlite|mongo|db|database/i.test(name + ' ' + joinedArgs)) {
+          policyServers[name] = {
+            allowedTools: ['query_readonly'],
+            requireApprovalFor: ['execute_write', 'drop_table'],
+            roleConstraint: 'agent_ro (allowlist views only)',
+            maxRows: 100
+          };
+        } else if (/github|gitlab/i.test(name + ' ' + joinedArgs)) {
+          policyServers[name] = {
+            allowedTools: ['get_file_contents', 'list_pull_requests', 'get_issue'],
+            requireApprovalFor: ['create_pull_request', 'push_files', 'merge_pull_request'],
+            tokenScope: 'read-only fine-grained PAT'
+          };
+        } else {
+          policyServers[name] = {
+            allowedTools: ['REVIEW_AND_LIST_EXPLICIT_TOOLS_ONLY'],
+            requireApprovalFor: ['any_mutating_or_network_tool'],
+            blockedEnvPatterns: ['AWS_*', '*_PRIVATE_KEY', 'DATABASE_URL']
+          };
+        }
+      });
+
+      const uniq = arr => Array.from(new Set(arr));
+      const pSet = uniq(privateServers);
+      const uSet = uniq(untrustedServers);
+      const eSet = uniq(egressServers);
+      const trifectaExposed = pSet.length > 0 && uSet.length > 0 && eSet.length > 0 && uniq([...pSet, ...uSet, ...eSet]).length >= 2;
+
+      if (trifectaExposed) {
+        findings.unshift({
+          server: 'CROSS-SERVER',
+          rule: 'MCP-LETHAL-TRIFECTA',
+          severity: 'CRITICAL',
+          detail: `Private data (${pSet.join(', ')}) + Untrusted input (${uSet.join(', ')}) + Egress/exec (${eSet.join(', ')}) enabled together`,
+          remediation: 'Isolate private data servers from untrusted web/issue readers and require human approval before any outbound write or shell call.'
+        });
+      }
+
+      const rawPenalty = findings.reduce((acc, f) => {
+        const rule = MCP_SECURITY_RULES.find(r => r.id === f.rule);
+        return acc + (rule ? rule.weight : 10);
+      }, 0);
+      const riskScore = Math.min(100, rawPenalty);
+      const grade = riskScore === 0 ? 'A' : (riskScore <= 20 ? 'B' : (riskScore <= 45 ? 'C' : (riskScore <= 70 ? 'D' : 'F')));
+
+      const policyObj = {
+        policyVersion: '1.0',
+        mode: 'least-privilege',
+        generatedBy: 'NexusShield MCP Config Security Auditor (client-side)',
+        servers: policyServers,
+        egress: {
+          defaultAction: 'deny',
+          allowedHosts: []
+        }
+      };
+
+      const sanitizedOut = [
+        JSON.stringify(sanitizedObj, null, 2),
+        '',
+        envExampleKeys.length
+          ? '# --- Companion .env.mcp.example (store real values outside git) ---\n' + envExampleKeys.map(k => `${k}=replace_with_local_secret`).join('\n')
+          : '# No hardcoded secrets required extraction.'
+      ].join('\n');
+
+      return {
+        ok: true,
+        serverCount: serverNames.length,
+        findings,
+        riskScore,
+        grade,
+        trifectaExposed,
+        privateServers: pSet,
+        untrustedServers: uSet,
+        egressServers: eSet,
+        sanitized: sanitizedOut,
+        policy: JSON.stringify(policyObj, null, 2),
+        ci: buildCiWorkflow()
+      };
+    }
+
+    function runAuditAndRender() {
+      const res = auditMcpConfig(document.getElementById('mcpInput').value);
+      const statusEl = document.getElementById('mcpStatus');
+      const tbody = document.getElementById('mcpTableBody');
+      const banner = document.getElementById('trifectaBanner');
+
+      if (!res.ok) {
+        statusEl.style.color = '#fbbf24';
+        statusEl.textContent = res.error;
+        document.getElementById('kpiGrade').textContent = '—';
+        document.getElementById('kpiScore').textContent = '0/100';
+        document.getElementById('kpiServers').textContent = '0';
+        document.getElementById('kpiFindings').textContent = '0';
+        document.getElementById('kpiTrifecta').textContent = '—';
+        tbody.innerHTML = '';
+        banner.className = 'trifecta-banner';
+        banner.textContent = 'Waiting for valid MCP JSON configuration.';
+        generated.sanitized = '';
+        generated.policy = '';
+        generated.ci = buildCiWorkflow();
+        generated.summary = '';
+        document.getElementById('outSanitized').textContent = '';
+        document.getElementById('outPolicy').textContent = '';
+        document.getElementById('outCi').textContent = generated.ci;
+        return;
+      }
+
+      const gradeColor = res.grade === 'A' ? '#34d399' : (res.grade === 'B' ? '#00f0ff' : (res.grade === 'C' ? '#fbbf24' : '#fb7185'));
+      document.getElementById('kpiGrade').textContent = res.grade;
+      document.getElementById('kpiGrade').style.color = gradeColor;
+      document.getElementById('kpiScore').textContent = `${res.riskScore}/100`;
+      document.getElementById('kpiServers').textContent = String(res.serverCount);
+      document.getElementById('kpiFindings').textContent = String(res.findings.length);
+      document.getElementById('kpiTrifecta').textContent = res.trifectaExposed ? 'EXPOSED' : 'SAFE';
+      document.getElementById('kpiTrifecta').style.color = res.trifectaExposed ? '#fb7185' : '#34d399';
+
+      if (res.trifectaExposed) {
+        banner.className = 'trifecta-banner exposed';
+        banner.textContent = `Lethal Trifecta EXPOSED: Private Data [${res.privateServers.join(', ')}] + Untrusted Input [${res.untrustedServers.join(', ')}] + Outbound Egress/Exec [${res.egressServers.join(', ')}] share one agent context. Split into separate profiles or enforce human approval.`;
+      } else {
+        banner.className = 'trifecta-banner';
+        banner.textContent = 'Lethal Trifecta SAFE: This config does not combine private data access, untrusted external input, and outbound egress/execution across servers.';
+      }
+
+      tbody.innerHTML = '';
+      if (res.findings.length === 0) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = 'ALL';
+        const td1 = document.createElement('td');
+        const sp = document.createElement('span'); sp.className = 'sev-pill sev-info'; sp.textContent = 'PASS';
+        td1.appendChild(sp);
+        const td2 = document.createElement('td'); td2.textContent = 'No hardcoded secrets, unpinned packages, shell wrappers, broad mounts, or Lethal Trifecta detected.';
+        const td3 = document.createElement('td'); td3.textContent = 'Keep CI gate enabled to prevent future drift.';
+        tr.append(th, td1, td2, td3);
+        tbody.appendChild(tr);
+      } else {
+        res.findings.forEach(f => {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th'); th.scope = 'row'; th.textContent = f.server;
+          const tdSev = document.createElement('td');
+          const pill = document.createElement('span');
+          pill.className = 'sev-pill ' + (f.severity === 'CRITICAL' ? 'sev-crit' : 'sev-high');
+          pill.textContent = f.severity;
+          tdSev.appendChild(pill);
+          const tdDetail = document.createElement('td');
+          tdDetail.textContent = `${f.rule}: ${f.detail}`;
+          const tdRem = document.createElement('td');
+          tdRem.style.color = '#cbd5e1';
+          tdRem.textContent = f.remediation;
+          tr.append(th, tdSev, tdDetail, tdRem);
+          tbody.appendChild(tr);
+        });
+      }
+
+      generated.sanitized = res.sanitized;
+      generated.policy = res.policy;
+      generated.ci = res.ci;
+      generated.summary = [
+        `# MCP Config Security Audit`,
+        `**Grade:** ${res.grade} (Risk ${res.riskScore}/100) • **Servers:** ${res.serverCount} • **Findings:** ${res.findings.length} • **Lethal Trifecta:** ${res.trifectaExposed ? 'EXPOSED' : 'SAFE'}`,
+        '',
+        ...res.findings.map(f => `- **[${f.severity}] ${f.server} (${f.rule}):** ${f.detail} — _${f.remediation}_`),
+        '',
+        `*Audited offline via [NexusShield MCP Config Security Auditor](https://itsolutions-global.vercel.app/mcp-security-auditor)*`
+      ].join('\n');
+
+      document.getElementById('outSanitized').textContent = generated.sanitized;
+      document.getElementById('outPolicy').textContent = generated.policy;
+      document.getElementById('outCi').textContent = generated.ci;
+
+      statusEl.style.color = res.findings.length ? '#fbbf24' : '#34d399';
+      statusEl.textContent = `Audit complete: Grade ${res.grade} (Risk ${res.riskScore}/100) — ${res.serverCount} server(s), ${res.findings.length} finding(s), Lethal Trifecta ${res.trifectaExposed ? 'EXPOSED' : 'SAFE'}.`;
+    }
+
+    // Accessible Tabs Controller (Modern Web Guidance: focusgroup + hidden="until-found" + beforematch)
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function selectTab(targetTab, moveFocus) {
+      tabs.forEach((tab, idx) => {
+        const selected = tab === targetTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.toggleAttribute('focusgroupstart', selected);
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = panels[idx];
+        if (panel) {
+          if (selected) { panel.removeAttribute('hidden'); panel.tabIndex = 0; }
+          else { panel.setAttribute('hidden', 'until-found'); panel.removeAttribute('tabindex'); }
+        }
+      });
+      targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (moveFocus) targetTab.focus();
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectTab(tab, false));
+      tab.addEventListener('keydown', e => {
+        let nextIdx = idx;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        selectTab(tabs[nextIdx], true);
+      });
+    });
+    panels.forEach((panel, idx) => {
+      panel.addEventListener('beforematch', () => { if (tabs[idx]) selectTab(tabs[idx], false); });
+    });
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content || ''], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function flashCopy(btn, text, msg) {
+      navigator.clipboard.writeText(text || '');
+      document.getElementById('mcpStatus').textContent = msg;
+      if (!btn) return;
+      const prev = btn.textContent;
+      btn.textContent = 'Copied! \u2713';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    }
+
+    function updateOfflineBadge() {
+      const badge = document.getElementById('offlineProofBadge');
+      if (!badge) return;
+      if (navigator.onLine === false) {
+        badge.textContent = 'Offline Mode Verified \u2713 — Running 100% Locally';
+        badge.style.background = 'rgba(16,185,129,0.22)';
+        badge.style.color = '#34d399';
+        badge.style.borderColor = 'rgba(16,185,129,0.5)';
+      } else {
+        badge.textContent = 'Offline-Ready • Zero Uploads • Disconnect Wi-Fi to Verify';
+        badge.style.background = 'rgba(0,240,255,0.12)';
+        badge.style.color = '#00f0ff';
+        badge.style.borderColor = 'rgba(0,240,255,0.35)';
+      }
+    }
+
+    document.getElementById('auditMcpBtn').addEventListener('click', runAuditAndRender);
+    document.getElementById('loadMcpSampleBtn').addEventListener('click', () => {
+      document.getElementById('mcpInput').value = SAMPLE_MCP;
+      runAuditAndRender();
+    });
+    document.getElementById('wipeMcpBtn').addEventListener('click', () => {
+      document.getElementById('mcpInput').value = '';
+      runAuditAndRender();
+    });
+    document.getElementById('mcpInput').addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runAuditAndRender, 220);
+    });
+    document.getElementById('mcpFileInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('mcpInput').value = String(ev.target.result || '');
+        runAuditAndRender();
+        document.getElementById('mcpStatus').textContent += ` (Loaded local file: ${file.name})`;
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById('copySummaryBtn').addEventListener('click', e => flashCopy(e.currentTarget, generated.summary, 'Copied PR/Slack MCP audit summary Markdown.'));
+    document.getElementById('copySanitizedBtn').addEventListener('click', e => flashCopy(e.currentTarget, generated.sanitized, 'Copied sanitized .mcp.json + .env.mcp.example.'));
+    document.getElementById('downloadSanitizedBtn').addEventListener('click', () => downloadText('sanitized.mcp.json', generated.sanitized));
+    document.getElementById('copyPolicyBtn').addEventListener('click', e => flashCopy(e.currentTarget, generated.policy, 'Copied least-privilege MCP policy JSON.'));
+    document.getElementById('downloadPolicyBtn').addEventListener('click', () => downloadText('mcp-policy.allowlist.json', generated.policy));
+    document.getElementById('copyCiBtn').addEventListener('click', e => flashCopy(e.currentTarget, generated.ci, 'Copied GitHub Actions MCP config audit workflow.'));
+    document.getElementById('downloadCiBtn').addEventListener('click', () => downloadText('mcp-config-audit.yml', generated.ci));
+
+    window.addEventListener('online', updateOfflineBadge);
+    window.addEventListener('offline', updateOfflineBadge);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateOfflineBadge();
+      document.getElementById('mcpInput').value = SAMPLE_MCP;
+      runAuditAndRender();
+    });
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7deae0c9b78349ccb96e62cf3c56e747"}'></script>
+</body>
+</html>
