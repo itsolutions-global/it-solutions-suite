@@ -14,7 +14,7 @@
   let currentSentiment = null;
   const activeToolName = (document.title.split('|')[0] || 'IT Solutions Studio').trim();
   const pathname = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
-  const IS_DEV_SECURITY_TOOL = /\/(env-diff-sanitizer|csp-security-headers-auditor|sql-pii-guard|secret-scanner|sbom-generator|oss-license-checker|ci-security-gate-generator)/.test(pathname);
+  const IS_DEV_SECURITY_TOOL = /\/(env-diff-sanitizer|csp-security-headers-auditor|sql-pii-guard|mcp-security-auditor|secret-scanner|sbom-generator|oss-license-checker|ci-security-gate-generator)/.test(pathname);
 
   function getModalOptionsHtml() {
     if (IS_DEV_SECURITY_TOOL) {
@@ -90,6 +90,29 @@
       sentiment: sentiment,
       findings_count: findingsCount !== undefined ? findingsCount : null,
       text_length: textLength !== undefined ? textLength : null
+    });
+  };
+
+  window.submitQuickFeedback = function (category, sentiment, label) {
+    currentSentiment = sentiment || 'neutral';
+    document.querySelectorAll('.quickFeedbackChip').forEach(btn => {
+      btn.style.borderColor = btn.dataset.cat === category ? '#00f0ff' : 'rgba(148,163,184,0.35)';
+      btn.style.background = btn.dataset.cat === category ? 'rgba(0,240,255,0.16)' : 'rgba(255,255,255,0.05)';
+    });
+    const drawer = document.getElementById('feedbackCommentDrawer');
+    const thankYou = document.getElementById('feedbackThankYou');
+    const input = document.getElementById('feedbackCommentText');
+    if (input) {
+      input.placeholder = 'Optional: tell us the exact pattern, MCP server, or format — we ship fixes weekly';
+    }
+    if (drawer) drawer.style.display = 'block';
+    if (thankYou) thankYou.style.display = 'none';
+    dispatchFeedback({
+      type: 'quick_chip_feedback',
+      tool: activeToolName,
+      category: category,
+      sentiment: currentSentiment,
+      label: label
     });
   };
 
@@ -265,6 +288,14 @@
     const bar = document.createElement('div');
     bar.id = 'inlineMicroFeedbackBar';
     bar.style.cssText = 'margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.22);display:flex;flex-direction:column;gap:8px;';
+    const quickChipsHtml = IS_DEV_SECURITY_TOOL ? `
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:4px;">
+        <span style="font-size:0.75rem;color:#94a3b8;margin-right:2px;">1-click signal:</span>
+        <button type="button" class="feedback-btn quickFeedbackChip" data-cat="useful" style="padding:3px 9px;font-size:0.74rem;background:rgba(255,255,255,0.05);border-color:rgba(148,163,184,0.35);color:#e2e8f0;" onclick="window.submitQuickFeedback('useful','positive','Worked great')">Worked great</button>
+        <button type="button" class="feedback-btn quickFeedbackChip" data-cat="missed_pattern" style="padding:3px 9px;font-size:0.74rem;background:rgba(255,255,255,0.05);border-color:rgba(148,163,184,0.35);color:#fde68a;" onclick="window.submitQuickFeedback('missed_pattern','negative','Missed a pattern / risk')">Missed a pattern / risk</button>
+        <button type="button" class="feedback-btn quickFeedbackChip" data-cat="false_positive" style="padding:3px 9px;font-size:0.74rem;background:rgba(255,255,255,0.05);border-color:rgba(148,163,184,0.35);color:#fda4af;" onclick="window.submitQuickFeedback('false_positive','negative','False positive')">False positive</button>
+        <button type="button" class="feedback-btn quickFeedbackChip" data-cat="export_format" style="padding:3px 9px;font-size:0.74rem;background:rgba(255,255,255,0.05);border-color:rgba(148,163,184,0.35);color:#7dd3fc;" onclick="window.submitQuickFeedback('export_format','neutral','Need export / CI format')">Need export / CI format</button>
+      </div>` : '';
     bar.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:0.83rem;color:#cbd5e1;">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -274,6 +305,7 @@
         </div>
         <button type="button" class="feedback-btn-secondary" style="font-size:0.78rem;padding:4px 10px;" onclick="window.openFeedbackModal('')">Request a rule or format &rarr;</button>
       </div>
+      ${quickChipsHtml}
       <div id="feedbackCommentDrawer" style="display:none;gap:8px;align-items:center;flex-wrap:wrap;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;">
           <input id="feedbackCommentText" type="text" placeholder="Optional: what should we improve? (no secrets please)" style="flex:1;min-width:200px;background:#050811;color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:8px;padding:6px 10px;font-size:0.8rem;">

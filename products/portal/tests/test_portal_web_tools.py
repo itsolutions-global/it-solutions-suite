@@ -350,6 +350,9 @@ class TestPortalWebTools(unittest.TestCase):
         self.assertNotIn("location.reload()", fb_js)
         self.assertIn("inlineMicroFeedbackBar", fb_js)
         self.assertIn("IS_DEV_SECURITY_TOOL", fb_js)
+        self.assertIn("mcp-security-auditor", fb_js)
+        self.assertIn("quickFeedbackChip", fb_js)
+        self.assertIn("quick_chip_feedback", fb_js)
 
         env_html = (PORTAL_DIR / "env-diff-sanitizer.html").read_text(encoding="utf-8")
         self.assertIn("offlineProofBadge", env_html)
