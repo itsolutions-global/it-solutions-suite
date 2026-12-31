@@ -438,6 +438,8 @@ class TestPortalWebTools(unittest.TestCase):
         for token in (
             "MCP_SECURITY_RULES",
             "MCP-LETHAL-TRIFECTA",
+            "mcpGlobalInput",
+            "CROSS-CONFIG",
             "mcp-policy.allowlist.json",
             "mcp-config-audit.yml",
             "offlineProofBadge",

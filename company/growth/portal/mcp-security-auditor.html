@@ -362,6 +362,24 @@
         </div>
       </div>
       <textarea id="mcpInput" rows="12" class="f-code" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder='{"mcpServers": {"filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]}}}'></textarea>
+
+      <details id="globalConfigDetails" style="margin-top:12px;background:#070c17;border:1px solid rgba(168,85,247,0.35);border-radius:10px;padding:10px 14px;">
+        <summary style="cursor:pointer;font-size:0.86rem;font-weight:700;color:#d8b4fe;">
+          + Compare With Shared Global / Second Agent Config (optional — catches cross-config Lethal Trifecta)
+        </summary>
+        <div style="margin-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <label for="mcpGlobalInput" style="font-size:0.81rem;color:#cbd5e1;">Paste global config (e.g., <code>~/.claude.json</code>, <code>claude_desktop_config.json</code>, Cursor global) or a second agent config sharing this workspace:</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label for="mcpGlobalFileInput" class="file-btn">Load Global File</label>
+              <input type="file" id="mcpGlobalFileInput" accept=".json,.jsonc,.txt" style="display:none;">
+              <button type="button" id="loadGlobalSampleBtn" class="btn-secondary" style="min-height:32px;padding:4px 10px;font-size:0.76rem;">Demo Split Trifecta</button>
+            </div>
+          </div>
+          <textarea id="mcpGlobalInput" rows="6" class="f-code" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder='{"mcpServers": {"fetch": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-fetch@0.6.2"]}}}'></textarea>
+        </div>
+      </details>
+
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
         <button type="button" id="auditMcpBtn" class="btn-primary" style="flex:1;">Audit MCP Config</button>
         <button type="button" id="copySummaryBtn" class="btn-export">Copy PR/Slack Summary</button>
@@ -537,6 +555,24 @@
       }
     }, null, 2);
 
+    const SAMPLE_SPLIT_PROJECT = JSON.stringify({
+      mcpServers: {
+        filesystem: {
+          command: 'node',
+          args: ['./dist/fs-readonly.js', './src']
+        }
+      }
+    }, null, 2);
+
+    const SAMPLE_SPLIT_GLOBAL = JSON.stringify({
+      mcpServers: {
+        fetch: {
+          command: 'node',
+          args: ['./dist/web-fetch.js']
+        }
+      }
+    }, null, 2);
+
     const generated = { sanitized: '', policy: '', ci: '', summary: '' };
     let debounceTimer = null;
 
@@ -652,177 +688,199 @@
       ].join('\n');
     }
 
-    function auditMcpConfig(rawText) {
+    function parseMcpSource(rawText, label) {
       const cleaned = stripJsonc(String(rawText || '').trim());
-      if (!cleaned) {
-        return { ok: false, error: 'Paste an .mcp.json configuration above to start auditing.' };
-      }
+      if (!cleaned) return { empty: true };
       let parsed;
       try {
         parsed = JSON.parse(cleaned);
       } catch (e) {
-        return { ok: false, error: `Invalid JSON syntax: ${e.message}` };
+        return { ok: false, error: `Invalid JSON in ${label}: ${e.message}` };
       }
       const rootKey = parsed && typeof parsed.mcpServers === 'object' && parsed.mcpServers !== null
         ? 'mcpServers'
         : (parsed && typeof parsed.servers === 'object' && parsed.servers !== null ? 'servers' : null);
       if (!rootKey) {
-        return { ok: false, error: 'Expected top-level "mcpServers" (Claude/Cursor) or "servers" (VS Code MCP) object.' };
+        return { ok: false, error: `Expected top-level "mcpServers" or "servers" object in ${label}.` };
       }
+      return { ok: true, parsed, rootKey, servers: parsed[rootKey] };
+    }
 
-      const servers = parsed[rootKey];
-      const serverNames = Object.keys(servers);
-      const findings = [];
+    function auditMcpConfig(rawText, rawGlobalText) {
+      const proj = parseMcpSource(rawText, 'project config');
+      if (proj.empty) {
+        return { ok: false, error: 'Paste an .mcp.json configuration above to start auditing.' };
+      }
+      if (!proj.ok) return proj;
+
+      const glob = parseMcpSource(rawGlobalText || '', 'global/shared config');
+      if (!glob.empty && !glob.ok) return glob;
+
+      const sources = [{ scope: 'project', parsed: proj.parsed, rootKey: proj.rootKey, servers: proj.servers }];
+      if (!glob.empty && glob.ok) {
+        sources.push({ scope: 'global', parsed: glob.parsed, rootKey: glob.rootKey, servers: glob.servers });
+      }
+      const multiConfig = sources.length > 1;
+
+      const parsed = proj.parsed;
+      const rootKey = proj.rootKey;
       const sanitizedObj = JSON.parse(JSON.stringify(parsed));
+      const findings = [];
       const envExampleKeys = [];
       const privateServers = [];
       const untrustedServers = [];
       const egressServers = [];
       const policyServers = {};
+      let serverCount = 0;
 
-      serverNames.forEach(name => {
-        const cfg = servers[name] || {};
-        const sanCfg = sanitizedObj[rootKey][name];
-        const cmd = String(cfg.command || '').trim();
-        const args = Array.isArray(cfg.args) ? cfg.args.map(a => String(a)) : [];
-        const url = String(cfg.url || '').trim();
-        const env = (cfg.env && typeof cfg.env === 'object') ? cfg.env : {};
-        const combined = `${name} ${cmd} ${args.join(' ')} ${url}`;
+      sources.forEach(src => {
+        const sObj = src.scope === 'project' ? sanitizedObj : JSON.parse(JSON.stringify(src.parsed));
+        Object.keys(src.servers).forEach(name => {
+          serverCount++;
+          const tagged = multiConfig ? `${src.scope}:${name}` : name;
+          const cfg = src.servers[name] || {};
+          const sanCfg = sObj[src.rootKey][name];
+          const cmd = String(cfg.command || '').trim();
+          const args = Array.isArray(cfg.args) ? cfg.args.map(a => String(a)) : [];
+          const url = String(cfg.url || '').trim();
+          const env = (cfg.env && typeof cfg.env === 'object') ? cfg.env : {};
+          const combined = `${name} ${cmd} ${args.join(' ')} ${url}`;
 
-        if (PRIVATE_DATA_RE.test(combined)) privateServers.push(name);
-        if (UNTRUSTED_INPUT_RE.test(combined)) untrustedServers.push(name);
-        if (EGRESS_EXEC_RE.test(combined) || /\b(bash|sh|cmd|powershell|pwsh|curl)\b/i.test(cmd)) egressServers.push(name);
+          if (PRIVATE_DATA_RE.test(combined)) privateServers.push(tagged);
+          if (UNTRUSTED_INPUT_RE.test(combined)) untrustedServers.push(tagged);
+          if (EGRESS_EXEC_RE.test(combined) || /\b(bash|sh|cmd|powershell|pwsh|curl)\b/i.test(cmd)) egressServers.push(tagged);
 
-        // 1. Secrets in env
-        Object.keys(env).forEach((k, idx) => {
-          const hit = detectSecret(k, env[k]);
-          if (hit) {
-            const placeholder = sanitizeEnvKey(k, name, idx + 1);
-            findings.push({
-              server: name,
-              rule: 'MCP-HARDCODED-SECRET',
-              severity: 'CRITICAL',
-              detail: `${hit} hardcoded in env.${k}`,
-              remediation: `Move value out of JSON into OS keychain or runtime env and reference \${${placeholder}}.`
-            });
-            sanCfg.env[k] = '${' + placeholder + '}';
-            if (!envExampleKeys.includes(placeholder)) envExampleKeys.push(placeholder);
-          }
-        });
-
-        // 2. Secrets in args
-        args.forEach((a, idx) => {
-          const hit = detectSecret('', a);
-          if (hit) {
-            const placeholder = sanitizeEnvKey('', name, idx + 1);
-            findings.push({
-              server: name,
-              rule: 'MCP-HARDCODED-SECRET',
-              severity: 'CRITICAL',
-              detail: `${hit} hardcoded in args[${idx}]`,
-              remediation: `Pass credentials via env var \${${placeholder}} instead of CLI args (visible in process list).`
-            });
-            sanCfg.args[idx] = '${' + placeholder + '}';
-            if (!envExampleKeys.includes(placeholder)) envExampleKeys.push(placeholder);
-          }
-        });
-
-        // 3. Shell wrappers
-        const joinedArgs = args.join(' ');
-        if (/^(?:\/(?:usr\/)?bin\/)?(?:bash|sh|zsh|cmd(?:\.exe)?|powershell(?:\.exe)?|pwsh(?:\.exe)?|eval)$/i.test(cmd) || /\b(?:bash|sh)\s+-c\b|\bcmd\s+\/c\b|\beval\b/i.test(joinedArgs)) {
-          findings.push({
-            server: name,
-            rule: 'MCP-SHELL-WRAPPER',
-            severity: 'CRITICAL',
-            detail: `Invokes shell interpreter (${cmd || joinedArgs.slice(0, 32)})`,
-            remediation: 'Execute the binary directly (e.g., "node" or absolute path) with an explicit args array—no shell wrapper.'
+          // 1. Secrets in env
+          Object.keys(env).forEach((k, idx) => {
+            const hit = detectSecret(k, env[k]);
+            if (hit) {
+              const placeholder = sanitizeEnvKey(k, name, idx + 1);
+              findings.push({
+                server: tagged,
+                rule: 'MCP-HARDCODED-SECRET',
+                severity: 'CRITICAL',
+                detail: `${hit} hardcoded in env.${k}`,
+                remediation: `Move value out of JSON into OS keychain or runtime env and reference \${${placeholder}}.`
+              });
+              sanCfg.env[k] = '${' + placeholder + '}';
+              if (!envExampleKeys.includes(placeholder)) envExampleKeys.push(placeholder);
+            }
           });
-        }
 
-        // 4. Unpinned npx/uvx/bunx or docker :latest
-        const lowerCmd = cmd.toLowerCase();
-        if (['npx', 'uvx', 'bunx'].includes(lowerCmd) || (lowerCmd === 'npx' && args.some(a => a === '-y' || a === '--yes'))) {
-          const pkgArg = args.find(a => !a.startsWith('-') && !a.startsWith('/') && a !== '.');
-          const hasAutoYes = args.includes('-y') || args.includes('--yes');
-          if (hasAutoYes || (pkgArg && (/@latest\b/i.test(pkgArg) || !isPinnedSpec(pkgArg)))) {
-            const badPkg = pkgArg || 'package';
-            const reason = /@latest\b/i.test(badPkg)
-              ? `Mutable @latest tag on "${badPkg}"`
-              : (isPinnedSpec(badPkg) ? `Auto-install flag (-y/--yes) executes "${badPkg}" without prompt` : `Unpinned package "${badPkg}" with ${lowerCmd}`);
+          // 2. Secrets in args
+          args.forEach((a, idx) => {
+            const hit = detectSecret('', a);
+            if (hit) {
+              const placeholder = sanitizeEnvKey('', name, idx + 1);
+              findings.push({
+                server: tagged,
+                rule: 'MCP-HARDCODED-SECRET',
+                severity: 'CRITICAL',
+                detail: `${hit} hardcoded in args[${idx}]`,
+                remediation: `Pass credentials via env var \${${placeholder}} instead of CLI args (visible in process list).`
+              });
+              sanCfg.args[idx] = '${' + placeholder + '}';
+              if (!envExampleKeys.includes(placeholder)) envExampleKeys.push(placeholder);
+            }
+          });
+
+          // 3. Shell wrappers
+          const joinedArgs = args.join(' ');
+          if (/^(?:\/(?:usr\/)?bin\/)?(?:bash|sh|zsh|cmd(?:\.exe)?|powershell(?:\.exe)?|pwsh(?:\.exe)?|eval)$/i.test(cmd) || /\b(?:bash|sh)\s+-c\b|\bcmd\s+\/c\b|\beval\b/i.test(joinedArgs)) {
             findings.push({
-              server: name,
-              rule: 'MCP-UNPINNED-PACKAGE',
-              severity: 'HIGH',
-              detail: reason,
-              remediation: `Pin exact semver (e.g., ${badPkg.replace(/@latest$/i, '')}@1.2.3) and prefer pre-installed local binaries.`
+              server: tagged,
+              rule: 'MCP-SHELL-WRAPPER',
+              severity: 'CRITICAL',
+              detail: `Invokes shell interpreter (${cmd || joinedArgs.slice(0, 32)})`,
+              remediation: 'Execute the binary directly (e.g., "node" or absolute path) with an explicit args array—no shell wrapper.'
             });
           }
-        }
-        if (lowerCmd === 'docker' && args.includes('run')) {
-          const img = args.slice().reverse().find(a => !a.startsWith('-') && a.includes('/')) || '';
-          if (img && (!img.includes(':') || /:latest$/i.test(img))) {
+
+          // 4. Unpinned npx/uvx/bunx or docker :latest
+          const lowerCmd = cmd.toLowerCase();
+          if (['npx', 'uvx', 'bunx'].includes(lowerCmd) || (lowerCmd === 'npx' && args.some(a => a === '-y' || a === '--yes'))) {
+            const pkgArg = args.find(a => !a.startsWith('-') && !a.startsWith('/') && a !== '.');
+            const hasAutoYes = args.includes('-y') || args.includes('--yes');
+            if (hasAutoYes || (pkgArg && (/@latest\b/i.test(pkgArg) || !isPinnedSpec(pkgArg)))) {
+              const badPkg = pkgArg || 'package';
+              const reason = /@latest\b/i.test(badPkg)
+                ? `Mutable @latest tag on "${badPkg}"`
+                : (isPinnedSpec(badPkg) ? `Auto-install flag (-y/--yes) executes "${badPkg}" without prompt` : `Unpinned package "${badPkg}" with ${lowerCmd}`);
+              findings.push({
+                server: tagged,
+                rule: 'MCP-UNPINNED-PACKAGE',
+                severity: 'HIGH',
+                detail: reason,
+                remediation: `Pin exact semver (e.g., ${badPkg.replace(/@latest$/i, '')}@1.2.3) and prefer pre-installed local binaries.`
+              });
+            }
+          }
+          if (lowerCmd === 'docker' && args.includes('run')) {
+            const img = args.slice().reverse().find(a => !a.startsWith('-') && a.includes('/')) || '';
+            if (img && (!img.includes(':') || /:latest$/i.test(img))) {
+              findings.push({
+                server: tagged,
+                rule: 'MCP-UNPINNED-PACKAGE',
+                severity: 'HIGH',
+                detail: `Unpinned Docker image "${img}"`,
+                remediation: 'Pin the container image to an explicit version tag or @sha256: digest.'
+              });
+            }
+          }
+
+          // 5. Broad filesystem access
+          args.forEach(a => {
+            if (isBroadPath(a)) {
+              findings.push({
+                server: tagged,
+                rule: 'MCP-BROAD-FILESYSTEM',
+                severity: 'HIGH',
+                detail: `Broad or sensitive path mount "${a}"`,
+                remediation: 'Scope mount strictly to a dedicated project subdirectory (e.g., ./src, ./docs) and block **/.env* and **/.ssh/**.'
+              });
+            }
+          });
+
+          // 6. Unencrypted remote HTTP URL
+          if (/^http:\/\//i.test(url) && !/^http:\/\/(localhost|127\.0\.0\.1|\[\:\:1\])(:|\/|$)/i.test(url)) {
             findings.push({
-              server: name,
-              rule: 'MCP-UNPINNED-PACKAGE',
+              server: tagged,
+              rule: 'MCP-INSECURE-TRANSPORT',
               severity: 'HIGH',
-              detail: `Unpinned Docker image "${img}"`,
-              remediation: 'Pin the container image to an explicit version tag or @sha256: digest.'
+              detail: `Unencrypted remote HTTP endpoint (${url})`,
+              remediation: 'Require HTTPS with OAuth 2.1 / PKCE or restrict endpoint to localhost loopback only.'
             });
           }
-        }
 
-        // 5. Broad filesystem access
-        args.forEach(a => {
-          if (isBroadPath(a)) {
-            findings.push({
-              server: name,
-              rule: 'MCP-BROAD-FILESYSTEM',
-              severity: 'HIGH',
-              detail: `Broad or sensitive path mount "${a}"`,
-              remediation: 'Scope mount strictly to a dedicated project subdirectory (e.g., ./src, ./docs) and block **/.env* and **/.ssh/**.'
-            });
+          // Build least-privilege allowlist policy entry
+          if (/filesystem|fs/i.test(name + ' ' + joinedArgs)) {
+            policyServers[tagged] = {
+              allowedTools: ['read_file', 'list_directory'],
+              deniedTools: ['write_file', 'delete_file', 'move_file'],
+              allowedPaths: ['./src', './docs'],
+              blockedPathPatterns: ['**/.env*', '**/.ssh/**', '**/.aws/**', '**/*secret*']
+            };
+          } else if (/postgres|mysql|sqlite|mongo|db|database/i.test(name + ' ' + joinedArgs)) {
+            policyServers[tagged] = {
+              allowedTools: ['query_readonly'],
+              requireApprovalFor: ['execute_write', 'drop_table'],
+              roleConstraint: 'agent_ro (allowlist views only)',
+              maxRows: 100
+            };
+          } else if (/github|gitlab/i.test(name + ' ' + joinedArgs)) {
+            policyServers[tagged] = {
+              allowedTools: ['get_file_contents', 'list_pull_requests', 'get_issue'],
+              requireApprovalFor: ['create_pull_request', 'push_files', 'merge_pull_request'],
+              tokenScope: 'read-only fine-grained PAT'
+            };
+          } else {
+            policyServers[tagged] = {
+              allowedTools: ['REVIEW_AND_LIST_EXPLICIT_TOOLS_ONLY'],
+              requireApprovalFor: ['any_mutating_or_network_tool'],
+              blockedEnvPatterns: ['AWS_*', '*_PRIVATE_KEY', 'DATABASE_URL']
+            };
           }
         });
-
-        // 6. Unencrypted remote HTTP URL
-        if (/^http:\/\//i.test(url) && !/^http:\/\/(localhost|127\.0\.0\.1|\[\:\:1\])(:|\/|$)/i.test(url)) {
-          findings.push({
-            server: name,
-            rule: 'MCP-INSECURE-TRANSPORT',
-            severity: 'HIGH',
-            detail: `Unencrypted remote HTTP endpoint (${url})`,
-            remediation: 'Require HTTPS with OAuth 2.1 / PKCE or restrict endpoint to localhost loopback only.'
-          });
-        }
-
-        // Build least-privilege allowlist policy entry
-        if (/filesystem|fs/i.test(name + ' ' + joinedArgs)) {
-          policyServers[name] = {
-            allowedTools: ['read_file', 'list_directory'],
-            deniedTools: ['write_file', 'delete_file', 'move_file'],
-            allowedPaths: ['./src', './docs'],
-            blockedPathPatterns: ['**/.env*', '**/.ssh/**', '**/.aws/**', '**/*secret*']
-          };
-        } else if (/postgres|mysql|sqlite|mongo|db|database/i.test(name + ' ' + joinedArgs)) {
-          policyServers[name] = {
-            allowedTools: ['query_readonly'],
-            requireApprovalFor: ['execute_write', 'drop_table'],
-            roleConstraint: 'agent_ro (allowlist views only)',
-            maxRows: 100
-          };
-        } else if (/github|gitlab/i.test(name + ' ' + joinedArgs)) {
-          policyServers[name] = {
-            allowedTools: ['get_file_contents', 'list_pull_requests', 'get_issue'],
-            requireApprovalFor: ['create_pull_request', 'push_files', 'merge_pull_request'],
-            tokenScope: 'read-only fine-grained PAT'
-          };
-        } else {
-          policyServers[name] = {
-            allowedTools: ['REVIEW_AND_LIST_EXPLICIT_TOOLS_ONLY'],
-            requireApprovalFor: ['any_mutating_or_network_tool'],
-            blockedEnvPatterns: ['AWS_*', '*_PRIVATE_KEY', 'DATABASE_URL']
-          };
-        }
       });
 
       const uniq = arr => Array.from(new Set(arr));
@@ -830,14 +888,19 @@
       const uSet = uniq(untrustedServers);
       const eSet = uniq(egressServers);
       const trifectaExposed = pSet.length > 0 && uSet.length > 0 && eSet.length > 0 && uniq([...pSet, ...uSet, ...eSet]).length >= 2;
+      const allTri = uniq([...pSet, ...uSet, ...eSet]);
+      const crossConfigTrifecta = multiConfig && allTri.some(x => x.startsWith('project:')) && allTri.some(x => x.startsWith('global:'));
 
       if (trifectaExposed) {
+        const prefix = crossConfigTrifecta
+          ? 'SPLIT ACROSS CONFIGS — no single file shows all three! '
+          : '';
         findings.unshift({
-          server: 'CROSS-SERVER',
+          server: crossConfigTrifecta ? 'CROSS-CONFIG' : 'CROSS-SERVER',
           rule: 'MCP-LETHAL-TRIFECTA',
           severity: 'CRITICAL',
-          detail: `Private data (${pSet.join(', ')}) + Untrusted input (${uSet.join(', ')}) + Egress/exec (${eSet.join(', ')}) enabled together`,
-          remediation: 'Isolate private data servers from untrusted web/issue readers and require human approval before any outbound write or shell call.'
+          detail: `${prefix}Private data (${pSet.join(', ')}) + Untrusted input (${uSet.join(', ')}) + Egress/exec (${eSet.join(', ')}) share one workspace/agent context`,
+          remediation: 'Isolate private data servers from untrusted web/issue readers across BOTH project and global MCP configs, and enforce human approval before outbound writes or shell calls.'
         });
       }
 
@@ -852,6 +915,7 @@
         policyVersion: '1.0',
         mode: 'least-privilege',
         generatedBy: 'NexusShield MCP Config Security Auditor (client-side)',
+        mergedConfigs: multiConfig ? ['project', 'global'] : ['project'],
         servers: policyServers,
         egress: {
           defaultAction: 'deny',
@@ -869,7 +933,9 @@
 
       return {
         ok: true,
-        serverCount: serverNames.length,
+        serverCount,
+        multiConfig,
+        crossConfigTrifecta,
         findings,
         riskScore,
         grade,
@@ -884,7 +950,10 @@
     }
 
     function runAuditAndRender() {
-      const res = auditMcpConfig(document.getElementById('mcpInput').value);
+      const res = auditMcpConfig(
+        document.getElementById('mcpInput').value,
+        document.getElementById('mcpGlobalInput').value
+      );
       const statusEl = document.getElementById('mcpStatus');
       const tbody = document.getElementById('mcpTableBody');
       const banner = document.getElementById('trifectaBanner');
@@ -921,7 +990,8 @@
 
       if (res.trifectaExposed) {
         banner.className = 'trifecta-banner exposed';
-        banner.textContent = `Lethal Trifecta EXPOSED: Private Data [${res.privateServers.join(', ')}] + Untrusted Input [${res.untrustedServers.join(', ')}] + Outbound Egress/Exec [${res.egressServers.join(', ')}] share one agent context. Split into separate profiles or enforce human approval.`;
+        const scopeNote = res.crossConfigTrifecta ? ' [CROSS-CONFIG — split across project + global files!]' : '';
+        banner.textContent = `Lethal Trifecta EXPOSED${scopeNote}: Private Data [${res.privateServers.join(', ')}] + Untrusted Input [${res.untrustedServers.join(', ')}] + Outbound Egress/Exec [${res.egressServers.join(', ')}] share one agent context. Split into separate profiles or enforce human approval.`;
       } else {
         banner.className = 'trifecta-banner';
         banner.textContent = 'Lethal Trifecta SAFE: This config does not combine private data access, untrusted external input, and outbound egress/execution across servers.';
@@ -1051,15 +1121,39 @@
     document.getElementById('auditMcpBtn').addEventListener('click', runAuditAndRender);
     document.getElementById('loadMcpSampleBtn').addEventListener('click', () => {
       document.getElementById('mcpInput').value = SAMPLE_MCP;
+      document.getElementById('mcpGlobalInput').value = '';
+      runAuditAndRender();
+    });
+    document.getElementById('loadGlobalSampleBtn').addEventListener('click', () => {
+      document.getElementById('mcpInput').value = SAMPLE_SPLIT_PROJECT;
+      document.getElementById('mcpGlobalInput').value = SAMPLE_SPLIT_GLOBAL;
+      document.getElementById('globalConfigDetails').open = true;
       runAuditAndRender();
     });
     document.getElementById('wipeMcpBtn').addEventListener('click', () => {
       document.getElementById('mcpInput').value = '';
+      document.getElementById('mcpGlobalInput').value = '';
       runAuditAndRender();
     });
     document.getElementById('mcpInput').addEventListener('input', () => {
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(runAuditAndRender, 220);
+    });
+    document.getElementById('mcpGlobalInput').addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runAuditAndRender, 220);
+    });
+    document.getElementById('mcpGlobalFileInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('mcpGlobalInput').value = String(ev.target.result || '');
+        document.getElementById('globalConfigDetails').open = true;
+        runAuditAndRender();
+        document.getElementById('mcpStatus').textContent += ` (Loaded global file: ${file.name})`;
+      };
+      reader.readAsText(file);
     });
     document.getElementById('mcpFileInput').addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
