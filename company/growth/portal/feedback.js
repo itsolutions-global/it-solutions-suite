@@ -348,12 +348,13 @@
 
   // Lightweight, privacy-safe tool-run & export counter (never reads inputs or documents)
   const _lastEventAt = Object.create(null);
-  function trackToolEvent(action) {
+  function trackToolEvent(action, cooldownMs) {
     try {
       const tool = (window.location && window.location.pathname) ? window.location.pathname : '/';
       const key = tool + '|' + action;
       const now = Date.now();
-      if (_lastEventAt[key] && (now - _lastEventAt[key]) < 2000) return;
+      const wait = typeof cooldownMs === 'number' ? cooldownMs : 2000;
+      if (_lastEventAt[key] && (now - _lastEventAt[key]) < wait) return;
       _lastEventAt[key] = now;
       const payload = JSON.stringify({ tool, action });
       if (navigator.sendBeacon) {
@@ -369,7 +370,27 @@
     } catch (_) {}
   }
 
+  // Track real users pasting into auto-analyzing textareas (never reads clipboard or text)
+  document.addEventListener('paste', (e) => {
+    const tgt = e.target;
+    if (tgt && tgt.tagName === 'TEXTAREA') {
+      trackToolEvent('paste_run', 10000);
+    }
+  }, { passive: true });
+
   document.addEventListener('click', (e) => {
+    const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (anchor) {
+      const href = String(anchor.getAttribute('href') || '').toLowerCase();
+      if (href.includes('blink.store')) {
+        trackToolEvent('checkout_click', 2000);
+        return;
+      }
+      if (href.includes('solutions')) {
+        trackToolEvent('solutions_click', 2000);
+        return;
+      }
+    }
     const btn = e.target && e.target.closest ? e.target.closest('button, [role="button"]') : null;
     if (!btn) return;
     if (btn.closest('#globalFeedbackModal, #floatingFeedbackBtn, #inlineMicroFeedbackBar') || /feedback-/i.test(btn.className || '')) {

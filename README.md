@@ -59,6 +59,9 @@ repos:
       - id: nexusshield-secrets
 ```
 
+> **Skip the boilerplate?** Grab the **[CI/CD + Enterprise Compliance Automation Kit ($49 one-time ZIP)](https://itsolutionsglobal.blink.store/ci-cd-enterprise-compliance-automation-kit)** (ready-to-drop GitHub Actions SARIF gate, `.pre-commit-config.yaml`, GDPR Art. 28 DPA, SOC 2 SIG-Lite VSA CSV & SOW templates).  
+> Need firm-branded offline tools or a **$99 done-for-you setup**? Visit the **[White-Label & Licensing Desk](https://itsolutions-global.vercel.app/solutions)**.
+
 ---
 
 ## 🌐 Zero-Install Web Tools (Browser Studio)

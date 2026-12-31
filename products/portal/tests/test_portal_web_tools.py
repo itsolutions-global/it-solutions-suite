@@ -371,6 +371,59 @@ class TestPortalWebTools(unittest.TestCase):
         self.assertIn("tab-panels-stack", html)
         self.assertIn("7deae0c9b78349ccb96e62cf3c56e747", html)
 
+    def test_20_revenue_funnel_ctas_and_event_tracking(self):
+        """Verifies paste/checkout/solutions telemetry events, /solutions dual-buyer ordering, and $49 kit CTAs across top 4 dev tools."""
+        fb_js = (PORTAL_DIR / "feedback.js").read_text(encoding="utf-8")
+        self.assertIn("paste_run", fb_js)
+        self.assertIn("checkout_click", fb_js)
+        self.assertIn("solutions_click", fb_js)
+
+        sol_html = (PORTAL_DIR / "solutions.html").read_text(encoding="utf-8")
+        self.assertNotIn("\\$29", sol_html)
+        kit_slug = "ci-cd-enterprise-compliance-automation-kit"
+        self.assertIn(kit_slug, sol_html)
+        self.assertLess(sol_html.index(kit_slug), sol_html.index("WL_PRO_29"))
+
+        for fname in (
+            "env-diff-sanitizer.html",
+            "sql-pii-guard.html",
+            "secret-scanner.html",
+            "csp-security-headers-auditor.html",
+        ):
+            html = (PORTAL_DIR / fname).read_text(encoding="utf-8")
+            self.assertIn(f"https://itsolutionsglobal.blink.store/{kit_slug}", html, f"Missing $49 kit CTA in {fname}")
+
+    def test_21_all_portal_inline_scripts_valid_js(self):
+        """Runs node --check against every inline <script> block across all portal HTML files so SyntaxErrors never ship."""
+        import subprocess
+        import tempfile
+
+        html_files = sorted(PORTAL_DIR.glob("*.html")) + sorted(PORTAL_DIR.glob("*/*.html"))
+        self.assertGreaterEqual(len(html_files), 60)
+        failures = []
+        checked = 0
+        for fp in html_files:
+            html = fp.read_text(encoding="utf-8")
+            for idx, m in enumerate(re.finditer(r"<script(\s[^>]*)?>([\s\S]*?)</script>", html, re.I)):
+                attrs = m.group(1) or ""
+                if "src=" in attrs.lower() or "ld+json" in attrs.lower():
+                    continue
+                code = m.group(2).strip()
+                if not code:
+                    continue
+                checked += 1
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+                    tf.write(code)
+                    tmp_path = tf.name
+                try:
+                    proc = subprocess.run(["node", "--check", tmp_path], capture_output=True, text=True)
+                    if proc.returncode != 0:
+                        failures.append(f"{fp.relative_to(PORTAL_DIR)} [script #{idx}]: {proc.stderr.strip()}")
+                finally:
+                    os.unlink(tmp_path)
+        self.assertGreaterEqual(checked, 30)
+        self.assertEqual(failures, [], "Invalid inline JavaScript detected:\n" + "\n".join(failures))
+
 
 if __name__ == "__main__":
     unittest.main()
