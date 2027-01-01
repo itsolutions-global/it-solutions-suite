@@ -454,13 +454,16 @@ class TestPortalWebTools(unittest.TestCase):
             self.assertIn(token, html, f"Missing token in mcp-security-auditor.html: {token}")
 
     def test_23_b2b_pages_commercial_ctas(self):
-        """Verifies all 5 high-commercial-intent B2B pages link directly to Blink checkout, solutions.html, and $99 DFY setup mailto."""
+        """Verifies all 8 high-commercial-intent B2B pages link directly to Blink checkout, solutions.html, and $99 DFY setup mailto."""
         for fname in (
             "payment-recovery.html",
             "msme-43bh-calculator.html",
             "contract-scanner.html",
             "compliance-dossier.html",
             "soc2-policy-generator.html",
+            "scope-shield.html",
+            "nda-checker.html",
+            "security-questionnaire-generator.html",
         ):
             html = (PORTAL_DIR / fname).read_text(encoding="utf-8")
             self.assertIn("https://itsolutionsglobal.blink.store/", html, f"Missing Blink checkout link in {fname}")
