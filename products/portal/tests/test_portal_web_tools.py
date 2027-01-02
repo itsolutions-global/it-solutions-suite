@@ -488,6 +488,28 @@ class TestPortalWebTools(unittest.TestCase):
             self.assertIn("solutions.html", html, f"Missing solutions.html link in {fname}")
             self.assertIn("isgc@sedain.com", html, f"Missing $99 setup mailto in {fname}")
 
+    def test_24_core_b2b_seo_rich_snippets(self):
+        """Verifies all 5 core commercial B2B pages include canonical, OpenGraph, Twitter Card, and valid JSON-LD including FAQPage."""
+        for fname in (
+            "payment-recovery.html",
+            "msme-43bh-calculator.html",
+            "compliance-dossier.html",
+            "contract-scanner.html",
+            "soc2-policy-generator.html",
+        ):
+            html = (PORTAL_DIR / fname).read_text(encoding="utf-8")
+            self.assertIn('rel="canonical"', html, f"Missing canonical in {fname}")
+            self.assertIn('property="og:title"', html, f"Missing og:title in {fname}")
+            self.assertIn('name="twitter:card"', html, f"Missing twitter:card in {fname}")
+            self.assertIn("FAQPage", html, f"Missing FAQPage in {fname}")
+            blocks = re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>', html, re.I)
+            self.assertGreaterEqual(len(blocks), 1, f"Missing JSON-LD block in {fname}")
+            for i, raw in enumerate(blocks):
+                try:
+                    json.loads(raw.strip())
+                except json.JSONDecodeError as exc:
+                    self.fail(f"Invalid JSON-LD block #{i} in {fname}: {exc}")
+
 
 if __name__ == "__main__":
     unittest.main()
